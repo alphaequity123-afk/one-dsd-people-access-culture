@@ -6,7 +6,10 @@ import { spawn } from "node:child_process";
 // Separate pilot gate: it does not waive the full multi-user PostgreSQL production gate.
 if (process.env.PAC_CLONE_AGENTS === "on") {
   const decisionKey = process.env.PAC_DECISION_PROVIDER === "gemini" ? "GEMINI_API_KEY" : "TYPESAFE_API_KEY";
-  const required = [decisionKey, "OPENAI_API_KEY", "PAC_OWNER_KEY", "PAC_RATE_LIMIT_SECRET"];
+  // With Vertex AI the service signs in as itself, so there is no OpenAI key; it needs the project instead.
+  // Google hosting uses neither OpenAI nor the outside answer checker.
+  const google = { vertex: "VERTEX_PROJECT", gemini: "GEMINI_API_KEY" }[process.env.AI_PROVIDER];
+  const required = [...(google ? [google] : [decisionKey, "OPENAI_API_KEY"]), "PAC_OWNER_KEY", "PAC_RATE_LIMIT_SECRET"];
   if (required.some(name => !process.env[name]?.trim())) throw new Error("Clone pilot credentials are incomplete.");
   const deployments = {
     "c84555b7-726f-44ab-8141-689cc1faf3c6": { origin: "https://one-dhs-pac-clone-production.up.railway.app", store: "file" },

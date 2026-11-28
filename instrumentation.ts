@@ -1,6 +1,11 @@
 /** A durable daily claim prevents repeats across restarts of the single clone replica. */
 export async function register() {
   if (process.env.NEXT_PHASE === "phase-production-build") return;
+  // Google Cloud only: send OpenAI requests to Vertex AI before anything can make one.
+  if (process.env.NEXT_RUNTIME === "nodejs" && ["vertex", "gemini"].includes(process.env.AI_PROVIDER ?? "")) {
+    const { installVertexBridge } = await import("./lib/ai/vertex-bridge");
+    installVertexBridge();
+  }
   if (process.env.NEXT_RUNTIME === "nodejs" && process.env.NODE_ENV === "production") {
     void import("./lib/learning/resource-creation-worker").then(({ startResourceCreationWorker }) => startResourceCreationWorker())
       .catch(() => console.warn("resource_creation_worker_unavailable"));

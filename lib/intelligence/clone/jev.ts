@@ -23,7 +23,9 @@ async function decision(questions: unknown, state: unknown, ctx: ToolContext, ru
   return runTool(ctx, "decision.jev", async () => {
     const provider = decisionProvider();
     const key = (provider === "gemini" ? process.env.GEMINI_API_KEY : process.env.TYPESAFE_API_KEY)?.trim();
-    if (!cloneAgentsEnabled() || !key) throw new Error("jev_unavailable");
+    // On Google hosting nothing is sent to an outside checker; the answer goes out as it does when the
+    // checker is unavailable.
+    if (!cloneAgentsEnabled() || !key || ["vertex", "gemini"].includes(process.env.AI_PROVIDER ?? "")) throw new Error("jev_unavailable");
     if (runId) await recordDecision(runId); // Count attempts, including network failures.
     const response = await fetch(provider === "gemini" ? "https://generativelanguage.googleapis.com/v1beta/decisions" : "https://api.typesafe.ai/v1/systemone", {
       method: "POST", redirect: "error",

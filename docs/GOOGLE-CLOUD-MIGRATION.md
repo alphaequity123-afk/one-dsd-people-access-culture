@@ -153,3 +153,31 @@ to fifteen cents a month for all of it. Two conditions: archive storage charges 
 has a minimum storage period, so it suits files that are kept, not files that are used. This can be
 done as soon as the account exists, independently of everything above, and it is what makes clearing
 the laptop safe.
+
+## The original app on Google (`one-dsd-pac-zone`)
+
+The step-by-step setup for all three services is in the One DHS repository,
+`deploy/google/README.md`. This app's own settings, found by tracing every path Ask takes:
+
+| Setting | Value |
+| --- | --- |
+| `AI_PROVIDER`, `VERTEX_PROJECT` | `vertex`, the project ID |
+| `PAC_CLONE_AGENTS`, `PAC_GENERATIVE_PILOT` | `on` (without them Ask does not answer) |
+| `PAC_TRUSTED_PROXY` | `google-private`, **only while the service is private** |
+| `PAC_STORE`, `PAC_RUNTIME_RECORDS` | `postgres` |
+| `PAC_PUBLIC_MEDIA_STORE` | `bucket`, with the four `PAC_MEDIA_BUCKET_*` values |
+| `PAC_RUNTIME_DATABASE_URL`, `PAC_OWNER_DATABASE_URL` | the Google database |
+| `PAC_PUBLIC_ORIGIN` | the exact address the service is reached at |
+| `PAC_OWNER_KEY`, `PAC_RATE_LIMIT_SECRET` | new values, at least 32 characters |
+| `NEXT_PUBLIC_DHS_AGENCY_ZONE` | `1` at build and run, with the two front-door origins |
+
+The startup check needs one line naming the Cloud Run service and its address before it will start
+(`scripts/verify-clone-agent-pilot.mjs`).
+
+**What changes on Google, on purpose.** Only Ask uses Vertex. Research, the consultant tools, spoken
+questions and attachment reading are off. No other AI company is used as a fallback. The outside
+answer checker that runs on Railway is not used, so Google answers do not get that second review.
+
+**Before anyone else is let in:** replace `google-private` with a real per-visitor address, proven by
+a test on the live service.
+

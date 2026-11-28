@@ -10,5 +10,5 @@ export function reserveVoice(kind: "speech" | "transcribe", units: number, now =
 }
 
 export function voiceStatus() {
-  return { transcription: Boolean(process.env.OPENAI_API_KEY?.trim()), speech: hostedVoiceSelected() ? Boolean(hostedVoiceConfiguration()) : voiceWorkerReady(), voice: "Approved program voice" };
+  return { transcription: Boolean(process.env.OPENAI_API_KEY?.trim()) && !["vertex", "gemini"].includes(process.env.AI_PROVIDER ?? ""), speech: hostedVoiceSelected() ? Boolean(hostedVoiceConfiguration()) : voiceWorkerReady(), voice: "Approved program voice" };
 }

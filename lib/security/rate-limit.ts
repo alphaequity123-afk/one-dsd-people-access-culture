@@ -44,7 +44,13 @@ function trustedNetworkSubject(request: NextRequest): string {
   // it is relied on. Until a Google mode is written from that confirmation, refuse: falling through
   // would file every visitor under one shared identity, so one person reaching a limit would throttle
   // everyone, and nothing would report it.
-  if (process.env.K_SERVICE) throw new Error("Cloud Run request limits require explicit trusted proxy configuration.");
+  if (process.env.K_SERVICE) {
+    // "google-private" is for testing while only the owner can reach the service (Google sign-in or
+    // internal access): every request then counts as that one person. It must be replaced with a real
+    // per-visitor address before anyone else is let in.
+    if (process.env.PAC_TRUSTED_PROXY === "google-private") return "google-private-owner";
+    throw new Error("Cloud Run request limits require explicit trusted proxy configuration.");
+  }
   if (process.env.VERCEL === "1") {
     const forwarded = request.headers.get("x-forwarded-for")?.split(",", 1)[0]?.trim();
     if (forwarded && forwarded.length <= 64 && /^[0-9a-f:.]+$/i.test(forwarded)) return forwarded;

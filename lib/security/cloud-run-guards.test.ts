@@ -21,6 +21,14 @@ describe("Cloud Run without its settings", () => {
       .toThrow(/Cloud Run request limits require explicit trusted proxy configuration/);
   });
 
+  it("counts an owner-only private deployment as one visitor, only when asked to by name", () => {
+    vi.stubEnv("RAILWAY_DEPLOYMENT_ID", "");
+    vi.stubEnv("K_SERVICE", "one-dsd-pac-zone");
+    vi.stubEnv("PAC_TRUSTED_PROXY", "google-private");
+    const one = requestLimitSubjectHash(request({ "x-forwarded-for": "203.0.113.9" }), "ask");
+    expect(requestLimitSubjectHash(request({ "x-forwarded-for": "198.51.100.1" }), "ask")).toBe(one);
+  });
+
   it("still gives a local run one shared identity, as before", () => {
     vi.stubEnv("PAC_TRUSTED_PROXY", "");
     vi.stubEnv("RAILWAY_DEPLOYMENT_ID", "");
