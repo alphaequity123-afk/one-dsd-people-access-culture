@@ -39,6 +39,12 @@ function trustedNetworkSubject(request: NextRequest): string {
     return isIP(address) === 6 ? new URL(`http://[${address}]/`).hostname : address;
   }
   if (process.env.RAILWAY_DEPLOYMENT_ID) throw new Error("Railway request limits require explicit trusted proxy configuration.");
+  // Cloud Run sets K_SERVICE. Which forwarded address can be trusted there depends on whether a load
+  // balancer sits in front of the service, and that has to be confirmed on the real deployment before
+  // it is relied on. Until a Google mode is written from that confirmation, refuse: falling through
+  // would file every visitor under one shared identity, so one person reaching a limit would throttle
+  // everyone, and nothing would report it.
+  if (process.env.K_SERVICE) throw new Error("Cloud Run request limits require explicit trusted proxy configuration.");
   if (process.env.VERCEL === "1") {
     const forwarded = request.headers.get("x-forwarded-for")?.split(",", 1)[0]?.trim();
     if (forwarded && forwarded.length <= 64 && /^[0-9a-f:.]+$/i.test(forwarded)) return forwarded;
