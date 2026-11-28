@@ -1,8 +1,34 @@
 # Moving to Google Cloud and Vertex AI
 
-Owner decision, 2026-11-28: One DSD and One DHS People, Access and Culture will move to Google Cloud,
-in the owner's own Google Cloud account. This is the plan, what is already prepared, and what is not
-yet known.
+The applications belong to Gary Banks. They are his own work on his own accounts, they connect to no
+enterprise system, and nothing in this plan depends on one.
+
+## Decisions, 2026-11-28
+
+| Question | Decision |
+| --- | --- |
+| Where | Separate Google Cloud deployments in Gary's own account; Railway stays live |
+| What | Three services (below), moved first and combined later |
+| Data | Google gets its own copies. Until a switch is decided, edits are made on Railway only |
+| Access | Private, only Gary, while testing |
+| AI | Vertex AI for Ask and search, switched on only after Gary has compared answers side by side |
+
+## The three services
+
+| Service | Repository and branch | What it is |
+| --- | --- | --- |
+| One DHS People, Access and Culture | `one-dhs-pac`, `main` | Front door with One DSD inside it. Has its own Dockerfile |
+| One DSD People, Access and Culture | `one-dhs-pac`, `dsd/approved-20261121` (`PAC_UNIT=dsd`) | The standalone front door |
+| The original One DSD app | `one-dsd-people-access-culture`, `main` | Supplies the pages the other two do not have yet, including the Rise courses |
+
+Both front doors forward unknown pages to `DHS_DSD_ZONE_ORIGIN`. On Google Cloud that setting points
+at the Google copy of the third service, never at Railway.
+
+**Combining later.** Moving the third service's pages into the two front doors ends the dependency.
+A date for that is set once all three run on Google, so that "later" does not become never.
+
+The new app's search stores 1536-number embeddings from OpenAI. Google's embedding model can produce
+the same size, so the database column stays, but the content must be processed once more.
 
 **Nothing in Google Cloud has been created, and nothing here has been spent.** Every step that costs
 money is marked, and none is taken without the owner's explicit yes naming that step.
@@ -38,7 +64,7 @@ The application already runs with nothing durable on local disk, which is what C
 
 **Three things deliberately do not move to a Google service.**
 
-- **Search embeddings stay inside the application.** They cost nothing and nothing leaves the service.
+- **The original app's search embeddings stay inside the application.** They cost nothing and nothing leaves the service.
   Moving them to Vertex would mean re-embedding about 13,000 documents, paying per call, and changing
   the saved vector format, for something that already works.
 - **Voices stay recorded locally.** The standing rule is no stock voices, and Google's standard
@@ -127,9 +153,3 @@ to fifteen cents a month for all of it. Two conditions: archive storage charges 
 has a minimum storage period, so it suits files that are kept, not files that are used. This can be
 done as soon as the account exists, independently of everything above, and it is what makes clearing
 the laptop safe.
-
-## Sign-in, later
-
-Staff could sign in with their state Microsoft accounts through Google's workforce identity
-federation, without needing Google accounts. That needs the state's agreement and is not part of the
-steps above.
