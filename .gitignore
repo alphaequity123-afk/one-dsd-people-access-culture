@@ -36,3 +36,6 @@ output/*.log
 output/rise-jobs*.json
 output/rise-recording-jobs.json
 .preview-rise.sh
+
+# Settings passed to a container build. Never committed.
+build.env

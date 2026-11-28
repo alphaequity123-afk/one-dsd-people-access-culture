@@ -17,10 +17,14 @@ import {
 } from "./search";
 import type { AskIntent } from "@/lib/content/types";
 import { publicRetrievalDocumentEligible } from "./public-course-boundary";
+import { riseLessonDocs } from "./rise-lesson-docs";
 
 export async function indexedStaffDocs(scope?: StaffProgramScope): Promise<Doc[]> {
   const snapshot = await loadStaffContentSnapshot({ scope });
-  return [...docsFromStaffContent(snapshot), ...engagementPdfDocs(snapshot.items)].filter(publicRetrievalDocumentEligible);
+  // Rise lessons are data in the repository rather than publications in the content database, so they
+  // are added here, where search, semantic retrieval and citations all read from. They pass through the
+  // same eligibility check as everything else, so a retired course cannot return by this route.
+  return [...docsFromStaffContent(snapshot), ...engagementPdfDocs(snapshot.items), ...riseLessonDocs()].filter(publicRetrievalDocumentEligible);
 }
 
 export async function corpusSearchAsync(

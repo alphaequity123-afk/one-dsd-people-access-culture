@@ -67,3 +67,16 @@ test('without volume-free storage a missing volume is still refused', () => {
 test('a storage copy asked for without the volume reports that and does not start', () => {
   assert.match(check('https://one-people-access-culture.up.railway.app', { ...volumeFree, PAC_STORAGE_COPY: 'verify' }), /nothing to copy from/);
 });
+
+// Google Cloud Run is recognized by the service name it sets (K_SERVICE). No Cloud Run service is
+// authorized until the owner adds one, so each of these must still be refused.
+const cloudRun = { RAILWAY_SERVICE_ID: undefined, K_SERVICE: 'one-dsd-pac', ...volumeFree };
+test('a Cloud Run service is refused until the owner authorizes it by name', () => {
+  assert.throws(() => check('https://one-dsd-pac.example.run.app', cloudRun), /owner-authorized service/);
+});
+test('a Cloud Run service name cannot borrow a Railway service\'s authorization', () => {
+  assert.throws(() => check('https://one-people-access-culture.up.railway.app', { ...cloudRun, K_SERVICE: service }), /owner-authorized service/);
+});
+test('where both identifiers are present the Railway one decides, so Cloud Run cannot override it', () => {
+  assert.match(check('https://one-people-access-culture.up.railway.app', { K_SERVICE: 'anything' }), /gate passed/);
+});

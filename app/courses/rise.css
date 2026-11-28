@@ -137,6 +137,10 @@ html body main .rise.rise-toolkit-overview .rise-ov{padding-top:0!important}
 .rise-bin small{font-weight:400;color:var(--rz-muted);font-size:.8125rem}
 .rise-sort-msg{min-height:1.8em;margin-top:18px}
 .rise-scen{position:relative;min-height:500px;display:flex;align-items:center;justify-content:flex-end;padding:40px 6%;overflow:hidden;background:#0f1d29}
+/* Before its photograph exists, a scene is a panel of the course navy: the card centres and the
+   frame shortens, so the layout never shows an empty space where an image will go. */
+.rise-scen.no-image{min-height:0;justify-content:center;padding:34px 6%}
+.rise-scen.no-image::before{display:none}
 .rise-scen::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,20,36,.05),rgba(0,20,36,.45))}
 .rise-scen-card{position:relative;z-index:2;max-width:460px;padding:30px 34px;text-align:center}
 .rise-scen-card.has-character{max-width:700px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:26px;align-items:end;text-align:left;padding:26px 30px 26px 18px}

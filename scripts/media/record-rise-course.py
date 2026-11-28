@@ -42,6 +42,14 @@ CONTRACTIONS = [(r"\bcan['’]t\b", 'can not'), (r"\bwon['’]t\b", 'will not'),
                 (r"['’]m\b", ' am'), (r"['’]d\b", ' would'), (r"['’]s\b", ' is')]
 
 
+# Pairs a transcriber may write joined or spaced. Collapsing both sides compares the words rather
+# than the convention: "leaving any one out" and "leaving anyone out" are the same speech.
+SPACING = [(r"\bany one\b", "anyone"), (r"\bevery one\b", "everyone"),
+           (r"\bsome one\b", "someone"), (r"\bno one\b", "noone"),
+           (r"\bany more\b", "anymore"), (r"\bany where\b", "anywhere"),
+           (r"\bevery day\b", "everyday"), (r"\bevery thing\b", "everything")]
+
+
 def spoken(text):
     """The written words, with contractions opened out.
 
@@ -49,7 +57,7 @@ def spoken(text):
     "does not". The same rule is applied to the written sentence and to the transcription before they are
     compared, so the comparison is between the words themselves and neither form is favoured.
     """
-    for pattern, replacement in CONTRACTIONS:
+    for pattern, replacement in CONTRACTIONS + SPACING:
         text = re.sub(pattern, replacement, text, flags=re.I)
     return words(text)
 

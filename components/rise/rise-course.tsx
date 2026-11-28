@@ -234,8 +234,8 @@ function Sorting({ block }: { block: Extract<RiseBlock, { kind: "sorting" }> }) 
 
 function Scenario({ block }: { block: Extract<RiseBlock, { kind: "scenario" }> }) {
   const [stage, setStage] = useState<"setup" | "ask" | number>("setup");
-  return <section className="rise-b rise-scen">
-    <Image src={block.image.src} alt="" fill sizes="(max-width: 1100px) 100vw, 1100px" className="rise-cover-img" />
+  return <section className={`rise-b rise-scen${block.image ? "" : " no-image"}`}>
+    {block.image ? <Image src={block.image.src} alt="" fill sizes="(max-width: 1100px) 100vw, 1100px" className="rise-cover-img" /> : null}
     <div className={`rise-card rise-scen-card${block.character ? " has-character" : ""}`}>
       {block.character ? <figure className="rise-scen-person"><Image src={block.character.src} alt={block.character.alt} width={600} height={1066} sizes="180px" /><figcaption>{block.character.role}</figcaption></figure> : null}
       <div className="rise-scen-text" aria-live="polite">

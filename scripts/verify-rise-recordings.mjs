@@ -11,8 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const rise = new URL('../lib/content/courses/rise/', import.meta.url);
 const publicDir = fileURLToPath(new URL('../public', import.meta.url));
-const { equityVsEquality } = await import(new URL('equity-vs-equality.ts', rise).href);
-const { equityAnalysisToolkit } = await import(new URL('equity-analysis-toolkit.ts', rise).href);
+const { loadRiseCourses } = await import(new URL('../scripts/media/rise-courses.mjs', import.meta.url).href);
 const { riseLessons } = await import(new URL('types.ts', rise).href);
 const recordings = JSON.parse(readFileSync(fileURLToPath(new URL('recordings.json', rise)), 'utf8'));
 
@@ -28,7 +27,7 @@ const audio = (src, where) => {
 
 let lessons = 0;
 let lines = 0;
-for (const course of [equityVsEquality, equityAnalysisToolkit]) {
+for (const course of await loadRiseCourses()) {
   for (const lesson of riseLessons(course)) {
     lessons += 1;
     const entry = recordings[lesson.id];

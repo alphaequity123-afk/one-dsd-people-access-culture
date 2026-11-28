@@ -62,8 +62,9 @@ export function isSameOriginMutation(request: MutationRequest): boolean {
     const exact = [process.env.NEXT_PUBLIC_DHS_AGENCY_ORIGIN, process.env.NEXT_PUBLIC_DSD_FRONT_DOOR_ORIGIN].map(value => parseOrigin(value ?? ""));
     return exact.some(origin => Boolean(origin && (process.env.NODE_ENV !== "production" || origin.startsWith("https://")) && suppliedOrigin === origin));
   }
-  // Railway production requires explicit provenance rather than trusting Host.
-  if (process.env.RAILWAY_DEPLOYMENT_ID) return false;
+  // Railway production requires explicit provenance rather than trusting Host. So does Cloud Run
+  // (which sets K_SERVICE): without a configured public origin, a hosted service refuses the change.
+  if (process.env.RAILWAY_DEPLOYMENT_ID || process.env.K_SERVICE) return false;
 
   let requestUrl: URL;
   try {
