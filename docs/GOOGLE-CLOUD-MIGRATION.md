@@ -61,7 +61,7 @@ Each step leaves Railway running and can be undone by pointing back at it.
 
 ## What is already prepared in the repository
 
-- **`Dockerfile` and `.dockerignore`.** Cloud Run needs a container, and Railway never used one.
+- **`Dockerfile` and `.dockerignore`.** Cloud Run needs a container, and Railway never used one. On the v2-rebuild branch the preview already builds from `Dockerfile`, so the Cloud Run version is kept there as `Dockerfile.cloud-run`.
   **This file has not been built**: Docker is not installed on the machine it was written on. The
   first build is a test of it.
 - **The startup check knows about Cloud Run.** `scripts/verify-clone-agent-pilot.mjs` lets the
