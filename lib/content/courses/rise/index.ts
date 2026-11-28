@@ -1,7 +1,6 @@
 import type { RiseCourse } from "./types";
 import { narrationScript } from "./types";
-import { equityVsEquality } from "./equity-vs-equality";
-import { equityAnalysisToolkit } from "./equity-analysis-toolkit";
+import { riseCourses } from "./courses";
 import recordings from "./recordings.json";
 
 export type { RiseCourse, RiseLesson, RiseBlock, RiseSection } from "./types";
@@ -32,7 +31,7 @@ function withRecordings(course: RiseCourse): RiseCourse {
 }
 
 /** Courses rebuilt in the Rise structure. Each one replaces the earlier pages at the same address. */
-const RISE_COURSES: RiseCourse[] = [equityVsEquality, equityAnalysisToolkit].map(withRecordings);
+const RISE_COURSES: RiseCourse[] = riseCourses.map(withRecordings);
 
 export function riseCourse(courseId: string): RiseCourse | undefined {
   return RISE_COURSES.find(course => course.id === courseId);

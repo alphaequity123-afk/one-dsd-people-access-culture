@@ -10,10 +10,10 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { britishSpellings } from "./american-spelling.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
-const { equityVsEquality } = await import(`file://${root}/lib/content/courses/rise/equity-vs-equality.ts`);
-const { equityAnalysisToolkit } = await import(`file://${root}/lib/content/courses/rise/equity-analysis-toolkit.ts`);
+const { loadRiseCourses } = await import(`file://${root}/scripts/media/rise-courses.mjs`);
 const { narrationScript, riseLessons } = await import(`file://${root}/lib/content/courses/rise/types.ts`);
 
 const argument = name => {
@@ -21,7 +21,7 @@ const argument = name => {
   return i === -1 ? undefined : process.argv[i + 1];
 };
 
-const courses = [equityVsEquality, equityAnalysisToolkit];
+const courses = await loadRiseCourses();
 const wanted = argument("--course");
 const chosen = wanted ? courses.filter(course => course.id === wanted) : courses;
 if (!chosen.length) throw new Error(`No Rise course with id ${wanted}`);
@@ -45,6 +45,14 @@ for (const course of chosen) {
     });
   }
 }
+
+// American spelling, checked before a run rather than during one (see american-spelling.mjs).
+const spellings = [];
+for (const job of jobs) {
+  const text = [job.narration.text, ...job.lines.map(line => line.text)].join(" ");
+  for (const hit of britishSpellings(text)) spellings.push(`${job.lesson}: "${hit.found}" should be "${hit.expected}"`);
+}
+if (spellings.length) throw new Error("These courses use American spelling:\n  " + spellings.join("\n  "));
 
 const out = resolve(root, argument("--out") ?? "output/rise-recording-jobs.json");
 mkdirSync(dirname(out), { recursive: true });

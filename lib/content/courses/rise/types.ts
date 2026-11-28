@@ -18,7 +18,8 @@ export type RiseBlock =
   | { kind: "flashcards"; heading: string; intro?: string; cards: { front: string; back: string }[] }
   | { kind: "process"; title: string; intro: string; steps: { title: string; body: string }[] }
   | { kind: "sorting"; heading: string; intro: string; categories: string[]; items: { text: string; category: number }[]; done: string }
-  | { kind: "scenario"; image: RiseImage; character?: RiseImage & { role: string }; title: string; setup: string;
+  /** A scene. The background image is optional: a course can be written and voiced before its images exist. */
+  | { kind: "scenario"; image?: RiseImage; character?: RiseImage & { role: string }; title: string; setup: string;
       /** Spoken lines before the question. Each is voiced by its cast member (C1–C8, docs/media-scripts/CAST.md) and named by role. */
       lines?: RiseLine[];
       question: string; options: { text: string; feedback: string; best?: boolean }[] }
