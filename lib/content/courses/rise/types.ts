@@ -4,6 +4,8 @@
  * follows until it is pressed. Structure reference: rise-course-redesign/HOW-RISE-COURSES-ARE-BUILT.md (project folder).
  * Progress lives only in the learner's own browser; knowledge checks give feedback and keep no score.
  */
+import type { AskIntent } from "../../types";
+
 export type RiseImage = { src: string; alt: string };
 
 export type RiseBlock =
@@ -18,7 +20,8 @@ export type RiseBlock =
   | { kind: "flashcards"; heading: string; intro?: string; cards: { front: string; back: string }[] }
   | { kind: "process"; title: string; intro: string; steps: { title: string; body: string }[] }
   | { kind: "sorting"; heading: string; intro: string; categories: string[]; items: { text: string; category: number }[]; done: string }
-  | { kind: "scenario"; image: RiseImage; character?: RiseImage & { role: string }; title: string; setup: string;
+  /** A scene. The background image is optional: a course can be written and voiced before its images exist. */
+  | { kind: "scenario"; image?: RiseImage; character?: RiseImage & { role: string }; title: string; setup: string;
       /** Spoken lines before the question. Each is voiced by its cast member (C1–C8, docs/media-scripts/CAST.md) and named by role. */
       lines?: RiseLine[];
       question: string; options: { text: string; feedback: string; best?: boolean }[] }
@@ -38,6 +41,10 @@ export type RiseCourse = {
   id: string;
   title: string;
   eyebrow: string;
+  /** When this course's content was last reviewed, as YYYY-MM-DD. Search and Ask report it. */
+  reviewed: string;
+  /** The kinds of question this course helps with, so Ask can prefer it for them. */
+  intents: AskIntent[];
   summary: string;
   description: string[];
   cover: RiseImage;

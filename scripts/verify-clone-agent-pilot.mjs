@@ -15,7 +15,12 @@ if (process.env.PAC_CLONE_AGENTS === "on") {
     // Owner-requested copy in the "Gary Banks" workspace (2026-11-07); shares the same Supabase databases.
     "0de310b5-4c71-4696-ab9d-5c78c62e1fbb": { origin: "https://one-people-access-culture.up.railway.app", store: "postgres" },
   };
-  const target = deployments[process.env.RAILWAY_SERVICE_ID];
+  // A Railway service is known by the identifier Railway gives it. A Google Cloud Run service is known
+  // by the name Cloud Run gives it (K_SERVICE), written here as "cloud-run:<name>". No Cloud Run service
+  // is authorized yet: the owner adds one line above, with its exact public address, when it exists
+  // (docs/GOOGLE-CLOUD-MIGRATION.md). Until then a Cloud Run start is refused like any unknown service.
+  const cloudRun = !process.env.RAILWAY_SERVICE_ID && process.env.K_SERVICE ? `cloud-run:${process.env.K_SERVICE}` : undefined;
+  const target = deployments[process.env.RAILWAY_SERVICE_ID ?? cloudRun];
   if (!target) throw new Error("Agent rollout must run in an owner-authorized service.");
   if (process.env.PAC_STORE !== target.store) throw new Error("Preserve this application's designated store.");
   const root = resolve(".data");
@@ -23,6 +28,8 @@ if (process.env.PAC_CLONE_AGENTS === "on") {
   // With records in the database and media in the bucket, nothing durable lives on local disk, so
   // the service may run without a volume and updates can start the new release before the old stops.
   const volumeFree = process.env.PAC_RUNTIME_RECORDS?.trim().toLowerCase() === "postgres" && process.env.PAC_PUBLIC_MEDIA_STORE?.trim().toLowerCase() === "bucket";
+  // Cloud Run has no durable disk at all, so there is no volume to fall back on.
+  if (cloudRun && !volumeFree) throw new Error("Cloud Run keeps nothing on disk: records must be in the database and media in the bucket.");
   if (volumeFree) {
     const needed = ["PAC_RUNTIME_DATABASE_URL", "PAC_OWNER_DATABASE_URL", "PAC_MEDIA_BUCKET_ENDPOINT", "PAC_MEDIA_BUCKET_NAME", "PAC_MEDIA_BUCKET_ACCESS_KEY_ID", "PAC_MEDIA_BUCKET_SECRET_ACCESS_KEY"];
     if (needed.some(name => !process.env[name]?.trim())) throw new Error("Volume-free storage is selected but its database or bucket settings are incomplete.");
