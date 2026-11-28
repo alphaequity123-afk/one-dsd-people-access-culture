@@ -61,7 +61,9 @@ Each step leaves Railway running and can be undone by pointing back at it.
 
 ## What is already prepared in the repository
 
-- **`Dockerfile` and `.dockerignore`.** Cloud Run needs a container, and Railway never used one.
+- **`deploy/google/Dockerfile`** and its ignore list. Cloud Run needs a container, and Railway never
+  used one. It must stay out of the repository root, or Railway builds from it and the deploy fails.
+ 
   **This file has not been built**: Docker is not installed on the machine it was written on. The
   first build is a test of it.
 - **The startup check knows about Cloud Run.** `scripts/verify-clone-agent-pilot.mjs` lets the
