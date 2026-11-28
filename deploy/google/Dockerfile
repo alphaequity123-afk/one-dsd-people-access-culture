@@ -1,7 +1,9 @@
 # syntax=docker/dockerfile:1.7
 #
 # One DSD People, Access and Culture, as a container for Google Cloud Run.
-# Railway does not use this file; it builds with Railpack (railpack.json).
+# Railway does not use this file: it builds with Railpack (railpack.json). Keep it in deploy/google/.
+# Railway builds from any Dockerfile at the repository root, and one there once failed a production deploy.
+# Its ignore list is Dockerfile.dockerignore beside it.
 #
 # NOT YET BUILT. It was written without Docker available, from what the Railway build is known to do.
 # Treat the first build as a test of this file. docs/GOOGLE-CLOUD-MIGRATION.md has the steps.
@@ -10,7 +12,7 @@
 # from the asset store and compiles the NEXT_PUBLIC_ values into the pages. They are passed as one
 # environment file, mounted for the build step only. Nothing in it is written into the image.
 #
-#   docker build --secret id=build_env,src=build.env -t one-dsd-pac .
+#   docker build -f deploy/google/Dockerfile --secret id=build_env,src=build.env -t one-dsd-pac .
 
 FROM node:24.14.0-bookworm-slim AS build
 # Debian rather than Alpine: onnxruntime-node, which runs the search model, needs glibc.

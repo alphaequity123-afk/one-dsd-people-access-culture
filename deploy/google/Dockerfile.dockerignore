@@ -1,0 +1,16 @@
+# Kept out of the container build. Secrets and local state first.
+.env
+.env.*
+!.env.example
+build.env
+*.env
+.data
+.git
+.github
+node_modules
+.next
+output
+*.log
+.preview-rise.sh
+Dockerfile
+.dockerignore
