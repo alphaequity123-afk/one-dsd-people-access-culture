@@ -18,6 +18,8 @@ export const bfSayWhatHappened: RiseCourse = {
   id: "bf-03-say-what-happened",
   title: "Say what happened",
   eyebrow: "Before it becomes formal · Course 3 of 7",
+  reviewed: "2026-11-28",
+  intents: ["workplace_culture", "next_actions"],
   summary: "The step that is skipped more than any other, and the one that decides whether someone raises the next thing or files it instead.",
   description: [
     "Someone told you something. You looked into it. Then the work moved on, and they never heard the outcome. From where they stand, nothing happened — and the next time, they will choose a route that has to produce an answer.",

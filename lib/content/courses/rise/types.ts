@@ -4,6 +4,8 @@
  * follows until it is pressed. Structure reference: rise-course-redesign/HOW-RISE-COURSES-ARE-BUILT.md (project folder).
  * Progress lives only in the learner's own browser; knowledge checks give feedback and keep no score.
  */
+import type { AskIntent } from "../../types";
+
 export type RiseImage = { src: string; alt: string };
 
 export type RiseBlock =
@@ -39,6 +41,10 @@ export type RiseCourse = {
   id: string;
   title: string;
   eyebrow: string;
+  /** When this course's content was last reviewed, as YYYY-MM-DD. Search and Ask report it. */
+  reviewed: string;
+  /** The kinds of question this course helps with, so Ask can prefer it for them. */
+  intents: AskIntent[];
   summary: string;
   description: string[];
   cover: RiseImage;

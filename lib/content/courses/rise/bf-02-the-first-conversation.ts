@@ -18,6 +18,8 @@ export const bfTheFirstConversation: RiseCourse = {
   id: "bf-02-the-first-conversation",
   title: "The first conversation",
   eyebrow: "Before it becomes formal · Course 2 of 7",
+  reviewed: "2026-11-28",
+  intents: ["workplace_culture", "facilitation", "next_actions"],
   summary: "What to do in the first few minutes and the first few days, when someone brings you something or you take something to someone.",
   description: [
     "The first conversation decides most of what follows. Not because people need it to go perfectly, but because they need it to happen, and then to be followed by something.",

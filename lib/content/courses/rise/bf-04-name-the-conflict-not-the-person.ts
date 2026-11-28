@@ -18,6 +18,8 @@ export const bfNameTheConflict: RiseCourse = {
   id: "bf-04-name-the-conflict-not-the-person",
   title: "Name the conflict, not the person",
   eyebrow: "Before it becomes formal · Course 4 of 7",
+  reviewed: "2026-11-28",
+  intents: ["workplace_culture", "practice_method"],
   summary: "Most stuck conflicts are stuck because of how they are described. Describe the thing instead of the person and it usually becomes ordinary work.",
   description: [
     "Two people can want the same outcome and still be locked in a disagreement, because each has described the problem as the other person. A conflict about a person has only two endings: someone changes who they are, or someone leaves.",

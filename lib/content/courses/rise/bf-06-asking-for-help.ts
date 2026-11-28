@@ -19,6 +19,8 @@ export const bfAskingForHelp = {
   id: "bf-06-asking-for-help",
   title: "Asking for help before it is formal",
   eyebrow: "Before it becomes formal · Course 6 of 7",
+  reviewed: "2026-11-28",
+  intents: ["facilitation", "escalation", "next_actions"],
   summary: "The conversation did not work, or you cannot have it. Here is who you can turn to, what each of them actually is, and what nobody can promise you.",
   description: [
     "Between working it out yourself and making a formal complaint there is more room than most people know about. A supervisor, their supervisor, a facilitated conversation, a steward where you are represented, the state's mediation resource, or simply a question to the people who administer the policies.",

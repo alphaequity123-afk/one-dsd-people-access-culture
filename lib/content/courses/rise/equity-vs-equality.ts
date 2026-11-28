@@ -10,6 +10,8 @@ export const equityVsEquality: RiseCourse = {
   id: "dc-s3-equity-vs-equality",
   title: "Equity vs. equality",
   eyebrow: "Start here · For all staff",
+  reviewed: "2026-11-27",
+  intents: ["policy_orientation", "access_barriers", "practice_method"],
   summary: "Two questions that make everyday work fairer: is the rule the same for everyone, and can everyone actually use it?",
   description: [
     "Fairness in public service often comes down to two questions. Equality asks whether a rule or opportunity is the same for everyone. Equity asks whether everyone can actually use it. You need both.",

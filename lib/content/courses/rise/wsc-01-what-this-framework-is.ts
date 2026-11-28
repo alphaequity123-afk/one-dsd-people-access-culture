@@ -35,6 +35,8 @@ export const wscWhatThisFrameworkIs: RiseCourse = {
   id: "wsc-01-what-this-framework-is",
   title: "What this framework is, and what it is not",
   eyebrow: "Workplace norms and power · Course 1 of 8",
+  reviewed: "2026-11-28",
+  intents: ["workplace_culture", "practice_method", "policy_orientation"],
   summary: "A framework about institutional habits, used the way its author asks: to examine a process with evidence, never to diagnose a colleague.",
   description: [
     "Some workplace routines feel so normal that nobody discusses their purpose any more. This series examines those routines, using the framework Tema Okun and Kenneth Jones developed from antiracism organizing, which names habits that can become ordinary in institutions shaped by racial hierarchy.",

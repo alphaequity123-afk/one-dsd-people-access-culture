@@ -30,6 +30,8 @@ export const bfMostThingsCanBeWorkedOut: RiseCourse = {
   id: "bf-01-most-things-can-be-worked-out",
   title: "Most things can be worked out",
   eyebrow: "Before it becomes formal · Course 1 of 7",
+  reviewed: "2026-11-28",
+  intents: ["workplace_culture", "escalation", "policy_orientation"],
   summary: "Ordinary workplace conflict is ordinary. This course helps you tell what kind of thing you are dealing with, and what can usually be done about it early.",
   description: [
     "Most of what goes wrong between people at work is not a policy violation. It is a misread message, a decision nobody explained, a workload that shifted without warning, two people who are each certain they are being reasonable.",

@@ -34,6 +34,8 @@ export const equityAnalysisToolkit: RiseCourse = {
   id: "dhs-equity-analysis-toolkit",
   title: "Equity Analysis Toolkit",
   eyebrow: "Start here · For all staff",
+  reviewed: "2026-11-27",
+  intents: ["practice_method", "policy_orientation", "next_actions"],
   summary: "Bring equity into your everyday work. Use evidence and people’s experiences to make decisions that improve access.",
   description: [
     "The DHS Equity Analysis Toolkit is a method, not a form. Used before a decision is final, it shows who a change will help, who will carry its costs, and what to change while there is still time. Used after the vote, it only decorates a choice that was already made.",

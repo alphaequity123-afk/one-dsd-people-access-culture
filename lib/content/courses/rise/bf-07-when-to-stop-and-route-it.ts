@@ -24,6 +24,8 @@ export const bfWhenToStopAndRouteIt = {
   id: "bf-07-when-to-stop-and-route-it",
   title: "When to stop and route it",
   eyebrow: "Before it becomes formal · Course 7 of 7",
+  reviewed: "2026-11-28",
+  intents: ["escalation", "policy_orientation", "uncertainty_authority"],
   summary: "Six situations where working it out locally is the wrong answer, how to recognize them, and how to hand something on well.",
   description: [
     "This series has been about resolving things early, because most things can be. This course is about the exceptions, and it is the most important one in the set.",

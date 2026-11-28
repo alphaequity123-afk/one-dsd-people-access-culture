@@ -25,6 +25,8 @@ export const bfConflictAcrossDifference: RiseCourse = {
   id: "bf-05-conflict-across-difference",
   title: "Conflict across difference",
   eyebrow: "Before it becomes formal · Course 5 of 7",
+  reviewed: "2026-11-28",
+  intents: ["intercultural", "workplace_culture"],
   summary: "People handle disagreement differently. Knowing that helps you ask better questions. It never tells you anything about the person in front of you.",
   description: [
     "Two people can both be handling a disagreement well and each conclude the other is handling it badly. One says the thing plainly and considers that respect. The other raises it indirectly and considers that respect. Both are right about themselves.",
