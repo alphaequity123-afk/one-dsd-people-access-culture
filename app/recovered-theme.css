@@ -495,3 +495,5 @@ html body main .pac-more summary { cursor: pointer; font-weight: 650; color: #00
   html body main .pac-band-text { padding: 28px 20px; }
   html body main .pac-band-picture { order: -1; min-height: 0; max-height: 200px; }
 }
+html body:not(#x) main .pac-band :is(h1, h1 *) { color: #fff !important; }
+html body:not(#x) main .pac-band :is(p, .pac-band-text > p) { color: #e3eef8 !important; }
