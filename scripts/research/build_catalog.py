@@ -80,6 +80,14 @@ def build():
         items.append(entry(title=title, type='Research studies', evidence='Published study or article', authors=authors, year=year,
                            source=venue, href=f'https://doi.org/{doi}', note=about, topics=topics_for(title, about, 'culture')))
 
+    # Organization case studies. Labeled so they never pass as research.
+    source = (ROOT / 'lib/content/cq-case-studies.ts').read_text(encoding='utf8')
+    for m in re.finditer(r'\{ id: "([a-z-]+)", title: "(.*?)", setting: "(.*?)",\s+did: "(.*?)",', source, re.S):
+        slug, title, setting, did = m.groups()
+        items.append(entry(title=title, type='Case studies', evidence='Organization case study (not independent research)', source='Cultural Intelligence Center',
+                           href=f'/learn/cultural-intelligence/research/case-studies#{slug}', note=f'{setting}. {did}'[:220],
+                           topics=topics_for(title, setting, did, 'culture')))
+
     # 2. Outside sources cited anywhere in the program.
     register = load('data/source-register/source-register.json')
     for s in register['sources']:

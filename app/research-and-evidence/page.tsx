@@ -59,7 +59,7 @@ export default async function ResearchAndEvidencePage({ searchParams }: { search
           const count = RESEARCH_ENTRIES.filter(e => e.type === s.name).length;
           return count ? <li key={s.name}><Link href={href({ section: s.name })}><strong>{s.name}</strong><span>{s.about}</span><em>{count} entries</em></Link></li> : null;
         })}</ul>
-        <p><Link href="/learn/cultural-intelligence/research">Cultural intelligence research, explained in plain language</Link></p>
+        <p><Link href="/learn/cultural-intelligence/research">Cultural intelligence research, explained in plain language</Link> · <Link href="/learn/cultural-intelligence/research/case-studies">Cultural intelligence case studies</Link></p>
       </section>
       <section aria-labelledby="training-title">
         <h2 id="training-title">Find a basis for training</h2>

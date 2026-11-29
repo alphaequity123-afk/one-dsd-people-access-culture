@@ -22,6 +22,7 @@ export const RESEARCH_ENTRIES = records as ResearchEntry[];
 
 export const RESEARCH_SECTIONS: { name: string; about: string }[] = [
   { name: "Research studies", about: "Peer-reviewed studies and published articles." },
+  { name: "Case studies", about: "Accounts of how organizations applied an approach. Not independent research." },
   { name: "Data and measures", about: "Population data, statistics and the agency's equity measures." },
   { name: "Laws and policies", about: "Statutes, rules, orders and plain-language policy summaries." },
   { name: "Government guidance and reports", about: "Guidance, evaluations and reports from public agencies." },
