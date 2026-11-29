@@ -1,0 +1,132 @@
+{
+ "course": "ls-05-procedural",
+ "lesson": "ls-05-procedural-1",
+ "title": "The rule is the boss",
+ "speakers": {
+  "k": {
+   "cast": 2,
+   "label": "LaToya"
+  },
+  "j": {
+   "cast": 4,
+   "label": "John"
+  },
+  "a": {
+   "cast": 5,
+   "label": "Supervisor"
+  },
+  "b": {
+   "cast": 6,
+   "label": "Case manager"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Authority in writing",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "The rule decides, not the person",
+    "The same steps for everyone",
+    "A record of what was done"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "I have complained about paperwork my whole career. Tell me why I am wrong."
+    ],
+    [
+     "k",
+     0,
+     "You are not entirely wrong. But think about what a written rule replaces."
+    ],
+    [
+     "j",
+     1,
+     "Somebody deciding however they feel that day."
+    ],
+    [
+     "k",
+     2,
+     "Right. In procedural leadership the authority sits in the rule, not in the leader. That is its whole promise."
+    ]
+   ]
+  },
+  {
+   "heading": "A favor refused",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A request to skip the line",
+    "The rule applies to everyone",
+    "Nobody had to know anybody"
+   ],
+   "lines": [
+    [
+     "b",
+     0,
+     "A commissioner's office called. They would like this application moved to the front."
+    ],
+    [
+     "a",
+     1,
+     "What does the procedure say about order?"
+    ],
+    [
+     "b",
+     1,
+     "Date received, unless there is a documented emergency."
+    ],
+    [
+     "a",
+     2,
+     "Then it keeps its place. If there is an emergency, we document it the same way we would for anyone."
+    ]
+   ]
+  },
+  {
+   "heading": "What that protected",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "No favoritism",
+    "No depending on connections",
+    "Rights that hold"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Somebody further back in that line just got treated fairly, and will never know it."
+    ],
+    [
+     "j",
+     1,
+     "Because the rule did not care who was calling."
+    ],
+    [
+     "k",
+     1,
+     "Rules like that are also how civil rights and accessibility duties get carried out every day, not just when someone remembers."
+    ],
+    [
+     "j",
+     2,
+     "So where does it go wrong?"
+    ],
+    [
+     "k",
+     2,
+     "When following the rule becomes the goal, and the person it was written for drops out of view."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "course": "ls-07-participative",
+ "lesson": "ls-07-participative-1",
+ "title": "Before we decide",
+ "speakers": {
+  "k": {
+   "cast": 6,
+   "label": "Robert"
+  },
+  "j": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "a": {
+   "cast": 1,
+   "label": "Team lead"
+  },
+  "b": {
+   "cast": 2,
+   "label": "Program specialist"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Asking first",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Input comes before the decision",
+    "The leader still decides",
+    "People hear the reasons"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "I like being asked. I will admit I also like when the meeting ends."
+    ],
+    [
+     "k",
+     0,
+     "Both are fair. Participative leadership gathers real input before a decision, shares what was heard, and then the leader makes the call."
+    ],
+    [
+     "j",
+     1,
+     "So it is not a vote."
+    ],
+    [
+     "k",
+     2,
+     "Not usually. The leader keeps the decision and owes people the reasoning."
+    ]
+   ]
+  },
+  {
+   "heading": "The new intake form",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A draft is shared early",
+    "The team is asked what it misses",
+    "A problem surfaces in time"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "This is a draft of the new intake form. I decide on Friday. Before then, tell me what it gets wrong."
+    ],
+    [
+     "b",
+     1,
+     "Question six asks for a home address. Some of the people I see do not have one."
+    ],
+    [
+     "a",
+     1,
+     "What happens to them at question six now?"
+    ],
+    [
+     "b",
+     2,
+     "The form will not let them continue."
+    ]
+   ]
+  },
+  {
+   "heading": "What asking bought",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Better information",
+    "A fix before launch",
+    "People who own the result"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "That one answer may have saved hundreds of people from a dead end."
+    ],
+    [
+     "j",
+     1,
+     "And the team lead could not have known it from behind a desk."
+    ],
+    [
+     "k",
+     1,
+     "That is the strength. The people closest to the work see what the designer cannot."
+    ],
+    [
+     "j",
+     2,
+     "And when they are asked, they tend to stand behind the result."
+    ],
+    [
+     "k",
+     2,
+     "The cost is time and care. Input has to be gathered well, and people need to hear what became of it."
+    ]
+   ]
+  }
+ ]
+}

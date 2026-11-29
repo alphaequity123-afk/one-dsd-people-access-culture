@@ -1,0 +1,132 @@
+{
+ "course": "ls-14-ethical",
+ "lesson": "ls-14-ethical-1",
+ "title": "The same rules for everyone",
+ "speakers": {
+  "k": {
+   "cast": 4,
+   "label": "John"
+  },
+  "j": {
+   "cast": 7,
+   "label": "Takoda"
+  },
+  "a": {
+   "cast": 5,
+   "label": "Supervisor"
+  },
+  "b": {
+   "cast": 6,
+   "label": "Case manager"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Values you can see",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Decisions follow stated principles",
+    "Especially when it costs something",
+    "The same for everyone"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "Every leader thinks they are ethical. What makes this a style?"
+    ],
+    [
+     "k",
+     0,
+     "That the principles are stated, and they decide things, including when it is inconvenient."
+    ],
+    [
+     "j",
+     1,
+     "Honesty, fairness, accountability."
+    ],
+    [
+     "k",
+     2,
+     "And applied the same way to the favorite and to the newcomer. That last part is the hard part."
+    ]
+   ]
+  },
+  {
+   "heading": "The exception",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A strong performer crosses a line",
+    "A colleague wonders what will happen",
+    "The standard holds"
+   ],
+   "lines": [
+    [
+     "b",
+     0,
+     "I heard what happened in the unit meeting. Is anything going to be done? He is your best closer."
+    ],
+    [
+     "a",
+     0,
+     "Yes. I spoke with him yesterday. The comment was not acceptable, and I told him so."
+    ],
+    [
+     "b",
+     1,
+     "I honestly did not expect that."
+    ],
+    [
+     "a",
+     1,
+     "If the standard only applies to people we can afford to lose, it is not a standard."
+    ],
+    [
+     "b",
+     2,
+     "Then I believe it applies to me too."
+    ]
+   ]
+  },
+  {
+   "heading": "What the team learned",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "The rule is real",
+    "Reporting is worth it",
+    "Trust has a basis"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Listen to the case manager's last line. Then I believe it applies to me too."
+    ],
+    [
+     "j",
+     1,
+     "Meaning it protects them too."
+    ],
+    [
+     "k",
+     1,
+     "That is what consistent accountability buys. People will report a problem if they have seen that it leads somewhere."
+    ],
+    [
+     "k",
+     2,
+     "And that matters most to people with the least standing, who have the most to lose by speaking."
+    ]
+   ]
+  }
+ ]
+}

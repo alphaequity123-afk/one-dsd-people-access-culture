@@ -98,3 +98,9 @@ body.dsd-calm .od .home-hero-image{display:block;width:100%;max-width:none;heigh
 @media (prefers-reduced-motion: reduce), print {
   .home-hero-video[data-visible="true"] { visibility: hidden; }
 }
+.home-title p.home-tagline{color:#003865;font-size:1.4rem;font-weight:600;margin:0 0 10px}
+
+/* Introduction video under the landing picture. */
+.home-intro{max-width:960px;margin:28px auto;padding:0 20px}
+.home-intro h2{color:#003865;font-size:1.4rem;margin:0 0 12px}
+.home-intro video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f3f5f8;border:1px solid #cdd7e2;border-radius:8px}

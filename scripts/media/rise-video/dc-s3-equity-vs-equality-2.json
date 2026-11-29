@@ -1,0 +1,161 @@
+{
+ "course": "dc-s3-equity-vs-equality",
+ "lesson": "dc-s3-equity-vs-equality-2",
+ "title": "Separate the requirement from the route",
+ "speakers": {
+  "kelly": {
+   "cast": 2,
+   "label": "LaToya"
+  },
+  "john": {
+   "cast": 4,
+   "label": "John"
+  },
+  "case": {
+   "cast": 7,
+   "label": "Case manager"
+  },
+  "spec": {
+   "cast": 8,
+   "label": "Program specialist"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Two things that look like one",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "The requirement: what is truly needed",
+    "The route: how we ask for it",
+    "Mixed together, nothing seems fixable"
+   ],
+   "lines": [
+    [
+     "kelly",
+     0,
+     "A lot of stuck conversations come from treating two different things as one rule."
+    ],
+    [
+     "john",
+     0,
+     "Which two?"
+    ],
+    [
+     "kelly",
+     0,
+     "What the program needs in order to decide, and the way we happen to collect it."
+    ],
+    [
+     "john",
+     1,
+     "An address and a document on one side. And on the other side, a button for uploading it."
+    ],
+    [
+     "kelly",
+     2,
+     "Exactly. One may be fixed in law or policy. The other might just be how somebody built the page."
+    ]
+   ]
+  },
+  {
+   "heading": "Stuck at the upload",
+   "pair": [
+    "case",
+    "spec"
+   ],
+   "points": [
+    "The document is in hand",
+    "The button will not work",
+    "Two quick answers, both wrong"
+   ],
+   "lines": [
+    [
+     "case",
+     0,
+     "They have the document right here. The upload button just will not work for them."
+    ],
+    [
+     "spec",
+     2,
+     "Then we either deny it today or waive everything. Which is faster?"
+    ],
+    [
+     "case",
+     1,
+     "Neither one fixes the button. Is there another permitted way to send the same document?"
+    ]
+   ]
+  },
+  {
+   "heading": "Why both shortcuts fail",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "Denying punishes the method",
+    "Waiving changes the decision",
+    "The barrier is still there"
+   ],
+   "lines": [
+    [
+     "john",
+     0,
+     "I understand the pull. Both of those close the ticket."
+    ],
+    [
+     "kelly",
+     0,
+     "One says a broken button means you did not qualify. That is not what happened."
+    ],
+    [
+     "john",
+     1,
+     "Dropping every requirement could go further than our role allows."
+    ],
+    [
+     "kelly",
+     2,
+     "Right. And the next person still meets the same button."
+    ]
+   ]
+  },
+  {
+   "heading": "Walk the whole path",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "How did they hear about it?",
+    "Where does it go after sending?",
+    "Do they know it arrived?"
+   ],
+   "lines": [
+    [
+     "kelly",
+     0,
+     "I like to walk it as if I had never seen it. How did I find out, and could I follow the instructions?"
+    ],
+    [
+     "kelly",
+     1,
+     "Then, once I send something, who gets it? A new route that drops it on the way is not a route."
+    ],
+    [
+     "kelly",
+     2,
+     "And does anyone tell me it arrived?"
+    ],
+    [
+     "john",
+     2,
+     "Because otherwise I send it three times, or I give up."
+    ]
+   ]
+  }
+ ]
+}

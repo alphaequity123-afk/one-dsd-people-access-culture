@@ -35,7 +35,9 @@ export type RiseBlock =
 export type RiseLine = { cast: number; role: string; text: string; audio?: string };
 /** Lesson narration, read by the narrator voice (Kelly, C3). The script is kept beside the audio as its transcript. */
 export type RiseNarration = { src?: string; seconds?: number; script: string };
-export type RiseLesson = { id: string; title: string; minutes: number; blocks: RiseBlock[]; narration?: RiseNarration };
+/** A video lesson: still cast pictures, a recorded discussion and captions (scripts/media/rise-video). */
+export type RiseVideo = { src: string; captions: string; poster: string; seconds: number; transcript: string[] };
+export type RiseLesson = { id: string; title: string; minutes: number; blocks: RiseBlock[]; narration?: RiseNarration; video?: RiseVideo };
 export type RiseSection = { title: string; lessons: RiseLesson[] };
 export type RiseCourse = {
   id: string;
@@ -45,6 +47,8 @@ export type RiseCourse = {
   reviewed: string;
   /** The kinds of question this course helps with, so Ask can prefer it for them. */
   intents: AskIntent[];
+  /** Selected video courses open on their own, without the website banner, Ask or footer (owner, 2026-11-28). */
+  presentation?: "video";
   summary: string;
   description: string[];
   cover: RiseImage;

@@ -13,3 +13,5 @@
 .enter:hover { background: #005780; }
 .welcome a:focus-visible { outline: 3px solid #005793; outline-offset: 4px; }
 @media (max-width: 600px) { .entry { padding: 20px 16px 32px; } .enter { min-height: 48px; } }
+.tagline { margin: 0; padding: 0 20px 16px; text-align: center; color: #003865; background: #f3f5f8; font-weight: 600; font-size: clamp(18px, 2.2vw, 24px); }
+.title { padding-bottom: 6px; }

@@ -1,0 +1,132 @@
+{
+ "course": "ls-04-transactional",
+ "lesson": "ls-04-transactional-1",
+ "title": "A clear deal",
+ "speakers": {
+  "k": {
+   "cast": 4,
+   "label": "John"
+  },
+  "j": {
+   "cast": 7,
+   "label": "Takoda"
+  },
+  "a": {
+   "cast": 5,
+   "label": "Supervisor"
+  },
+  "b": {
+   "cast": 6,
+   "label": "Case manager"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Knowing where you stand",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Expectations are stated",
+    "Results are measured",
+    "Consequences follow"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "There is something restful about a job where you know exactly what counts."
+    ],
+    [
+     "k",
+     0,
+     "There is. Transactional leadership is built on that. Here is what is expected, here is how we measure it, and here is what follows."
+    ],
+    [
+     "j",
+     1,
+     "No guessing about what the boss really wants."
+    ],
+    [
+     "k",
+     2,
+     "And no depending on whether the boss happens to like you."
+    ]
+   ]
+  },
+  {
+   "heading": "The review",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "The standard was written down",
+    "The same for everyone",
+    "The result is not a surprise"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "We agreed on three things in January. Reviews done within ten days, notes complete, and follow-up calls made."
+    ],
+    [
+     "b",
+     1,
+     "I met the first two. I fell behind on calls in March."
+    ],
+    [
+     "a",
+     1,
+     "That matches what I have. Let us talk about what got in the way of the calls."
+    ],
+    [
+     "b",
+     2,
+     "I appreciate that I knew what you would be looking at."
+    ]
+   ]
+  },
+  {
+   "heading": "Why that feels fair",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "The rule came before the judgment",
+    "Everyone had the same rule",
+    "It buys reliability"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Notice the order. The standard came first, and the judgment came second."
+    ],
+    [
+     "j",
+     1,
+     "So the case manager was measured against something they had already seen."
+    ],
+    [
+     "k",
+     1,
+     "That is the strength. It makes work reliable, and it makes evaluation harder to bend."
+    ],
+    [
+     "j",
+     2,
+     "And the limit?"
+    ],
+    [
+     "k",
+     2,
+     "It gets what it asks for. People do the counted thing. What is not counted can fade."
+    ]
+   ]
+  }
+ ]
+}

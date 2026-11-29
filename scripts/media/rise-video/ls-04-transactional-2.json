@@ -1,0 +1,161 @@
+{
+ "course": "ls-04-transactional",
+ "lesson": "ls-04-transactional-2",
+ "title": "What the number rewards",
+ "speakers": {
+  "k": {
+   "cast": 6,
+   "label": "Robert"
+  },
+  "j": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "a": {
+   "cast": 1,
+   "label": "Team lead"
+  },
+  "b": {
+   "cast": 2,
+   "label": "Program specialist"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "A measure with a side effect",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "A target looks neutral",
+    "Some calls take longer for good reason",
+    "The target does not know that"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Let me give you a number. Calls closed per hour."
+    ],
+    [
+     "j",
+     0,
+     "Sounds sensible. You want people served quickly."
+    ],
+    [
+     "k",
+     1,
+     "Now think about a call with an interpreter. Everything is said twice."
+    ],
+    [
+     "j",
+     2,
+     "So that call takes twice as long, and the person who took it looks slow."
+    ]
+   ]
+  },
+  {
+   "heading": "The scoreboard",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "Results are posted",
+    "Careful work ranks last",
+    "The lesson is to avoid those calls"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "The monthly numbers are up. You are at the bottom for calls per hour."
+    ],
+    [
+     "b",
+     1,
+     "I take most of the interpreter calls, and the ones where someone needs the form read aloud."
+    ],
+    [
+     "a",
+     1,
+     "The target is the same for everyone."
+    ],
+    [
+     "b",
+     2,
+     "Then the target is telling people not to take those calls."
+    ]
+   ]
+  },
+  {
+   "heading": "Following the incentive",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "People notice what is rewarded",
+    "Hard calls get passed along",
+    "Callers with the most barriers wait longest"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "Nobody set out to punish good service."
+    ],
+    [
+     "k",
+     0,
+     "No. The measure did it without anyone deciding to."
+    ],
+    [
+     "j",
+     1,
+     "What happens next on that team?"
+    ],
+    [
+     "k",
+     1,
+     "People learn which calls cost them. They get shorter with those callers, or pass them along."
+    ],
+    [
+     "k",
+     2,
+     "So the people who face the most barriers get the least patience. The number looks better every month."
+    ]
+   ]
+  },
+  {
+   "heading": "Work nobody counts",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Mentoring a new colleague",
+    "Serving on an equity committee",
+    "Explaining the system to a family"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "There is a second gap. Some of the most valuable work has no column."
+    ],
+    [
+     "j",
+     1,
+     "Helping a new colleague. Sitting on a committee. Translating a letter informally because no one else can."
+    ],
+    [
+     "k",
+     2,
+     "That work often falls to the same people. If the review counts only output, their extra effort disappears from the record."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "course": "ls-09-adaptive-situational",
+ "lesson": "ls-09-adaptive-situational-1",
+ "title": "No single way",
+ "speakers": {
+  "k": {
+   "cast": 4,
+   "label": "John"
+  },
+  "j": {
+   "cast": 7,
+   "label": "Takoda"
+  },
+  "a": {
+   "cast": 5,
+   "label": "Supervisor"
+  },
+  "b": {
+   "cast": 6,
+   "label": "Case manager"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Fit, not formula",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Different tasks need different leading",
+    "So do different people",
+    "The skill is reading the moment"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "After nine styles, I am ready for someone to tell me which one is right."
+    ],
+    [
+     "k",
+     0,
+     "This style says none of them is, all the time. The work is choosing what fits this problem and this person, today."
+    ],
+    [
+     "j",
+     1,
+     "So the same leader might direct on Monday and step back on Tuesday."
+    ],
+    [
+     "k",
+     2,
+     "With the same person, even. Someone can be expert in one task and brand new at another."
+    ]
+   ]
+  },
+  {
+   "heading": "Two tasks, one person",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "Expert at assessments",
+    "New to the budget tool",
+    "Support changes with the task"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "Your assessments need nothing from me. Run them your way."
+    ],
+    [
+     "b",
+     0,
+     "Thank you. The new budget tool is another story. I have never used it."
+    ],
+    [
+     "a",
+     1,
+     "Then for that, I will sit with you the first two times and we will go step by step."
+    ],
+    [
+     "b",
+     2,
+     "That is exactly the split I need."
+    ]
+   ]
+  },
+  {
+   "heading": "What made that work",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "The supervisor asked and listened",
+    "Support followed the task",
+    "Nobody was labeled"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "The case manager was not sorted into strong or weak."
+    ],
+    [
+     "j",
+     1,
+     "They were trusted where they were skilled and guided where they were new."
+    ],
+    [
+     "k",
+     1,
+     "And the supervisor did not guess. The case manager said what they needed."
+    ],
+    [
+     "k",
+     2,
+     "That is the heart of it. It also takes real judgment, which is where it can go wrong."
+    ]
+   ]
+  }
+ ]
+}

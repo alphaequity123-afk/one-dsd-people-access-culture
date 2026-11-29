@@ -1,0 +1,132 @@
+{
+ "course": "ls-13-coaching",
+ "lesson": "ls-13-coaching-3",
+ "title": "Who gets coached",
+ "speakers": {
+  "k": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "j": {
+   "cast": 1,
+   "label": "Brian"
+  },
+  "a": {
+   "cast": 7,
+   "label": "Community liaison"
+  },
+  "b": {
+   "cast": 8,
+   "label": "Management analyst"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Why it helps",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Unwritten rules get explained",
+    "Honest feedback reaches more people",
+    "Growth fits the person"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "You called this one of the most practical levers. Why?"
+    ],
+    [
+     "k",
+     0,
+     "So much advancement depends on rules nobody writes down. How to prepare for an interview panel, how to write for executives."
+    ],
+    [
+     "k",
+     1,
+     "A good coach says those things out loud."
+    ],
+    [
+     "k",
+     2,
+     "And because coaching is individual, it can fit different ways of learning and communicating."
+    ]
+   ]
+  },
+  {
+   "heading": "The lunch",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "Informal mentoring",
+    "Offered to a few",
+    "Never announced"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "I learned today that the director takes two analysts to lunch each month and talks through their careers."
+    ],
+    [
+     "b",
+     1,
+     "I am one of them. I did not know it was not everyone."
+    ],
+    [
+     "a",
+     1,
+     "I have been here longer than both of you. I was never asked."
+    ],
+    [
+     "b",
+     2,
+     "You should be. I will say so, and I will ask how people are chosen."
+    ]
+   ]
+  },
+  {
+   "heading": "Two risks",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Coaching time is limited",
+    "It drifts to the familiar",
+    "It can push toward one mold"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Coaching takes time, so leaders ration it, usually without noticing how."
+    ],
+    [
+     "j",
+     1,
+     "And it goes to the people they find easy to talk to."
+    ],
+    [
+     "k",
+     1,
+     "That is the first risk. The second is subtler. Coaching someone to look and sound like the people already in charge."
+    ],
+    [
+     "j",
+     2,
+     "Speak up more. Be less direct. Be more direct."
+    ],
+    [
+     "k",
+     2,
+     "Useful coaching separates what the job requires from what is only a matter of style."
+    ]
+   ]
+  }
+ ]
+}

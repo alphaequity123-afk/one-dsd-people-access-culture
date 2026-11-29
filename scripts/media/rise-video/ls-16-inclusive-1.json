@@ -1,0 +1,137 @@
+{
+ "course": "ls-16-inclusive",
+ "lesson": "ls-16-inclusive-1",
+ "title": "Invited, able, heard",
+ "speakers": {
+  "k": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "j": {
+   "cast": 1,
+   "label": "Brian"
+  },
+  "a": {
+   "cast": 5,
+   "label": "Supervisor"
+  },
+  "b": {
+   "cast": 6,
+   "label": "Case manager"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Three tests",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Were you invited?",
+    "Could you take part fully?",
+    "Did it change anything?"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "Inclusive leadership. It sounds like being nice to everyone."
+    ],
+    [
+     "k",
+     0,
+     "It is more exact than that. I think of three tests."
+    ],
+    [
+     "k",
+     1,
+     "Were you invited? Could you take part fully? And did what you said have any effect?"
+    ],
+    [
+     "j",
+     2,
+     "Most places stop at the first one."
+    ],
+    [
+     "k",
+     2,
+     "Yes. The second and third are where inclusion actually happens."
+    ]
+   ]
+  },
+  {
+   "heading": "The meeting notes",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A contribution is made",
+    "It is credited to someone else",
+    "The leader corrects it"
+   ],
+   "lines": [
+    [
+     "b",
+     0,
+     "The summary says the new intake idea came from the planning group. It was mine. I raised it in March."
+    ],
+    [
+     "a",
+     0,
+     "You are right, and I should have caught that. I am sending a correction today with your name on it."
+    ],
+    [
+     "b",
+     1,
+     "Thank you. It matters for my review."
+    ],
+    [
+     "a",
+     1,
+     "It matters beyond that. I would like you to present it to the directors yourself."
+    ],
+    [
+     "b",
+     2,
+     "I would like that."
+    ]
+   ]
+  },
+  {
+   "heading": "Small things, all day",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Who is credited",
+    "Who is interrupted",
+    "Who is asked"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Nothing dramatic happened there. A name was left off a summary."
+    ],
+    [
+     "j",
+     1,
+     "And a year of those is a career."
+    ],
+    [
+     "k",
+     1,
+     "That is the point. Exclusion rarely arrives as one big act. It is hundreds of small moments."
+    ],
+    [
+     "k",
+     2,
+     "Inclusive leadership is noticing them and correcting them as they happen."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "course": "dc-s3-equity-vs-equality",
+ "lesson": "dc-s3-equity-vs-equality-3",
+ "title": "Ask about access, do not assume it",
+ "speakers": {
+  "kelly": {
+   "cast": 8,
+   "label": "Noor"
+  },
+  "john": {
+   "cast": 6,
+   "label": "Robert"
+  },
+  "sup": {
+   "cast": 5,
+   "label": "Supervisor"
+  },
+  "lead": {
+   "cast": 1,
+   "label": "Team lead"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Two people, two problems",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "People notice what reviews miss",
+    "One could not use the upload",
+    "One could not tell which documents"
+   ],
+   "lines": [
+    [
+     "kelly",
+     0,
+     "People who use a process see things a staff review walks right past."
+    ],
+    [
+     "john",
+     1,
+     "Say one person cannot move through the upload control."
+    ],
+    [
+     "kelly",
+     2,
+     "And another says the instructions never explained which documents count. Same form, two separate problems."
+    ],
+    [
+     "john",
+     2,
+     "Fix the button and the second person is still lost."
+    ]
+   ]
+  },
+  {
+   "heading": "The follow-up question",
+   "pair": [
+    "sup",
+    "lead"
+   ],
+   "points": [
+    "A concern is raised",
+    "Then comes a bigger ask",
+    "One person becomes a whole group"
+   ],
+   "lines": [
+    [
+     "sup",
+     0,
+     "Thank you for telling us about the navigation problem."
+    ],
+    [
+     "lead",
+     1,
+     "Could you also tell us what everyone with your disability needs?"
+    ],
+    [
+     "sup",
+     2,
+     "Let us not put that on them. What happened when you tried it, and what would have helped you?"
+    ]
+   ]
+  },
+  {
+   "heading": "What that question costs",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "Nobody speaks for a group",
+    "No diagnosis required",
+    "Ask about the task"
+   ],
+   "lines": [
+    [
+     "john",
+     0,
+     "The team lead meant well. They wanted to fix it for more than one person."
+    ],
+    [
+     "kelly",
+     0,
+     "I believe that. But it asks someone to represent people they have never met."
+    ],
+    [
+     "john",
+     1,
+     "And to make their disability the topic."
+    ],
+    [
+     "kelly",
+     2,
+     "When the topic is a form. Ask which step failed and what happened next. Nobody has to explain themselves to be taken seriously."
+    ]
+   ]
+  },
+  {
+   "heading": "Close the loop",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "Say what you learned",
+    "Say what is still open",
+    "If nothing changes, say why"
+   ],
+   "lines": [
+    [
+     "kelly",
+     0,
+     "Then go back to the person. Here is what we heard and what we will check."
+    ],
+    [
+     "john",
+     1,
+     "And if we cannot change it?"
+    ],
+    [
+     "kelly",
+     2,
+     "Tell them that, and why. People can live with a no far better than with silence."
+    ]
+   ]
+  }
+ ]
+}

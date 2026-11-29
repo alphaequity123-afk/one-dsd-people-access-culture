@@ -1,0 +1,597 @@
+// Written from scripts/media/rise-video/courses/ls-04-transactional.py; edit that file and rebuild.
+import type { RiseCourse } from "./types";
+
+export const lsTransactional: RiseCourse = {
+ "id": "ls-04-transactional",
+ "title": "Transactional leadership and equity",
+ "eyebrow": "Leadership styles and equity",
+ "presentation": "video",
+ "reviewed": "2026-11-28",
+ "intents": [
+  "workplace_culture",
+  "access_barriers",
+  "next_actions"
+ ],
+ "summary": "How clear expectations and measured results can make work fairer, and how the wrong measure can quietly punish good service.",
+ "description": [
+  "On the curriculum's scale, this style is double-edged. Clear measures can protect fairness, and they can also reward the wrong thing.",
+  "It is written for people who lead and for people who are led. It describes a style and the situations it creates. It does not ask you to label or diagnose anyone, and nothing here asks you to describe a personal experience."
+ ],
+ "cover": {
+  "src": "/images/covers/cw-learning-organization.webp",
+  "alt": "Three colleagues standing together, ready to talk."
+ },
+ "outcomes": [
+  "Describe transactional leadership in plain terms.",
+  "Explain how clear, shared criteria can reduce bias.",
+  "Spot a measure that works against access or good service.",
+  "Ask useful questions about what a number rewards."
+ ],
+ "sections": [
+  {
+   "title": "The style",
+   "lessons": [
+    {
+     "id": "ls-04-transactional-1",
+     "title": "A clear deal",
+     "minutes": 4,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Knowing where you stand. Expectations are stated. Results are measured. Consequences follow.",
+        "The review. The standard was written down. The same for everyone. The result is not a surprise.",
+        "Why that feels fair. The rule came before the judgment. Everyone had the same rule. It buys reliability."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "Your supervisor gives you three written goals for the year and asks if they are clear.",
+       "question": "What is worth asking now?",
+       "options": [
+        {
+         "text": "Nothing. Clear goals are clear goals.",
+         "feedback": "They may be. But now is the cheapest moment to find a problem, before you are judged on it."
+        },
+        {
+         "text": "\"How will each one be measured, and what happens to work that is not on this list?\"",
+         "feedback": "Yes. Knowing the measure and the blind spot in advance protects you and the people you serve.",
+         "best": true
+        },
+        {
+         "text": "\"Can we skip the goals this year?\"",
+         "feedback": "Without stated expectations, your review depends on impressions. That is rarely the fairer deal."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "flashcards",
+       "heading": "The parts of the deal",
+       "intro": "Select a card to turn it over.",
+       "cards": [
+        {
+         "front": "Expectation",
+         "back": "What is to be done, stated in advance."
+        },
+        {
+         "front": "Measure",
+         "back": "How anyone will know it was done."
+        },
+        {
+         "front": "Consequence",
+         "back": "What follows from meeting or missing it."
+        },
+        {
+         "front": "Blind spot",
+         "back": "Anything valuable that the measure does not count."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "What is the main strength of this style?",
+       "options": [
+        {
+         "text": "People know in advance what counts and how it is judged.",
+         "correct": true
+        },
+        {
+         "text": "It inspires people with a vision."
+        },
+        {
+         "text": "It avoids all measurement."
+        }
+       ],
+       "right": "Stated expectations and shared measures make work reliable and evaluation harder to bend.",
+       "wrong": "Think about what is known before the judgment is made."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Clear expectations are a form of fairness.",
+        "People do what is counted.",
+        "The scale describes styles and choices, never people."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Transactional leadership",
+       "step": "What it looks like",
+       "href": "/learn/leadership/styles/transactional",
+       "text": "Read the patterns on the style page and name one expectation in your work that is clearly stated."
+      }
+     ]
+    },
+    {
+     "id": "ls-04-transactional-2",
+     "title": "What the number rewards",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "A measure with a side effect. A target looks neutral. Some calls take longer for good reason. The target does not know that.",
+        "The scoreboard. Results are posted. Careful work ranks last. The lesson is to avoid those calls.",
+        "Following the incentive. People notice what is rewarded. Hard calls get passed along. Callers with the most barriers wait longest.",
+        "Work nobody counts. Mentoring a new colleague. Serving on an equity committee. Explaining the system to a family."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "A dashboard ranks staff by calls closed per hour. The colleague at the bottom takes most interpreter calls.",
+       "question": "What does the ranking actually show?",
+       "options": [
+        {
+         "text": "That your colleague is slow.",
+         "feedback": "That is what the chart says. It is not what is happening. The measure cannot tell a slow worker from a longer call."
+        },
+        {
+         "text": "That the measure penalizes the calls that take longer for good reason.",
+         "feedback": "Yes. The number is accurate and the conclusion is wrong. The measure needs adjusting, not the person.",
+         "best": true
+        },
+        {
+         "text": "That interpreter calls should go to someone faster.",
+         "feedback": "Speed is not the issue. Those calls take longer for everyone."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "accordion",
+       "heading": "Questions to ask of any measure",
+       "intro": "Select each heading.",
+       "items": [
+        {
+         "title": "Who looks worse for doing the right thing?",
+         "body": "If careful service lowers the score, the measure needs adjusting."
+        },
+        {
+         "title": "What does it leave out?",
+         "body": "List the valuable work that has no column."
+        },
+        {
+         "title": "Who chose it?",
+         "body": "A measure chosen without the people doing the work often misses what they know."
+        },
+        {
+         "title": "What would people do to hit it?",
+         "body": "Imagine the easiest way to raise the number, and ask whether you want that."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "sorting",
+       "heading": "Counted or uncounted?",
+       "intro": "In a typical review, which of these would show up?",
+       "categories": [
+        "Usually counted",
+        "Often uncounted"
+       ],
+       "items": [
+        {
+         "text": "Cases closed this month.",
+         "category": 0
+        },
+        {
+         "text": "Mentoring a new colleague.",
+         "category": 1
+        },
+        {
+         "text": "Training hours completed.",
+         "category": 0
+        },
+        {
+         "text": "Extra time with a caller who needs an interpreter.",
+         "category": 1
+        },
+        {
+         "text": "Deadlines met.",
+         "category": 0
+        },
+        {
+         "text": "Serving on an accessibility working group.",
+         "category": 1
+        }
+       ],
+       "done": "What is uncounted is not unimportant. A fair review finds a way to see it."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "A neutral-looking target can have unequal effects.",
+        "People follow the incentive.",
+        "Some of the most valuable work has no column."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Transactional leadership",
+       "step": "What you might notice",
+       "href": "/learn/leadership/styles/transactional",
+       "text": "Take one number your team reports and ask who looks worse for doing the right thing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Equity",
+   "lessons": [
+    {
+     "id": "ls-04-transactional-3",
+     "title": "Equity in the measures",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Where measuring helps. Values become commitments. Someone is answerable. Progress can be seen.",
+        "Criteria instead of impressions. Vague judgments invite bias. Written criteria narrow it. The same questions for everyone.",
+        "One hundred percent. Everyone completed the training. The practice did not change. The count was the goal.",
+        "Where measuring harms. A count can replace the purpose. People do the minimum. The real result goes unexamined."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "Your unit reports 100 percent completion of accessibility training. Documents are still going out inaccessible.",
+       "question": "What is the honest reading?",
+       "options": [
+        {
+         "text": "The training worked. The documents are a separate problem.",
+         "feedback": "That protects the number. But if practice did not change, the training has not yet done its job."
+        },
+        {
+         "text": "We measured attendance. We have not measured whether documents are accessible.",
+         "feedback": "Yes. Say it plainly. Then measure the thing people actually experience.",
+         "best": true
+        },
+        {
+         "text": "Staff are ignoring what they learned.",
+         "feedback": "Possibly, but blame comes too early. Check first whether they have the time, tools and templates to apply it."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "tabs",
+       "heading": "Helps or harms",
+       "intro": "Select each tab.",
+       "items": [
+        {
+         "label": "Accountability",
+         "body": "A named goal, owner and date make equity work more likely to happen."
+        },
+        {
+         "label": "Fair criteria",
+         "body": "Written standards applied to everyone leave less room for bias than impressions."
+        },
+        {
+         "label": "Box checking",
+         "body": "When the count becomes the goal, people do the minimum and the culture stays the same."
+        },
+        {
+         "label": "Invisible work",
+         "body": "Mentoring, committee service and navigating inaccessible systems often go unrecorded."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "Everyone completed a required training, but the practice has not changed. What does that suggest?",
+       "options": [
+        {
+         "text": "The measure counted attendance, not the result.",
+         "correct": true
+        },
+        {
+         "text": "The training was perfect."
+        },
+        {
+         "text": "Measurement should stop."
+        }
+       ],
+       "right": "A completion count shows who attended. A measure closer to the person served would show whether practice changed.",
+       "wrong": "Ask what the number actually counted."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Measure something close to the person served.",
+        "Written criteria leave bias less room.",
+        "A count is not the purpose."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Transactional leadership",
+       "step": "What it means for equity",
+       "href": "/learn/leadership/styles/transactional",
+       "text": "Use the style page to find one equity goal near you and ask who owns it and how anyone would know."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Choosing well",
+   "lessons": [
+    {
+     "id": "ls-04-transactional-4",
+     "title": "Measuring what matters",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Fix the measure, keep the clarity. Do not throw out measurement. Adjust what it counts. Add the purpose.",
+        "The scoreboard, revisited. Interpreter calls counted separately. Resolved on first contact matters. The person doing the work was asked.",
+        "Wherever you sit. If you set measures: test them first. If you are measured: describe the effect. Ask for the uncounted to be seen."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "You are asked to set a performance measure for your team.",
+       "question": "What do you do before posting it?",
+       "options": [
+        {
+         "text": "Post it and adjust if there are complaints.",
+         "feedback": "Fast, and the people harmed by a bad measure are often the least likely to complain."
+        },
+        {
+         "text": "Test it: who would score worse for serving someone well? Then ask the team.",
+         "feedback": "Yes. Ten minutes of testing can prevent a year of the wrong incentive.",
+         "best": true
+        },
+        {
+         "text": "Copy the measure another unit uses.",
+         "feedback": "It saves time and imports their blind spots along with it."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "process",
+       "title": "Test a measure",
+       "intro": "Before a measure is used, walk through these.",
+       "steps": [
+        {
+         "title": "State the purpose",
+         "body": "What is this number supposed to protect or improve?"
+        },
+        {
+         "title": "Find the hard case",
+         "body": "Who would score worse for serving someone well?"
+        },
+        {
+         "title": "Ask the people measured",
+         "body": "What do they see that the number misses?"
+        },
+        {
+         "title": "Adjust and review",
+         "body": "Change it, set a date, and look again."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "A measure makes interpreter calls look like poor performance. What is the best response?",
+       "options": [
+        {
+         "text": "Adjust the measure so careful service is not penalized.",
+         "correct": true
+        },
+        {
+         "text": "Stop taking interpreter calls."
+        },
+        {
+         "text": "Remove all measures."
+        }
+       ],
+       "right": "Keep the clarity, and change what the measure counts.",
+       "wrong": "Look for the answer that keeps fairness and fixes the side effect."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Keep the clarity, change the count.",
+        "Ask the people being measured.",
+        "Say what the measure is for."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Transactional leadership",
+       "step": "What to try",
+       "href": "/learn/leadership/styles/transactional",
+       "text": "Run one measure you know through the four steps."
+      }
+     ]
+    },
+    {
+     "id": "ls-04-transactional-5",
+     "title": "Your next step and knowledge check",
+     "minutes": 4,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "What we have seen. A clear deal. A number with a side effect. Measures that serve the purpose.",
+        "One small step. Pick one number. Ask who looks worse for doing right. Keep it yours.",
+        "Check your understanding. Five questions follow. Each one explains its answer. There is no score."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "Which describes transactional leadership?",
+       "options": [
+        {
+         "text": "Clear expectations, measured results and consequences.",
+         "correct": true
+        },
+        {
+         "text": "Leading mainly through personal charm."
+        },
+        {
+         "text": "Leaving people to set their own goals."
+        }
+       ],
+       "right": "It rests on a stated exchange: expectation, measure, consequence.",
+       "wrong": "Look for the stated deal."
+      },
+      {
+       "kind": "check",
+       "question": "How can written criteria support fairness?",
+       "options": [
+        {
+         "text": "They leave less room for impressions and bias.",
+         "correct": true
+        },
+        {
+         "text": "They guarantee there is no bias."
+        },
+        {
+         "text": "They make reviews unnecessary."
+        }
+       ],
+       "right": "Criteria narrow the room for bias, though they do not remove it.",
+       "wrong": "Criteria reduce bias. They do not end it."
+      },
+      {
+       "kind": "check",
+       "question": "What is the risk of a single speed target?",
+       "options": [
+        {
+         "text": "It can penalize staff who serve people facing more barriers.",
+         "correct": true
+        },
+        {
+         "text": "It makes everyone slower."
+        },
+        {
+         "text": "It has no effect on behavior."
+        }
+       ],
+       "right": "Some service takes longer for good reason, and a single target cannot tell.",
+       "wrong": "Think about calls that take longer for good reason."
+      },
+      {
+       "kind": "check",
+       "question": "Why can a 100 percent training completion rate mislead?",
+       "options": [
+        {
+         "text": "It counts attendance, not whether practice changed.",
+         "correct": true
+        },
+        {
+         "text": "It is always false."
+        },
+        {
+         "text": "Training never helps."
+        }
+       ],
+       "right": "Completion shows who attended. Results show whether anything changed.",
+       "wrong": "Ask what was actually counted."
+      },
+      {
+       "kind": "check",
+       "question": "What is a good first question about any measure?",
+       "options": [
+        {
+         "text": "Who looks worse for doing the right thing?",
+         "correct": true
+        },
+        {
+         "text": "How can we raise it fastest?"
+        },
+        {
+         "text": "Who is at the bottom?"
+        }
+       ],
+       "right": "That question finds the side effect before it does harm.",
+       "wrong": "Look for the question that protects good service."
+      },
+      {
+       "kind": "note",
+       "lead": "You have finished this course.",
+       "text": "Keep one question close: what does this number reward, and is that what we want?"
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Transactional leadership",
+       "step": "What next",
+       "href": "/learn/leadership/styles/transactional",
+       "text": "Return to the style page for the guardrails, and choose the one step that fits your role."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Leadership styles guide: transactional leadership",
+   "href": "/learn/leadership/styles/transactional",
+   "note": "The program's description of the style, its effects and practical guardrails, on which this course is built."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1432, Respectful Workplace",
+   "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+   "note": "The standard of conduct for respectful treatment at work."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1436, Harassment and Discrimination Prohibited",
+   "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+   "note": "Covers harassment, discrimination and retaliation, and the formal routes for reporting them."
+  }
+ ]
+};

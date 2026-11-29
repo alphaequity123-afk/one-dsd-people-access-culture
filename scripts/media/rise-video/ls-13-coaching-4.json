@@ -1,0 +1,127 @@
+{
+ "course": "ls-13-coaching",
+ "lesson": "ls-13-coaching-4",
+ "title": "Coaching everyone",
+ "speakers": {
+  "k": {
+   "cast": 7,
+   "label": "Takoda"
+  },
+  "j": {
+   "cast": 5,
+   "label": "Susan"
+  },
+  "a": {
+   "cast": 1,
+   "label": "Team lead"
+  },
+  "b": {
+   "cast": 2,
+   "label": "Program specialist"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Three habits",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "A development conversation with everyone",
+    "Specific feedback for everyone",
+    "Track who gets stretch work"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "How do I make this fair?"
+    ],
+    [
+     "k",
+     0,
+     "Have a real development conversation with every person you supervise. Not only the ones who ask."
+    ],
+    [
+     "k",
+     1,
+     "Give each of them something specific to work on."
+    ],
+    [
+     "k",
+     2,
+     "And keep a simple note of who gets the stretch assignments."
+    ]
+   ]
+  },
+  {
+   "heading": "The review, revisited",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "Specifics are given",
+    "A requirement is separated from style",
+    "A next step is agreed"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "I owe you a better answer. For the senior role, two things. Lead one project start to finish, and present results to the directors."
+    ],
+    [
+     "b",
+     1,
+     "I have not been offered either."
+    ],
+    [
+     "a",
+     1,
+     "That is on me. The spring review is yours to lead. And you do not need to present the way I do. Your written briefings are the clearest we have."
+    ],
+    [
+     "b",
+     2,
+     "Then I will brief in writing first and take questions."
+    ],
+    [
+     "a",
+     2,
+     "Good. That works for the directors too."
+    ]
+   ]
+  },
+  {
+   "heading": "Wherever you sit",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Ask a specific question",
+    "Offer specifics to peers",
+    "Ask how people are chosen"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "You do not have to wait to be coached."
+    ],
+    [
+     "j",
+     1,
+     "Ask for two specific things. Offer a colleague one specific thing when they ask you."
+    ],
+    [
+     "k",
+     2,
+     "And where mentoring is informal, it is fair to ask how people come to be included."
+    ]
+   ]
+  }
+ ]
+}

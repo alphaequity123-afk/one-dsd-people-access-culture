@@ -1,0 +1,161 @@
+{
+ "course": "ls-02-laissez-faire",
+ "lesson": "ls-02-laissez-faire-1",
+ "title": "The question nobody answers",
+ "speakers": {
+  "k": {
+   "cast": 4,
+   "label": "John"
+  },
+  "j": {
+   "cast": 7,
+   "label": "Takoda"
+  },
+  "a": {
+   "cast": 2,
+   "label": "Program specialist"
+  },
+  "b": {
+   "cast": 1,
+   "label": "Team lead"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "A request left waiting",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "A question goes to the leader",
+    "Nothing comes back",
+    "Work stalls or people guess"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Not all harm at work is loud. Sometimes a person asks for a decision and simply never gets one."
+    ],
+    [
+     "j",
+     1,
+     "I have sent that email. You start wondering whether it arrived."
+    ],
+    [
+     "k",
+     2,
+     "And then you choose. You wait, or you guess and hope you guessed right."
+    ]
+   ]
+  },
+  {
+   "heading": "Work it out yourselves",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A deadline depends on a decision",
+    "The leader steps back",
+    "The problem is handed down"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "The vendor needs to know today whether the new form has to be screen reader ready. Can you decide?"
+    ],
+    [
+     "b",
+     1,
+     "You know this better than I do. Just work it out among yourselves."
+    ],
+    [
+     "a",
+     2,
+     "The two units disagree. That is why I am asking you."
+    ],
+    [
+     "b",
+     2,
+     "I trust you all. Let me know how it goes."
+    ]
+   ]
+  },
+  {
+   "heading": "That sounded kind",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Trust without direction",
+    "No one holds the decision",
+    "The barrier may ship"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "Honestly, the team lead sounded supportive. I trust you all."
+    ],
+    [
+     "k",
+     0,
+     "It did sound warm. Now ask what the program specialist can actually do with it."
+    ],
+    [
+     "j",
+     1,
+     "Nothing. They still cannot settle a disagreement between two units."
+    ],
+    [
+     "k",
+     2,
+     "So the form may go out the way the faster unit wants it. Someone using a screen reader finds out later."
+    ]
+   ]
+  },
+  {
+   "heading": "Hands-off, or delegating?",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Delegating comes with goals",
+    "And limits, resources and availability",
+    "Drift comes with silence"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "I do not want to micromanage people who know their jobs."
+    ],
+    [
+     "k",
+     0,
+     "Good. Real delegation hands over the work and stays reachable."
+    ],
+    [
+     "k",
+     1,
+     "You hear what success looks like, what is yours to decide and when to come back."
+    ],
+    [
+     "j",
+     2,
+     "And with laissez-faire you hear none of that."
+    ],
+    [
+     "k",
+     2,
+     "That describes a pattern. It is not a verdict on any person. An overloaded leader can slide into it."
+    ]
+   ]
+  }
+ ]
+}

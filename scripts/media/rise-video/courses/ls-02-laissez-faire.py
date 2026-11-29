@@ -1,0 +1,156 @@
+course(
+ slug='laissez-faire', short='Laissez-faire leadership', title='Laissez-faire leadership and equity',
+ cover='cw-workload-burnout', cover_alt='Three colleagues standing together, ready to talk.',
+ summary='What happens to fairness and access when direction, feedback and decisions are left to drift, and how anyone can help close the gap.',
+ place="On the curriculum's scale, this style sits where styles work against equity. It rarely looks harsh. The harm comes from what does not happen.",
+ outcomes=['Tell hands-off drift apart from real, supported delegation.', 'Notice how informal power fills a gap and who pays for it.',
+           'Explain how delayed decisions affect access for staff and the public.', 'Choose a practical step that brings clarity back, whether you lead or not.'],
+ lessons=[
+  dict(title='The question nobody answers', minutes=4, actors=((2, 'Program specialist'), (1, 'Team lead')),
+   scenes=[
+    ('A request left waiting', ['A question goes to the leader', 'Nothing comes back', 'Work stalls or people guess'], [
+      'k0: Not all harm at work is loud. Sometimes a person asks for a decision and simply never gets one.',
+      'j1: I have sent that email. You start wondering whether it arrived.',
+      'k2: And then you choose. You wait, or you guess and hope you guessed right.']),
+    ('Work it out yourselves', ['A deadline depends on a decision', 'The leader steps back', 'The problem is handed down'], [
+      'a0: The vendor needs to know today whether the new form has to be screen reader ready. Can you decide?',
+      'b1: You know this better than I do. Just work it out among yourselves.',
+      'a2: The two units disagree. That is why I am asking you.',
+      'b2: I trust you all. Let me know how it goes.']),
+    ('That sounded kind', ['Trust without direction', 'No one holds the decision', 'The barrier may ship'], [
+      'j0: Honestly, the team lead sounded supportive. I trust you all.',
+      'k0: It did sound warm. Now ask what the program specialist can actually do with it.',
+      'j1: Nothing. They still cannot settle a disagreement between two units.',
+      'k2: So the form may go out the way the faster unit wants it. Someone using a screen reader finds out later.']),
+    ('Hands-off, or delegating?', ['Delegating comes with goals', 'And limits, resources and availability', 'Drift comes with silence'], [
+      'j0: I do not want to micromanage people who know their jobs.',
+      'k0: Good. Real delegation hands over the work and stays reachable.',
+      'k1: You hear what success looks like, what is yours to decide and when to come back.',
+      'j2: And with laissez-faire you hear none of that.',
+      'k2: That describes a pattern. It is not a verdict on any person. An overloaded leader can slide into it.']),
+   ],
+   activities=[('flashcards', 'Delegating or drifting?', [('Goals', 'Delegating states what success looks like. Drift leaves people to guess.'),
+       ('Limits', 'Delegating says what is yours to decide. Drift leaves it unclear until something goes wrong.'),
+       ('Support', 'Delegating offers resources and time. Drift offers good wishes.'),
+       ('Follow-up', 'Delegating sets a point to check in. Drift returns only when there is a crisis.')])],
+   checks=[('check', 'What separates supported delegation from laissez-faire leadership?', ['How friendly the leader sounds.', 'Whether goals, limits and support come with the freedom.', 'Whether the leader is in the room.'], 1,
+       'Freedom with clear goals, limits and a reachable leader is delegation. Freedom with silence is drift.', 'Tone and location do not decide it. Look for goals, limits and support.')],
+   remember=['A missing answer is also a decision about who carries the risk.', 'Trust without direction leaves people exposed.', 'The scale describes styles and choices, never people.'],
+   use=('What it looks like', 'Read the patterns on the style page and notice which ones a heavy workload could push anyone toward.')),
+  dict(title='Who fills the gap', minutes=5, actors=((6, 'Case manager'), (5, 'Supervisor')),
+   scenes=[
+    ('Power does not disappear', ['It moves somewhere informal', 'Long tenure and loud voices carry it', 'Nobody is accountable for it'], [
+      'k0: Here is the part I find most important. When a leader steps back, power does not vanish.',
+      'j0: Where does it go?',
+      'k1: To whoever is ready to pick it up. The longest serving person, the most confident voice, the group that eats lunch together.',
+      'j2: And none of them was asked to be fair about it.']),
+    ('The hard cases', ['Assignments settle informally', 'The newest person gets what is left', 'Raising it changes little'], [
+      'a0: I have had the hardest cases three months running. Can we look at how they are assigned?',
+      'b1: The team usually sorts that out on its own.',
+      'a1: The people who sort it out are not the people getting them.',
+      'b2: I would rather not get in the middle.']),
+    ('Who learns the unwritten rules', ['Insiders already know them', 'Others are left guessing', 'Reviews then judge the guess'], [
+      'k0: In a vacuum, the rules are still there. They are just unwritten.',
+      'j1: So someone new, or someone who does not share the insider habits, learns them by breaking one.',
+      'k1: A neurodivergent colleague who needs explicit instructions, or a first-generation professional, can be especially exposed.',
+      'j2: And then the review says they missed the mark.',
+      'k2: A mark nobody ever showed them.']),
+    ('Feedback that never comes', ['Good work goes unseen', 'Harmful behavior goes unaddressed', 'Strong people may leave'], [
+      'j0: At least no feedback means no criticism.',
+      'k0: It also means no recognition, and no one stopping the colleague who talks over people.',
+      'k2: People who are tired of carrying it may leave, and the team rarely learns why.']),
+   ],
+   activities=[('accordion', 'Five patterns', [('No clear priorities', 'People cannot tell which of two urgent tasks comes first, so they choose alone.'),
+       ('No feedback', 'Strong work is not named, and harmful behavior is not addressed.'),
+       ('Delayed decisions', 'Requests sit unanswered until people stall or guess.'),
+       ('Conflict left alone', 'People are told to settle it themselves, including when the power between them is unequal.'),
+       ('Arriving only in a crisis', 'The leader appears after a complaint or escalation, which feels sudden to everyone.')])],
+   checks=[('check', 'A team has no clear rule for assigning hard cases. What is the likeliest result?', ['Assignments even out on their own.', 'Informal influence decides, and those with less of it carry more.', 'Everyone stops taking cases.'], 1,
+       'Without a stated rule, informal power usually sets one, and it tends to favor those already inside.', 'Work rarely balances itself. Ask who has the standing to say no.')],
+   remember=['Informal power fills a formal gap.', 'Unwritten rules cost outsiders the most.', 'No feedback is not the same as no consequences.'],
+   use=('What you might notice', 'Pick one routine that nobody officially owns and ask who decides it now.')),
+  dict(title='Access that stalls', minutes=5, actors=((7, 'Community liaison'), (8, 'Management analyst')),
+   scenes=[
+    ('Requests that sit', ['Accommodations need follow-through', 'So do accessible tools', 'Delay is not neutral'], [
+      'k0: Some things only happen if a supervisor pushes. An accommodation, accessible software, a translated notice.',
+      'j1: Those cross human resources, technology and purchasing.',
+      'k2: Yes. Leave one alone and it can sit for months while a person works without what they need.']),
+    ('Still waiting', ['A family needs an interpreter process', 'The request was sent up', 'No one is following it'], [
+      'a0: The families I work with are still waiting for the interpreter scheduling fix. Who has it now?',
+      'b1: I sent the request up in the spring. I have not heard that anyone owns it.',
+      'a2: Then the families are the ones who find out it stopped.',
+      'b2: I will write down the dates and what the delay has caused, and take it to someone who can act.']),
+    ('Goals that gather dust', ['Equity goals need an owner', 'Systems drift to old habits', 'Good intentions are not a plan'], [
+      'k0: Equity goals are often the first thing to drift, because nothing urgent happens the day they are ignored.',
+      'j1: Fair hiring panels, accessible documents, a review of a service.',
+      'k1: Without someone setting expectations and checking, work usually returns to how it was.',
+      'j2: Even when everyone agrees it matters.']),
+    ('Conflict left to the person harmed', ['A hurtful comment goes unanswered', 'The target is told to talk it out', 'The burden lands on one person'], [
+      'j0: What about a hurtful comment in a meeting? Adults can sort that out.',
+      'k1: Sometimes they want to. But when the person harmed is told to handle it alone, they now carry the job of policing respect.',
+      'k2: And some situations may involve harassment or discrimination. Those have formal routes, and no one has to try talking first.']),
+   ],
+   activities=[('tabs', 'Who it reaches', [('Disabled staff', 'Accommodation requests can wait in queues with no one pressing for them.'),
+       ('Newer staff', 'Without explanation or feedback, they learn by error and may be judged for it.'),
+       ('Staff from underrepresented groups', 'Informal cliques can control projects, mentoring and inside knowledge.'),
+       ('The public', 'Missed deadlines and uneven decisions reach the people waiting for service.')])],
+   checks=[('check', 'An accommodation request has had no answer for weeks. What does that show?', ['That the request was probably not urgent.', 'That someone needs to own it and follow it, and the person may use a formal route.', 'That nothing can be done.'], 1,
+       'Silence is not a decision about need. Follow-through belongs to someone, and formal accommodation routes exist.', 'Waiting is not evidence about need. Find who owns it and use the formal route if needed.')],
+   remember=['Access depends on follow-through.', 'Delay has a cost even when nobody chose it.', 'Formal routes do not require a passive leader to act first.'],
+   use=('What it costs', 'Choose one access request or goal you know about and find out who owns it today.')),
+  dict(title='Bringing clarity back', minutes=5, actors=((1, 'Team lead'), (8, 'Management analyst')),
+   scenes=[
+    ('Not more control', ['The fix is not micromanaging', 'It is a few clear minimums', 'Then real delegation'], [
+      'j0: So the answer to too little leadership is a lot of it?',
+      'k0: Not control. A few dependable minimums.',
+      'k1: Regular one-to-one time, written expectations, timely feedback and decisions with dates.',
+      'j2: Then people can actually be trusted to run their work.']),
+    ('The same question, answered', ['A decision with an owner', 'A date for the rest', 'Support that stays'], [
+      'a0: For the new form: it must work with a screen reader. That one is decided.',
+      'b1: And the disagreement about layout?',
+      'a1: That is yours to settle, by Friday. If you cannot, bring me both options and I will choose.',
+      'b2: That I can work with.']),
+    ('If you lead', ['Say what is decided and what is open', 'Give a date', 'Notice the overload'], [
+      'k0: If you lead, try saying three things: what is decided, what is yours to decide and when we look again.',
+      'j1: And if I have been avoiding it because I am buried?',
+      'k2: Then say so and ask for help. Overload is a reason to get support, not a reason to leave people on their own.']),
+    ('If you are not the leader', ['Ask in writing, with a date', 'Name the effect on people', 'Know where else to go'], [
+      'k0: If you are waiting, ask in writing. What do you need decided, by when, and who is affected.',
+      'j1: Keep the record short and factual.',
+      'k2: And if it touches safety, legal duties, harassment or an accommodation, take it to the proper office. You do not have to wait it out.']),
+   ],
+   activities=[('process', 'A clear request', 'When you need a decision that is not coming, step through these.', [
+       ('Name the decision', 'Say exactly what needs to be decided, in one sentence.'), ('Name the effect', 'Say who is affected and what happens if it waits.'),
+       ('Offer a date', 'Say when you need it and why that date.'), ('Know the next stop', 'Know who you will ask if no answer comes.')]),
+       ('sorting', 'Delegation or drift?', 'Sort each statement.', ['Supported delegation', 'Drift'], [
+       ('"You own the outreach plan. The budget is fixed. Let us meet Tuesday."', 0), ('"Whatever you think is fine."', 1),
+       ('"Try your approach. Call me if the interpreter cost goes over."', 0), ('"I do not want to get in the middle."', 1),
+       ('"Here is what success looks like. The method is yours."', 0), ('"We will deal with it if somebody complains."', 1)],
+       'Delegation hands over the work and keeps goals, limits and a way back. Drift removes them.')],
+   remember=['Clarity is a form of support.', 'Delegation keeps a way back to the leader.', 'Serious matters go to a formal route.'],
+   use=('What to try', 'Use the style page to pick one minimum your team could agree on this month.')),
+  dict(title='Your next step and knowledge check', minutes=4,
+   scenes=[
+    ('What we have seen', ['A question left unanswered', 'Informal power filling the gap', 'Access that stalls'], [
+      'k0: We started with a question nobody answered.',
+      'j1: Then we followed who filled the silence, and who paid for it.',
+      'k2: The remedy was not control. It was clarity that people could count on.']),
+    ('One small step', ['If you lead: answer one waiting request', 'If you are led: write one clear request', 'Keep it yours'], [
+      'j0: If I lead, I am going to find the oldest request waiting on me and answer it, even if the answer is not yet.',
+      'k1: If you are waiting on someone, write one request with the decision, the effect and a date.',
+      'k2: Your next step can stay private.']),
+    ('Check your understanding', ['Five questions follow', 'Each one explains its answer', 'There is no score'], [
+      'j0: Five questions are under this video.',
+      'k1: Each one explains why an answer fits.',
+      'k2: There is no score. Use them to test your own thinking.']),
+   ],
+   checks=[
+    ('check', 'Which best describes laissez-faire leadership?', ['Giving experts freedom with clear goals and support.', 'Leaving direction, feedback and decisions to drift.', 'Making every decision alone.'], 1, 'It is the absence of active leadership, not a planned handover.', 'Look for what is missing: direction, feedback and decisions.'),
+    ('check', 'Where does power go when a leader steps back?', ['It disappears.', 'It moves to informal influence that no one checks.', 'It is shared equally.'], 1, 'Informal influence usually fills the space, without accountability.', 'Power rarely disappears or spreads evenly on its own.'),
+    ('check', 'Why can newer or neurodivergent staff be especially affected?', ['Unwritten rules and missing feedback leave them guessing.', 'They prefer to be told nothing.', 'The rules do not apply to them.'], 0, 'Vague expectations cost most for those without inside knowledge or who rely on explicit communication.', 'Think about who already knows the unwritten rules.'),
+    ('check', 'What is a sound way to bring clarity back?', ['Check every task closely from now on.', 'Agree a few minimums: expectations, feedback, decisions with dates.', 'Wait until there is a complaint.'], 1, 'Dependable minimums restore clarity without micromanaging.', 'The aim is clarity, not control or waiting.'),
+    ('check', 'Your accommodation request has gone unanswered. What can you do?', ['Use the formal accommodation route.', 'Nothing until your leader responds.', 'Assume it was refused and drop it.'], 0, 'Formal routes exist so access does not depend on one person acting.', 'You do not have to wait for a passive leader.'),
+   ],
+   note=('You have finished this course.', 'Keep one question close: who is waiting on an answer, and what is the wait costing them?'),
+   use=('What next', 'Return to the style page for the guardrails, and choose the one step that fits your role.')),
+ ])
