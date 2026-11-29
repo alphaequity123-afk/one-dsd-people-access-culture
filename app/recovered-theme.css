@@ -277,3 +277,12 @@ html[data-pac-unit="dsd"] body .agency-practice-header nav li.pac-unit-dsd { dis
 html body .agency-practice-header .agency-practice-tools a[href="/library"] { background: transparent; border: 1px solid #b9cddd; color: #fff; }
 html body .agency-practice-header .agency-practice-tools a[href="/library"]:hover { background: #fff; border-color: #fff; color: #003865; }
 html body .agency-practice-header nav ul.agency-practice-shell { max-width: 1040px; padding-inline: 20px; }
+
+/* Switch to the accessible menu before the navigation row clips. */
+@media (min-width: 601px) and (max-width: 1050px) {
+  html body .agency-practice-header .agency-practice-tools button.agency-practice-menu { display: inline-flex; }
+  html body .agency-practice-header nav { display: none; }
+  html body .agency-practice-header nav.is-open { display: block; }
+  html body .agency-practice-header nav ul { flex-direction: column; flex-wrap: nowrap; overflow: visible; gap: 0; padding-block: 4px 10px; }
+  html body .agency-practice-header nav a { white-space: normal; font-size: 1rem; padding: 12px 4px; }
+}
