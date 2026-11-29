@@ -1,0 +1,225 @@
+{
+ "course": "ls-01-authoritarian",
+ "lesson": "ls-01-3",
+ "title": "Who carries the cost",
+ "speakers": {
+  "kelly": {
+   "cast": 5,
+   "label": "Susan"
+  },
+  "john": {
+   "cast": 2,
+   "label": "LaToya"
+  },
+  "liaison": {
+   "cast": 7,
+   "label": "Community liaison"
+  },
+  "analyst": {
+   "cast": 8,
+   "label": "Management analyst"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Silence is not evenly shared",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "Not everyone risks the same thing",
+    "Quiet can be read as agreement",
+    "The least heard may see the most"
+   ],
+   "lines": [
+    [
+     "kelly",
+     0,
+     "Here is something I think gets missed. Speaking up does not cost everyone the same amount."
+    ],
+    [
+     "john",
+     0,
+     "Go on."
+    ],
+    [
+     "kelly",
+     0,
+     "If people already watch you more closely, because of your race, a disability or who you love, one more reason to call you difficult is not a small thing."
+    ],
+    [
+     "john",
+     1,
+     "So someone stays quiet, and the leader reads that as everyone being on board."
+    ],
+    [
+     "kelly",
+     2,
+     "Right. And the quiet person may be the only one who can see the barrier, because they run into it."
+    ]
+   ]
+  },
+  {
+   "heading": "What the average shows",
+   "pair": [
+    "liaison",
+    "analyst"
+   ],
+   "points": [
+    "Families report longer waits",
+    "The overall number looks fine",
+    "Someone was told what to report"
+   ],
+   "lines": [
+    [
+     "liaison",
+     0,
+     "Families tell me they are waiting longer when they need an interpreter. Is that showing up in our data?"
+    ],
+    [
+     "analyst",
+     1,
+     "It might be. I was told to report the overall average only, and the average looks fine."
+    ],
+    [
+     "liaison",
+     2,
+     "Could we look at just the families who needed an interpreter?"
+    ],
+    [
+     "analyst",
+     2,
+     "I can pull it, and I will say what the numbers can and cannot tell us."
+    ]
+   ]
+  },
+  {
+   "heading": "When the report decides",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "An average can hide a group",
+    "Nobody has to lie for it to happen",
+    "Share the findings with their limits"
+   ],
+   "lines": [
+    [
+     "john",
+     0,
+     "Nobody falsified anything there."
+    ],
+    [
+     "kelly",
+     0,
+     "No. The average was accurate. It just answered a question that could not find the problem."
+    ],
+    [
+     "john",
+     1,
+     "And when only one question is allowed, the analyst learns not to offer a second one."
+    ],
+    [
+     "kelly",
+     1,
+     "That is how control reaches the data. It narrows what anyone is permitted to notice."
+    ],
+    [
+     "john",
+     2,
+     "I like that the analyst did not promise an answer."
+    ],
+    [
+     "kelly",
+     2,
+     "Yes. They offered to look and to be honest about the limits. A small group of records may not prove anything, and it can still be worth acting on carefully."
+    ]
+   ]
+  },
+  {
+   "heading": "Inside and outside",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "Ordered equity work can go hollow",
+    "Rigid rules travel to the front desk",
+    "Trust with communities wears down"
+   ],
+   "lines": [
+    [
+     "john",
+     0,
+     "Suppose the leader orders an equity step. Isn't that good?"
+    ],
+    [
+     "kelly",
+     0,
+     "It can start something. But if people had no hand in building it, it often becomes a box to check, and it can vanish when the order changes."
+    ],
+    [
+     "john",
+     1,
+     "And the public?"
+    ],
+    [
+     "kelly",
+     1,
+     "Staff who get no room to use judgment may give none. A person asks for a different way to meet a requirement and hears, that is the rule."
+    ],
+    [
+     "john",
+     2,
+     "Then the person stops asking."
+    ],
+    [
+     "kelly",
+     2,
+     "Some do. Some stop coming. From the inside, that can even look like less demand."
+    ]
+   ]
+  },
+  {
+   "heading": "Questions worth asking",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "Who can safely disagree?",
+    "Who hears about changes last?",
+    "What does the average hide?"
+   ],
+   "lines": [
+    [
+     "kelly",
+     0,
+     "I would carry a few questions into the next decision. Who can safely disagree here?"
+    ],
+    [
+     "kelly",
+     1,
+     "Who will be the last to hear about it?"
+    ],
+    [
+     "kelly",
+     2,
+     "And what would we see if we stopped looking only at the average?"
+    ],
+    [
+     "john",
+     2,
+     "So you are not asking me to accuse anyone."
+    ],
+    [
+     "kelly",
+     2,
+     "Not at all. These are questions about how the work is set up, and anyone on the team can raise them."
+    ]
+   ]
+  }
+ ]
+}

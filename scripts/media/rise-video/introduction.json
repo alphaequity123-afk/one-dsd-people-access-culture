@@ -1,0 +1,78 @@
+{
+ "course": "introduction",
+ "lesson": "one-place",
+ "register": false,
+ "title": "A place to learn, plan and act",
+ "speakers": {
+  "brian": {"cast": 1, "label": "Brian"}, "latoya": {"cast": 2, "label": "LaToya"},
+  "kelly": {"cast": 3, "label": "Kelly"}, "john": {"cast": 4, "label": "John"},
+  "susan": {"cast": 5, "label": "Susan"}, "robert": {"cast": 6, "label": "Robert"},
+  "takoda": {"cast": 7, "label": "Takoda"}, "noor": {"cast": 8, "label": "Noor"}
+ },
+ "scenes": [
+  {"heading": "A letter on the kitchen table", "pair": ["kelly"], "points": ["A family, a notice and a deadline", "Help that exists but feels out of reach", "How staff listen, explain and decide"], "lines": [
+   ["kelly", 0, "Imagine a letter on a kitchen table. It is about health coverage. There is a date in it that matters, and the family reading it is not sure what they are being asked to do."],
+   ["kelly", 0, "Nothing in that letter is meant to shut anyone out. Yet if they cannot understand it, the help they are entitled to may as well be behind a locked door."],
+   ["kelly", 1, "People often come to the Department of Human Services at hard moments. Applying for food or health coverage. Arranging care for someone they love. Planning how to live and work in their own community."],
+   ["kelly", 2, "What happens next depends a great deal on how someone on the other side listens, explains and decides. That is what this program is about. I am Kelly, and some colleagues will walk you through it."]
+  ]},
+  {"heading": "Why it exists", "pair": ["john"], "points": ["A place to learn, plan and act", "Built for every DHS employee", "Judged by the next person served"], "lines": [
+   ["john", 0, "Think about how much a staff member is asked to carry. Policy, deadlines, systems, and on top of that the expectation to serve every person well."],
+   ["john", 0, "One DHS People, Access and Culture is a place to get that help. Learn something, plan something, and then act on it."],
+   ["john", 1, "It is meant for everyone who does the work. Eligibility workers, case managers, licensing and quality staff, policy staff, support staff, supervisors and directors."],
+   ["john", 1, "And it stays in view of the people that work is for. Children and families, older adults, people with disabilities, immigrants and refugees, American Indian families, people in rural towns and in cities."],
+   ["john", 2, "Most of them will never open it. They are still the reason it exists. So everything in it has to answer one question. Will this help a DHS employee serve the next person better?"]
+  ]},
+  {"heading": "Start from the work in front of you", "pair": ["susan"], "points": ["What are you working on?", "Matched learning, tools and people", "Learning that fits a full day"], "lines": [
+   ["susan", 0, "John mentioned how much people carry. So the program does not begin by handing you a catalog."],
+   ["susan", 0, "It asks what you are working on. Making a decision, planning a meeting, fixing a form, preparing to meet a community. Our letter on the kitchen table might start as, I need to make this notice clearer."],
+   ["susan", 1, "From there you are pointed to learning, tools and people that fit the task. A short Start helper can also ask about your role and how much time you have, and suggest a first step."],
+   ["susan", 2, "And time is real. Some days you have room for a short reading. Some days you can listen to a podcast on the way home. Other days you can sit with a longer narrated course."],
+   ["susan", 2, "There are more than six hundred courses, arranged from foundational to advanced, in areas like disability rights, language access, inclusive teams and fair decisions. You do not need all of them. You need the next one."]
+  ]},
+  {"heading": "Tools for real decisions", "pair": ["robert"], "points": ["Equity Analysis Toolkit", "Reviews sized to the decision", "Ask answers with sources"], "lines": [
+   ["robert", 0, "Susan got you to the right place. Now you have to do something with it, and this is where I spend my time."],
+   ["robert", 0, "The Equity Analysis Toolkit walks through a decision one step at a time. Start with the decision and the people it affects. Learn from people and from evidence. Then compare your options."],
+   ["robert", 1, "Not every choice needs the same weight. There is a quick check for routine decisions, a standard analysis for changes that affect access, and a deeper review when a policy or system is changing."],
+   ["robert", 1, "Back to that letter. A quick check might reveal that the deadline is buried, the language is hard to follow, and there is no clear way to ask for an interpreter. Those are fixable before the next one goes out."],
+   ["robert", 2, "There is also Ask. You put a question in your own words, and it answers from the program's own material and shows you where the answer came from, so you can check it before you act."],
+   ["robert", 2, "And none of these decide for you. They help you think. The person or area responsible still makes the call."]
+  ]},
+  {"heading": "If you lead people", "pair": ["latoya"], "points": ["Sessions ready to run", "Language for hard conversations", "Growth, not monitoring"], "lines": [
+   ["latoya", 0, "Robert talked about a single decision. If you lead a team, you are shaping hundreds of them, including the ones made when you are not in the room."],
+   ["latoya", 0, "So there are team kits. A practice case you can run in about twenty minutes, a book discussion, or a session to prepare a fair hiring panel, with the timing and agenda already worked out."],
+   ["latoya", 1, "There is support for the conversations that are easy to put off. Conflict, psychological safety, how to support a colleague with a disability, and how different leadership styles change who speaks up."],
+   ["latoya", 1, "There is guidance on inclusive hiring and role design, too, so a good candidate is not lost to a process that was never built with them in mind."],
+   ["latoya", 2, "One thing matters a great deal to me. Learning here is not tracked or reported. As a supervisor, I cannot check who looked at what. So the conversation has to be about growth, and that is a much better conversation."]
+  ]},
+  {"heading": "Communities in their own voices", "pair": ["takoda"], "points": ["Preparation, never a profile", "Language access that works", "Respect for Tribal sovereignty"], "lines": [
+   ["takoda", 0, "LaToya spoke about the team. I want to bring us back to who walks through the door."],
+   ["takoda", 0, "Minnesota is home to long-established communities and newer arrivals, eleven Tribal Nations, and families of many faiths and languages. There are community briefs, a calendar of cultural observances, and ways to plan outreach with organizations people already trust."],
+   ["takoda", 0, "Please hold all of that lightly. It is preparation. It is never a description of the person in front of you. You still have to ask, and you still have to listen."],
+   ["takoda", 1, "For the family with the letter, language access may be the whole difference. Interpreters, translated materials, plain language and documents that work with a screen reader."],
+   ["takoda", 2, "And when the work touches Tribal Nations, the relationship is government to government. The program points you to the person or area responsible for Tribal relations and consultation, so that relationship is honored rather than improvised."],
+   ["takoda", 2, "Good preparation should make you more curious, not more certain."]
+  ]},
+  {"heading": "Disability services as a working example", "pair": ["noor"], "points": ["Disability as identity and culture", "Plan around what matters to the person", "A path other divisions can follow"], "lines": [
+   ["noor", 0, "We were just asked to stay curious. In disability services, that has a very practical meaning."],
+   ["noor", 0, "The Disability Services Division is the deepest working example in the program. Its program areas, work situations and community outreach show how all of this looks inside one division."],
+   ["noor", 0, "Disability is treated as part of a person's identity and culture, not only as a need to be managed. That changes the first question. Instead of asking what is wrong, we ask what matters to this person and family."],
+   ["noor", 1, "Staff can learn about disability rights, the Olmstead Plan, person-centered practice and self-direction. They can also see how disability crosses with race, language, immigration and rural life."],
+   ["noor", 1, "That helps someone explain a waiver in a way a family can actually use, and notice when a community has good reason to be cautious about services because of what happened before."],
+   ["noor", 2, "And it is not meant to stay in one division. Other areas of DHS can follow the same path, with their own programs and the people they serve."]
+  ]},
+  {"heading": "Learning you can trust", "pair": ["brian"], "points": ["No sign-in, no scores", "Your work stays with you", "Measured by changes in service"], "lines": [
+   ["brian", 0, "We just heard about trust with families. Staff need to be able to trust this, too."],
+   ["brian", 0, "Nobody becomes better at hard things while worrying about who is watching. So there is no sign-in, and no record of what you read or ask. Nothing is scored, and nothing is used in a performance review."],
+   ["brian", 1, "Your saved items and your place in a course stay on your own computer. And wherever you can type, you are reminded to leave out client, case, health and personnel details."],
+   ["brian", 1, "It is built to be usable by everyone, with captions, transcripts, adjustable speed, keyboard and screen reader access, and pages that print."],
+   ["brian", 2, "So how would anyone know it works? Not by counting clicks. By looking for notices that got clearer, barriers that were found and removed, and community input that led to a change someone can point to."],
+   ["brian", 2, "Plan a change, try it, study what happened and adjust. That is the cycle."]
+  ]},
+  {"heading": "Back to the kitchen table", "pair": ["kelly"], "points": ["A clearer letter", "A person who was ready to listen", "Your next step"], "lines": [
+   ["kelly", 0, "So picture that letter again. This time it says plainly what is needed and by when. It tells the family how to get an interpreter. And when they call, the person who answers is ready to listen."],
+   ["kelly", 1, "No single course does that. People do. The program is there to help them, at the moment they need it."],
+   ["kelly", 2, "You do not have to start with everything. Think of one thing on your desk this week, a form, a meeting, a decision, and start there."]
+  ]}
+ ]
+}

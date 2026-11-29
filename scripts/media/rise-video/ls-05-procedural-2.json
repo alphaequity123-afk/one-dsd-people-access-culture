@@ -1,0 +1,156 @@
+{
+ "course": "ls-05-procedural",
+ "lesson": "ls-05-procedural-2",
+ "title": "When the rule misses the person",
+ "speakers": {
+  "k": {
+   "cast": 6,
+   "label": "Robert"
+  },
+  "j": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "a": {
+   "cast": 1,
+   "label": "Team lead"
+  },
+  "b": {
+   "cast": 2,
+   "label": "Program specialist"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Lives do not fit boxes",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Rules are written for the usual case",
+    "People arrive with unusual ones",
+    "Rigid steps cannot bend"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Every procedure is written by someone imagining a typical person."
+    ],
+    [
+     "j",
+     1,
+     "And then an untypical person walks in."
+    ],
+    [
+     "k",
+     2,
+     "Which is most people, sooner or later."
+    ]
+   ]
+  },
+  {
+   "heading": "In person only",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A signature must be given in person",
+    "The person cannot travel",
+    "The answer is the rule"
+   ],
+   "lines": [
+    [
+     "b",
+     0,
+     "This applicant uses a ventilator and cannot come in. The form says the signature must be witnessed in person."
+    ],
+    [
+     "a",
+     1,
+     "Then it has to be in person. That is the procedure."
+    ],
+    [
+     "b",
+     1,
+     "The purpose is to confirm it is really them. There may be another way to confirm that."
+    ],
+    [
+     "a",
+     2,
+     "I do not have authority to change the form."
+    ]
+   ]
+  },
+  {
+   "heading": "Requirement or route?",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "What does the rule exist to do?",
+    "Is this step the only way?",
+    "Who can approve another way?"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "The team lead is not being unkind. They truly cannot rewrite the form."
+    ],
+    [
+     "k",
+     0,
+     "I agree. And the specialist asked the right question. What is this step for?"
+    ],
+    [
+     "j",
+     1,
+     "To confirm identity."
+    ],
+    [
+     "k",
+     1,
+     "So the requirement is confirming identity. Coming in person is one route to it."
+    ],
+    [
+     "k",
+     2,
+     "The next step is to find who can approve another route, and to treat it as an accommodation question, which has its own process."
+    ]
+   ]
+  },
+  {
+   "heading": "Neutral rule, unequal effect",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Written long ago, for other conditions",
+    "The same step weighs differently",
+    "Nobody intended it"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "This is the deeper problem with procedure. A rule can treat everyone the same and still fall harder on some."
+    ],
+    [
+     "j",
+     1,
+     "Office hours only during the workday. Notices only in English. A form that needs a printer."
+    ],
+    [
+     "k",
+     2,
+     "None of those names anyone. Each of them sorts people."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "course": "dc-s3-equity-vs-equality",
+ "lesson": "dc-s3-equity-vs-equality-5",
+ "title": "Let the numbers raise good questions",
+ "speakers": {
+  "kelly": {
+   "cast": 4,
+   "label": "John"
+  },
+  "john": {
+   "cast": 7,
+   "label": "Takoda"
+  },
+  "analyst": {
+   "cast": 2,
+   "label": "Management analyst"
+  },
+  "mgr": {
+   "cast": 1,
+   "label": "Program manager"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Same count, different story",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "30 of 40 is 75 percent",
+    "30 of 60 is 50 percent",
+    "Practice figures, not a finding"
+   ],
+   "lines": [
+    [
+     "kelly",
+     0,
+     "Two test groups each turn in thirty completed forms. Practice numbers, made up to show the idea."
+    ],
+    [
+     "john",
+     0,
+     "Thirty and thirty. Sounds even."
+    ],
+    [
+     "kelly",
+     1,
+     "Until you hear that one group had forty invitations and the other sixty."
+    ],
+    [
+     "john",
+     2,
+     "Then the two reply rates are far apart. That is not even at all."
+    ]
+   ]
+  },
+  {
+   "heading": "The team update",
+   "pair": [
+    "analyst",
+    "mgr"
+   ],
+   "points": [
+    "A real difference",
+    "A jump to a conclusion",
+    "A stereotype in the making"
+   ],
+   "lines": [
+    [
+     "analyst",
+     0,
+     "Seventy-five percent in one group, fifty in the other."
+    ],
+    [
+     "mgr",
+     2,
+     "So the second group just does not care about the service?"
+    ],
+    [
+     "analyst",
+     1,
+     "The numbers cannot tell us that. They tell us to look at what happened on the way to finishing."
+    ]
+   ]
+  },
+  {
+   "heading": "What the gap cannot say",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "Not why",
+    "Not whether groups compare",
+    "Not who was never invited"
+   ],
+   "lines": [
+    [
+     "john",
+     0,
+     "Twenty-five points has to mean something."
+    ],
+    [
+     "kelly",
+     0,
+     "It means look here. It does not say why."
+    ],
+    [
+     "kelly",
+     1,
+     "Maybe one group had a shorter deadline. Then we are not comparing the same thing."
+    ],
+    [
+     "kelly",
+     2,
+     "And everyone who never got an invitation is not in either number."
+    ]
+   ]
+  },
+  {
+   "heading": "Say it well",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "Give the totals",
+    "Name the limits",
+    "End with a question about the process"
+   ],
+   "lines": [
+    [
+     "john",
+     0,
+     "Give me the sentence for the meeting."
+    ],
+    [
+     "kelly",
+     1,
+     "Completion was seventy-five percent in one group and fifty in the other. We do not know why yet."
+    ],
+    [
+     "kelly",
+     2,
+     "Where in the process are people stopping? Then protect small groups while you look."
+    ]
+   ]
+  }
+ ]
+}

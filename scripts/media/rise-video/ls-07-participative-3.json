@@ -1,0 +1,122 @@
+{
+ "course": "ls-07-participative",
+ "lesson": "ls-07-participative-3",
+ "title": "Two edges for equity",
+ "speakers": {
+  "k": {
+   "cast": 5,
+   "label": "Susan"
+  },
+  "j": {
+   "cast": 2,
+   "label": "LaToya"
+  },
+  "a": {
+   "cast": 7,
+   "label": "Community liaison"
+  },
+  "b": {
+   "cast": 8,
+   "label": "Management analyst"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Where asking helps",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Barriers surface before launch",
+    "Plans fit daily reality",
+    "People own what they shaped"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "This feels like the obviously fair style."
+    ],
+    [
+     "k",
+     0,
+     "It has real strengths for equity. People who live with a barrier can name it before a policy locks it in."
+    ],
+    [
+     "k",
+     2,
+     "And a plan people helped build is one they will carry out."
+    ]
+   ]
+  },
+  {
+   "heading": "Put to a vote",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "An access need is raised",
+    "The group is asked to vote",
+    "The majority is not affected"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "A member of the advisory group asked for live captions at every session."
+    ],
+    [
+     "b",
+     1,
+     "The chair suggested a vote on whether the group wants to spend the budget on it."
+    ],
+    [
+     "a",
+     1,
+     "Most of the group does not need captions."
+    ],
+    [
+     "b",
+     2,
+     "Then the vote would decide whether one person can take part. That is not a question for a vote."
+    ]
+   ]
+  },
+  {
+   "heading": "Where asking harms",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "A majority can outvote the affected",
+    "Rights are not preferences",
+    "Floors come before debate"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "That is the sharpest risk. Majority rule can override the very people a decision affects most."
+    ],
+    [
+     "j",
+     1,
+     "Because, by definition, there are fewer of them."
+    ],
+    [
+     "k",
+     1,
+     "So some things are settled before discussion starts. Accessibility, civil rights and non-discrimination are floors."
+    ],
+    [
+     "k",
+     2,
+     "The group can discuss how to provide captions. Not whether a member gets to participate."
+    ]
+   ]
+  }
+ ]
+}

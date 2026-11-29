@@ -8,12 +8,13 @@
 .rise-cover-img{object-fit:cover}
 
 /* Cover page */
-.rise-cover{position:relative;min-height:min(78vh,620px);display:flex;align-items:flex-end;color:#fff;background:#0f1d29;overflow:hidden}
-.rise-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,20,36,.15) 0%,rgba(0,20,36,.45) 45%,rgba(0,20,36,.86) 100%)}
-.rise-cover-in{position:relative;z-index:1;width:100%;max-width:760px;margin:0 auto;padding:0 32px 64px}
-.rise-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#d8ebbf;margin:0 0 .6em}
-.rise-cover h1{color:#fff;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.12;font-weight:800;margin:0 0 .4em}
-.rise-cover-sum{font-size:1.15rem;line-height:1.55;max-width:34em;color:#eef3f7}
+/* Hero image first, whole and uncovered; the words sit below it on their own background. */
+.rise-cover{display:block;color:var(--rz-ink);background:#f3f5f8;border-bottom:4px solid var(--rz-green)}
+.rise-cover-photo{display:block;width:auto;height:auto;max-width:100%;max-height:56vh;margin:0 auto;background:#fff}
+.rise-cover-in{width:100%;max-width:760px;margin:0 auto;padding:36px 32px 52px}
+.rise-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rz-ok);margin:0 0 .6em}
+.rise-cover h1{color:var(--rz-accent);font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.12;font-weight:800;margin:0 0 .4em}
+.rise-cover-sum{font-size:1.15rem;line-height:1.55;max-width:34em;color:var(--rz-ink)}
 .rise-cover-actions{display:flex;align-items:center;gap:26px;margin-top:26px}
 .rise-pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 30px;border:0;background:var(--rz-accent);color:#fff;font-family:inherit;font-size:.8125rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer}
 .rise-pill:hover{background:var(--rz-accent-2);color:#fff}
@@ -58,13 +59,13 @@ html body main .rise.rise-toolkit-overview .rise-ov{padding-top:0!important}
 .rise-shell{display:grid;grid-template-columns:280px minmax(0,1fr);align-items:start}
 .rise-shell.is-closed{grid-template-columns:minmax(0,1fr)}
 .rise-side{position:sticky;top:0;max-height:100vh;overflow:auto;background:var(--rz-side);border-right:1px solid var(--rz-line);padding-bottom:30px}
-.rise-side-head{position:relative;display:block;min-height:170px;padding:22px;color:#fff;text-decoration:none;overflow:hidden;background:#0f1d29}
-.rise-side-head::after{content:"";position:absolute;inset:0;background:rgba(0,20,36,.6)}
-.rise-side-head>span{position:relative;z-index:1;display:block}
-.rise-side-title{font-size:1.35rem;font-weight:800;line-height:1.2;margin:34px 0 18px}
+.rise-side-head{display:block;color:var(--rz-accent);text-decoration:none;background:#f3f5f8;border-bottom:4px solid var(--rz-green);padding-bottom:20px}
+.rise-side-photo{display:block;width:100%;height:auto}
+.rise-side-head>span{display:block;margin-left:22px;margin-right:22px}
+.rise-side-title{font-size:1.2rem;font-weight:800;line-height:1.25;margin-top:18px;margin-bottom:14px}
 .rise-side-prog{font-size:.6875rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.rise-side-bar{height:3px;background:rgba(255,255,255,.35);margin-top:8px}
-.rise-side-bar i{display:block;height:100%;background:#fff;transition:width .4s}
+.rise-side-bar{height:3px;background:#cdd7e2;margin-top:8px}
+.rise-side-bar i{display:block;height:100%;background:var(--rz-accent);transition:width .4s}
 .rise-side .rise-sec{padding:0 22px 8px;border:0;margin-top:22px!important}
 .rise-side a{display:flex;align-items:center;gap:14px;padding:14px 22px;color:var(--rz-ink);text-decoration:none;font-size:.84rem;font-weight:700;line-height:1.35;border-left:4px solid transparent}
 .rise-side a:hover{background:#f0f3f5}
@@ -136,7 +137,7 @@ html body main .rise.rise-toolkit-overview .rise-ov{padding-top:0!important}
 .rise-bin[disabled]{cursor:default}
 .rise-bin small{font-weight:400;color:var(--rz-muted);font-size:.8125rem}
 .rise-sort-msg{min-height:1.8em;margin-top:18px}
-.rise-scen{position:relative;min-height:500px;display:flex;align-items:center;justify-content:flex-end;padding:40px 6%;overflow:hidden;background:#0f1d29}
+.rise-scen{position:relative;min-height:500px;display:flex;align-items:center;justify-content:flex-end;padding:40px 6%;overflow:hidden;background:#e5edf6}
 /* Before its photograph exists, a scene is a panel of the course navy: the card centres and the
    frame shortens, so the layout never shows an empty space where an image will go. */
 .rise-scen.no-image{min-height:0;justify-content:center;padding:34px 6%}
@@ -183,9 +184,10 @@ html body main .rise.rise-toolkit-overview .rise-ov{padding-top:0!important}
 /* Rise courses run edge to edge: release the reading-page width cap and the theme's forced styles for these pages only. */
 html body main > *:has(> .rise){max-width:none!important;padding:0!important;margin:0!important;background:#fff!important}
 html body main:has(.rise){padding-bottom:0!important}
-html body main .rise .rise-cover h1,html body main .rise .rise-cover p{color:#fff}
-html body main .rise .rise-cover .rise-eyebrow{color:#d8ebbf}
-html body main .rise .rise-side-head span{color:#fff}
+html body main .rise .rise-cover h1{color:var(--rz-accent)}
+html body main .rise .rise-cover p{color:var(--rz-ink)}
+html body main .rise .rise-cover .rise-eyebrow{color:var(--rz-ok)}
+html body main .rise .rise-side-head span{color:var(--rz-accent)}
 html body main .rise :is(.rise-pie,.rise-dots i,.rise-arrow,.rise-num li::before){border-radius:50%!important}
 html body main .rise .rise-num li::before{border-radius:50%!important}
 html body main .rise .rise-ov-outcomes{list-style:disc!important;padding-left:1.3em!important}
@@ -197,7 +199,7 @@ html body main:has(.rise),html body:has(main .rise){background:#fff!important}
 html body main .rise .rise-main,html body main .rise .rise-ov{background:#fff!important;padding:0;max-width:none;margin:0}
 html body main .rise .rise-ov{max-width:700px!important;margin:0 auto!important;padding:56px 32px 96px!important}
 html body main .rise .rise-lh{background:none!important;border:0!important;box-shadow:none!important;max-width:760px!important;margin:0 auto!important;padding:72px 40px 0!important}
-html body main .rise .rise-side a.rise-side-head{display:block;padding:22px;border-left:0;background:#0f1d29}
+html body main .rise .rise-side a.rise-side-head{display:block;padding:0 0 20px;border-left:0;background:#f3f5f8}
 html body main .rise .rise-side a.is-on,html body main .rise .rise-side a[aria-current=page]{background:#eceff2!important;color:var(--rz-ink)!important;border-left-color:var(--rz-accent)!important}
 html body main .rise .rise-statement p{font-size:1.5rem!important;font-weight:300!important;line-height:1.5!important;color:var(--rz-ink)!important}
 html body main .rise h1{color:var(--rz-ink)}
@@ -207,7 +209,6 @@ html body main .rise h1{color:var(--rz-ink)}
   html body main .rise .rise-side>div{display:none}
   html body main .rise.list-open .rise-side>div{display:block}
   html body main .rise .rise-list-btn{display:block;width:100%;border:0;border-bottom:1px solid var(--rz-line);background:#fff;padding:14px 22px;text-align:left;font-family:inherit;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rz-ink);cursor:pointer}
-  html body main .rise .rise-side-head{min-height:120px}
   html body main .rise .rise-side-title{margin:14px 0 12px}
 }
 @media (max-width:640px){
@@ -229,3 +230,28 @@ html body main .rise .rise-work h3{margin:0 0 8px}
 html body main .rise .rise-work-links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:12px}
 html body main .rise .rise-work-also{font-weight:700;color:var(--rz-accent)!important}
 html body main .rise .rise-scen-card.has-character .rise-scen-text{max-height:none}
+
+/* Video courses (owner, 2026-11-28): their own screen, one way out, lessons taught by video. */
+.rise-exit{display:flex;justify-content:flex-end;grid-column:1/-1;background:#fff;border-bottom:1px solid var(--rz-line);padding:8px 16px}
+html body main .rise .rise-exit a{color:var(--rz-accent)!important;font-size:.85rem;font-weight:700;text-decoration:none;border:1px solid #cdd7e2;border-radius:6px;padding:8px 16px;min-height:44px;display:inline-flex;align-items:center}
+.rise-lesson-video{max-width:1100px;margin:0 auto;padding:0 24px}
+.rise-lesson-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.rise-lesson-video summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}
+html body main .rise .rise-lh.rise-lh--video{max-width:1100px!important;padding:20px 24px 0!important}
+html body main .rise .rise-lh--video h1{font-size:1.6rem;margin:0}
+.rise-lh--video .rise-lh-min{margin:4px 0 12px}
+.rise-lh--video .rise-lh-bar{display:none}
+.rise-lesson-video video{max-height:calc(100vh - 190px)}
+/* The start button and its neighbor on the light cover. */
+html body main .rise .rise-cover .rise-pill.rise-pill--white{background:var(--rz-accent)!important;color:#fff!important;border-radius:6px}
+html body main .rise .rise-cover .rise-details{color:var(--rz-accent)!important}
+.rise-lesson-video video{background:#f3f5f8;border:1px solid var(--rz-line);border-radius:8px}
+/* Narrow screens: the menu sits above the lesson and scrolls away, with a small picture, so the lesson is not pushed off screen. */
+@media (max-width:900px){
+  html body main .rise.rise-shell{display:block}
+  html body main .rise .rise-side{position:static;max-height:none;overflow:visible;padding-bottom:0}
+  html body main .rise .rise-side a.rise-side-head{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:14px;align-items:center;padding:10px 14px}
+  html body main .rise .rise-side-photo{grid-row:1 / span 3;width:96px;height:auto}
+  html body main .rise .rise-side-head>span{margin:0}
+  html body main .rise .rise-side-title{font-size:1rem;margin:0 0 4px}
+}

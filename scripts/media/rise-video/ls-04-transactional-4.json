@@ -1,0 +1,132 @@
+{
+ "course": "ls-04-transactional",
+ "lesson": "ls-04-transactional-4",
+ "title": "Measuring what matters",
+ "speakers": {
+  "k": {
+   "cast": 8,
+   "label": "Noor"
+  },
+  "j": {
+   "cast": 6,
+   "label": "Robert"
+  },
+  "a": {
+   "cast": 1,
+   "label": "Team lead"
+  },
+  "b": {
+   "cast": 2,
+   "label": "Program specialist"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Fix the measure, keep the clarity",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Do not throw out measurement",
+    "Adjust what it counts",
+    "Add the purpose"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "So what do I do with a bad measure? Drop it?"
+    ],
+    [
+     "k",
+     0,
+     "Usually not. People still deserve to know what counts."
+    ],
+    [
+     "k",
+     1,
+     "Adjust it so careful service does not look like failure."
+    ],
+    [
+     "k",
+     2,
+     "And say what it is for, so people can use judgment when the number and the purpose pull apart."
+    ]
+   ]
+  },
+  {
+   "heading": "The scoreboard, revisited",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "Interpreter calls counted separately",
+    "Resolved on first contact matters",
+    "The person doing the work was asked"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "I looked at the calls measure again. You were right about what it was teaching."
+    ],
+    [
+     "b",
+     1,
+     "What changes?"
+    ],
+    [
+     "a",
+     1,
+     "Interpreter and read-aloud calls are tracked on their own. And we add whether the person got what they needed the first time."
+    ],
+    [
+     "b",
+     2,
+     "That I would be glad to be measured on."
+    ],
+    [
+     "a",
+     2,
+     "I should have asked you before I posted the first one."
+    ]
+   ]
+  },
+  {
+   "heading": "Wherever you sit",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "If you set measures: test them first",
+    "If you are measured: describe the effect",
+    "Ask for the uncounted to be seen"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "If you set measures, try one on paper before you post it. Who looks worse for doing right?"
+    ],
+    [
+     "j",
+     1,
+     "And if I am the one being measured?"
+    ],
+    [
+     "k",
+     1,
+     "Describe the effect on the people served. That is hard to dismiss."
+    ],
+    [
+     "k",
+     2,
+     "And ask how the work with no column will be seen in your review."
+    ]
+   ]
+  }
+ ]
+}

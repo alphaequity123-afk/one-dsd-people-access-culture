@@ -1,0 +1,137 @@
+{
+ "course": "ls-09-adaptive-situational",
+ "lesson": "ls-09-adaptive-situational-2",
+ "title": "Two kinds of problems",
+ "speakers": {
+  "k": {
+   "cast": 6,
+   "label": "Robert"
+  },
+  "j": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "a": {
+   "cast": 1,
+   "label": "Team lead"
+  },
+  "b": {
+   "cast": 2,
+   "label": "Program specialist"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Known fix, or new learning",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Some problems have a known answer",
+    "Others need people to change",
+    "Mixing them up wastes effort"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "There is a second idea in this style that I use constantly. Some problems are technical. Someone knows the fix."
+    ],
+    [
+     "j",
+     1,
+     "A broken link. A form that will not print."
+    ],
+    [
+     "k",
+     1,
+     "Others are adaptive. No expert can hand you the answer, because people have to learn or change how they work."
+    ],
+    [
+     "j",
+     2,
+     "And equity problems are usually which kind?"
+    ],
+    [
+     "k",
+     2,
+     "Usually both, tangled together."
+    ]
+   ]
+  },
+  {
+   "heading": "The training that changed nothing",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A webinar was assigned",
+    "The practice stayed the same",
+    "The cause was elsewhere"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "Everyone took the interpreter training in May. The step is still being skipped."
+    ],
+    [
+     "b",
+     1,
+     "People know the step. Booking an interpreter adds two days, and the review deadline did not move."
+    ],
+    [
+     "a",
+     1,
+     "So it is not a knowledge problem."
+    ],
+    [
+     "b",
+     2,
+     "It is a choice between the deadline and the interpreter. We set people up to choose the deadline."
+    ]
+   ]
+  },
+  {
+   "heading": "Sorting it out",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Fix what can be fixed now",
+    "Work through what needs change",
+    "Do not confuse patience with delay"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "So what is technical there?"
+    ],
+    [
+     "k",
+     0,
+     "The deadline rule. Someone can change that this week."
+    ],
+    [
+     "j",
+     1,
+     "And adaptive?"
+    ],
+    [
+     "k",
+     1,
+     "The habit of treating interpretation as optional. That takes conversation and time."
+    ],
+    [
+     "k",
+     2,
+     "Here is the caution. Fix the technical part at once. Slow, patient learning is not an excuse to leave a barrier standing."
+    ]
+   ]
+  }
+ ]
+}

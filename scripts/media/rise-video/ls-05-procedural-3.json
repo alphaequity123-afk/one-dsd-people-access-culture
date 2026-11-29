@@ -1,0 +1,127 @@
+{
+ "course": "ls-05-procedural",
+ "lesson": "ls-05-procedural-3",
+ "title": "Two edges for equity",
+ "speakers": {
+  "k": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "j": {
+   "cast": 1,
+   "label": "Brian"
+  },
+  "a": {
+   "cast": 7,
+   "label": "Community liaison"
+  },
+  "b": {
+   "cast": 8,
+   "label": "Management analyst"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Where rules protect",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Rubrics limit impressions",
+    "Rights are built into steps",
+    "Everyone gets the floor"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "Make the case for the rulebook as an equity tool."
+    ],
+    [
+     "k",
+     0,
+     "Gladly. Where there is wide discretion, unexamined assumptions have room to work."
+    ],
+    [
+     "k",
+     1,
+     "A scoring rubric for hiring, used the same way for every candidate, narrows that room."
+    ],
+    [
+     "k",
+     2,
+     "And accessibility and language access hold best when they are steps in the process, not acts of goodwill."
+    ]
+   ]
+  },
+  {
+   "heading": "The slow repair",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A barrier is reported",
+    "The fix needs many approvals",
+    "People keep hitting it meanwhile"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "I reported in March that the online application will not work with a screen reader."
+    ],
+    [
+     "b",
+     1,
+     "The change request is in review. It needs three sign-offs and the next meeting is in six weeks."
+    ],
+    [
+     "a",
+     1,
+     "People are being turned away by it now."
+    ],
+    [
+     "b",
+     2,
+     "Then we ask for an interim way to apply today, and keep the permanent fix moving."
+    ]
+   ]
+  },
+  {
+   "heading": "Where rules harm",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Old assumptions get locked in",
+    "Rigid steps deny what people need",
+    "Fixes move slowly"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Three things to watch. First, a rule carries the assumptions of whoever wrote it, sometimes decades ago."
+    ],
+    [
+     "k",
+     1,
+     "Second, strict sameness can deny someone exactly the adjustment that would let them take part."
+    ],
+    [
+     "j",
+     2,
+     "And third, the process for changing a rule can be so slow that the barrier outlives the complaint."
+    ],
+    [
+     "k",
+     2,
+     "The analyst had a good answer. An interim route today, and the permanent fix on a date."
+    ]
+   ]
+  }
+ ]
+}

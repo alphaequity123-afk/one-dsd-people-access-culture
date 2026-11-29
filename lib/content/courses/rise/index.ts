@@ -2,6 +2,7 @@ import type { RiseCourse } from "./types";
 import { narrationScript } from "./types";
 import { riseCourses } from "./courses";
 import recordings from "./recordings.json";
+import { riseVideos } from "./videos";
 
 export type { RiseCourse, RiseLesson, RiseBlock, RiseSection } from "./types";
 export { riseLessons, narrationScript } from "./types";
@@ -15,7 +16,9 @@ function withRecordings(course: RiseCourse): RiseCourse {
     ...course,
     sections: course.sections.map(section => ({
       ...section,
-      lessons: section.lessons.map(lesson => {
+      lessons: section.lessons.map(plain => {
+        // A lesson with a finished video teaches by video.
+        const lesson = riseVideos[plain.id] ? { ...plain, video: riseVideos[plain.id] } : plain;
         const r = rec[lesson.id];
         if (!r) return lesson;
         return {

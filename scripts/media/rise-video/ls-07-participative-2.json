@@ -1,0 +1,156 @@
+{
+ "course": "ls-07-participative",
+ "lesson": "ls-07-participative-2",
+ "title": "An open floor is not an equal floor",
+ "speakers": {
+  "k": {
+   "cast": 4,
+   "label": "John"
+  },
+  "j": {
+   "cast": 7,
+   "label": "Takoda"
+  },
+  "a": {
+   "cast": 5,
+   "label": "Supervisor"
+  },
+  "b": {
+   "cast": 6,
+   "label": "Case manager"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Who speaks when the floor opens",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Senior voices go first",
+    "Quick talkers fill the time",
+    "Others are still thinking"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Picture the moment a leader says, any thoughts?"
+    ],
+    [
+     "j",
+     1,
+     "The same three people answer. I may be one of them."
+    ],
+    [
+     "k",
+     2,
+     "An open floor rewards speed, rank and confidence. None of those is the same as having the best information."
+    ]
+   ]
+  },
+  {
+   "heading": "Any thoughts?",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A question to the whole room",
+    "Silence is taken as agreement",
+    "One person had something"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "That is the plan for the new phone schedule. Any thoughts? No? Good, we will go ahead."
+    ],
+    [
+     "b",
+     1,
+     "I had a concern, but I needed a minute to put it into words."
+    ],
+    [
+     "a",
+     1,
+     "You should have said something in the meeting."
+    ],
+    [
+     "b",
+     2,
+     "I would have, with the question a day ahead."
+    ]
+   ]
+  },
+  {
+   "heading": "What the silence held",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Some people need time",
+    "Some will not contradict a senior colleague",
+    "Some need another format"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "The supervisor asked. What more can they do?"
+    ],
+    [
+     "k",
+     0,
+     "They asked in one way, at one speed."
+    ],
+    [
+     "j",
+     1,
+     "And treated quiet as yes."
+    ],
+    [
+     "k",
+     1,
+     "People process differently. Some need the question in advance. Some will not disagree in front of a manager. Some communicate better in writing."
+    ],
+    [
+     "k",
+     2,
+     "If the only door is speaking up fast, you hear from the people who do that well."
+    ]
+   ]
+  },
+  {
+   "heading": "The same few people",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Asked again and again",
+    "On top of their regular work",
+    "Without recognition"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "There is another cost that falls unevenly. When leaders want diverse input, they often go to the same few colleagues."
+    ],
+    [
+     "j",
+     1,
+     "Review this policy. Join this panel. Explain this to the team."
+    ],
+    [
+     "k",
+     2,
+     "All of it on top of a full workload. Participation that is never recognized becomes a tax."
+    ]
+   ]
+  }
+ ]
+}

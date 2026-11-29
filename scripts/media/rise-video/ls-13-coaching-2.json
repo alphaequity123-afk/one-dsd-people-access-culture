@@ -1,0 +1,127 @@
+{
+ "course": "ls-13-coaching",
+ "lesson": "ls-13-coaching-2",
+ "title": "The feedback gap",
+ "speakers": {
+  "k": {
+   "cast": 6,
+   "label": "Robert"
+  },
+  "j": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "a": {
+   "cast": 1,
+   "label": "Team lead"
+  },
+  "b": {
+   "cast": 2,
+   "label": "Program specialist"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "\"You are doing great\"",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Vague praise feels kind",
+    "It teaches nothing",
+    "It is not given evenly"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "I want to talk about a sentence that sounds harmless. You are doing great."
+    ],
+    [
+     "j",
+     1,
+     "I say that all the time."
+    ],
+    [
+     "k",
+     2,
+     "It is pleasant, and it tells the person nothing they can use."
+    ]
+   ]
+  },
+  {
+   "heading": "The review",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "Praise without detail",
+    "A request for specifics",
+    "Discomfort in the way"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "Honestly, no concerns. You are doing great. Keep it up."
+    ],
+    [
+     "b",
+     1,
+     "Thank you. What would I need to do to be ready for the senior role?"
+    ],
+    [
+     "a",
+     1,
+     "Just keep doing what you are doing."
+    ],
+    [
+     "b",
+     2,
+     "A colleague told me you walked them through three specific things to work on. I would like that too."
+    ]
+   ]
+  },
+  {
+   "heading": "Why this is an equity issue",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Some people get detail",
+    "Others get reassurance",
+    "Only detail leads to promotion"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "The team lead was being nice."
+    ],
+    [
+     "k",
+     0,
+     "And the specialist left with nothing. Their colleague left with a plan."
+    ],
+    [
+     "j",
+     1,
+     "Why would a leader do that?"
+    ],
+    [
+     "k",
+     1,
+     "Often out of discomfort. A supervisor worries about seeming biased, or about a reaction, and softens everything."
+    ],
+    [
+     "k",
+     2,
+     "The result is that some people are coached toward the next role and others are simply told they are fine. Over years, that decides who advances."
+    ]
+   ]
+  }
+ ]
+}

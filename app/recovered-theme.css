@@ -216,3 +216,26 @@ html body main :is(section, article, aside, form, fieldset, details, summary, di
 
 /* The study and save bar sits quietly on the page tone instead of a white band. */
 html body.dsd-calm .dsd-resource-actions { background: transparent; border-color: var(--r-line); }
+
+/* Banner (owner, 2026-11-28): logo on the left, buttons to the right on the same line, all three the same circle,
+   and the program name in white so it can be read on navy. */
+html body .dsd-header .dsd-brand, html body .dsd-header .dsd-brand strong, html body .dsd-header .dsd-brand span span { color: #fff !important; }
+html body .dsd-header .dsd-brand > span { border-left-color: #b9cddd; }
+html body .dsd-header .dsd-utilities .dsd-tool-button,
+html body .dsd-header .dsd-utilities a.dsd-tool-link,
+html body .dsd-header button.dsd-menu {
+  box-sizing: border-box; width: 64px !important; height: 64px !important; min-width: 0 !important; min-height: 0 !important;
+  flex: none; padding: 0 !important; margin: 0 !important; justify-content: center; align-items: center;
+  border: 1px solid #b9cddd !important; border-radius: 50% !important; background: transparent !important;
+  color: #fff !important; font-size: .9rem !important; font-weight: 600 !important; line-height: 1 !important; text-decoration: none;
+}
+html body .dsd-header .dsd-utilities .dsd-tool-button, html body .dsd-header .dsd-utilities a.dsd-tool-link { display: inline-flex !important; }
+html body .dsd-header .dsd-utilities .dsd-tool-button:hover,
+html body .dsd-header .dsd-utilities a.dsd-tool-link:hover,
+html body .dsd-header .dsd-utilities .dsd-tool-button[aria-expanded="true"],
+html body .dsd-header button.dsd-menu:hover { background: #fff !important; color: #003865 !important; }
+@media (max-width: 560px) {
+  html body .dsd-header .dsd-utilities .dsd-tool-button,
+  html body .dsd-header .dsd-utilities a.dsd-tool-link,
+  html body .dsd-header button.dsd-menu { width: 54px !important; height: 54px !important; font-size: .78rem !important; }
+}

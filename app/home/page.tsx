@@ -1,4 +1,5 @@
 
+import { IntroductionVideo } from "@/components/introduction-video";
 import { WaterCollectionFeature } from "@/components/water-collection-feature";
 import { Suspense } from "react";
 import Image from "next/image";
@@ -30,11 +31,14 @@ export default function HomePage() {
     <section className="home-hero" aria-labelledby="home-title">
       <div className="pilot-wrap home-title">
         <h1 id="home-title">People, Access and Culture</h1>
+        <p className="home-tagline">A place to learn, plan and act.</p>
         <p>Learning, guidance and tools for equity in the work and workplace of the Disability Services Division.</p>
         <p className="home-guide"><Link className="home-guide-link" href="/user-guide">How to use this site</Link></p>
       </div>
       <HeroMotion sources={heroSources}>{heroImage}</HeroMotion>
     </section>
+
+      <IntroductionVideo />
 
     <div className="pilot-wrap">
       <HomeTaskFinder />
