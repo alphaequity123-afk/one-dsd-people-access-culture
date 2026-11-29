@@ -27,8 +27,9 @@ const DHS_DESCRIPTION = "Learning, guidance and practical tools to support equit
 /** Without a name, the footer follows the front door it is shown through (One DHS by default, One DSD on a One DSD address), like the agency header. */
 export function PacFooter({ name, description }: { name?: string; description?: string }) {
   const brand = name
-    ? <><strong>{name}</strong><p>{description ?? DSD_DESCRIPTION}</p></>
+    ? <><strong>{name}</strong><p className="pac-footer-tagline">A place to learn, plan and act.</p><p>{description ?? DSD_DESCRIPTION}</p></>
     : <><strong><span className="pac-unit-dhs">One DHS</span><span className="pac-unit-dsd">One DSD</span> People, Access and Culture</strong>
+      <p className="pac-footer-tagline">A place to learn, plan and act.</p>
       <p><span className="pac-unit-dhs">{description ?? DHS_DESCRIPTION}</span><span className="pac-unit-dsd">{description ?? DSD_DESCRIPTION}</span></p></>;
   return <footer className="pac-footer">
     <div className="pac-footer-inner">

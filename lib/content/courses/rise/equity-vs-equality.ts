@@ -10,6 +10,7 @@ export const equityVsEquality: RiseCourse = {
   id: "dc-s3-equity-vs-equality",
   title: "Equity vs. equality",
   eyebrow: "Start here · For all staff",
+  presentation: "video",
   reviewed: "2026-11-27",
   intents: ["policy_orientation", "access_barriers", "practice_method"],
   summary: "Two questions that make everyday work fairer: is the rule the same for everyone, and can everyone actually use it?",
@@ -372,7 +373,7 @@ export const equityVsEquality: RiseCourse = {
               "The task might be an application, a meeting invitation, a training session or a staff handoff. Choose one small step you can describe accurately. Write one sentence for each part of the note using the fictional example or public, non-identifying details.",
               "Then check your draft: Have I separated a requirement from a method? Have I described a barrier without guessing someone's needs or motives? Have I named what I still need to learn, who can act and how we will check the result?",
             ] },
-            { kind: "note", lead: "Use Ask to develop your reasoning.", text: "Open Ask from this lesson and try: Help me test this equity note. Ask one question at a time about the requirement, the barrier, missing evidence and the next step. Share only fictional or public, non-identifying details. Use the response to improve your draft and check it against the sources and the person responsible for the process." },
+            { kind: "note", lead: "Use Ask to develop your reasoning.", text: "After you leave the course, open Ask on the website and try: Help me test this equity note. Ask one question at a time about the requirement, the barrier, missing evidence and the next step. Share only fictional or public, non-identifying details. Use the response to improve your draft and check it against the sources and the person responsible for the process." },
             { kind: "statement", text: "A good note is a strong start. It doesn’t replace the formal analysis some decisions require." },
             { kind: "accordion", heading: "Where your note fits", intro: "Select each heading to read more.", items: [
               { title: "Formal analysis", body: "The DHS Equity Policy calls for a formal analysis for actions with long-term impact that go to leadership for approval, using the DHS Analysis or Scan or a tool developed with an equity director. Your note prepares you for that work; it’s separate from it." },

@@ -1,0 +1,595 @@
+// Written from scripts/media/rise-video/courses/ls-16-inclusive.py; edit that file and rebuild.
+import type { RiseCourse } from "./types";
+
+export const lsInclusive: RiseCourse = {
+ "id": "ls-16-inclusive",
+ "title": "Inclusive leadership and equity",
+ "eyebrow": "Leadership styles and equity",
+ "presentation": "video",
+ "reviewed": "2026-11-28",
+ "intents": [
+  "workplace_culture",
+  "access_barriers",
+  "next_actions"
+ ],
+ "summary": "How everyday habits decide who belongs and who has influence, why warmth alone is not enough, and what anyone can do in the next meeting.",
+ "description": [
+  "On the curriculum's scale, this style most directly advances equity. It is how fairness is experienced day to day, and it needs fair structures beside it.",
+  "It is written for people who lead and for people who are led. It describes a style and the situations it creates. It does not ask you to label or diagnose anyone, and nothing here asks you to describe a personal experience."
+ ],
+ "cover": {
+  "src": "/images/covers/cultural-humility-professional-conversation.webp",
+  "alt": "Two colleagues in conversation at a table."
+ },
+ "outcomes": [
+  "Describe inclusive leadership as daily practice.",
+  "Tell being invited apart from being able to take part and to influence the result.",
+  "Notice small exclusions before they add up.",
+  "Use one concrete habit that widens who is heard."
+ ],
+ "sections": [
+  {
+   "title": "The style",
+   "lessons": [
+    {
+     "id": "ls-16-inclusive-1",
+     "title": "Invited, able, heard",
+     "minutes": 4,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Three tests. Were you invited. Could you take part fully. Did it change anything.",
+        "The meeting notes. A contribution is made. It is credited to someone else. The leader corrects it.",
+        "Small things, all day. Who is credited. Who is interrupted. Who is asked."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "You invited a colleague who uses a wheelchair to the planning retreat. The venue's meeting room is up a flight of stairs.",
+       "question": "Was your colleague included?",
+       "options": [
+        {
+         "text": "Yes. They were invited like everyone else.",
+         "feedback": "Invited, yes. Included means they can get in the room."
+        },
+        {
+         "text": "No. Being included means being able to take part. I need to change the venue.",
+         "feedback": "Yes. Honest, and fixable. Inclusion is measured at the door, not on the invitation.",
+         "best": true
+        },
+        {
+         "text": "Partly. They could join by phone.",
+         "feedback": "That gives one person a lesser version of the meeting everyone else attends."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "flashcards",
+       "heading": "Three tests of inclusion",
+       "intro": "Select a card to turn it over.",
+       "cards": [
+        {
+         "front": "Invited",
+         "back": "Were you asked to be there?"
+        },
+        {
+         "front": "Able to take part",
+         "back": "Could you get in, follow, and contribute in a way that works for you?"
+        },
+        {
+         "front": "Influential",
+         "back": "Did your contribution affect the outcome?"
+        },
+        {
+         "front": "Credited",
+         "back": "Is your contribution recorded as yours?"
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "What separates inclusion from invitation?",
+       "options": [
+        {
+         "text": "Being able to take part fully and affect the outcome.",
+         "correct": true
+        },
+        {
+         "text": "Receiving the calendar notice."
+        },
+        {
+         "text": "Sitting in the room."
+        }
+       ],
+       "right": "Inclusion is about participation and influence, not attendance.",
+       "wrong": "Think past the invitation."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Invited is the first test, not the last.",
+        "Credit the person.",
+        "The scale describes styles and choices, never people."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Inclusive leadership",
+       "step": "What it looks like",
+       "href": "/learn/leadership/styles/inclusive",
+       "text": "Read the patterns on the style page and apply the three tests to your last meeting."
+      }
+     ]
+    },
+    {
+     "id": "ls-16-inclusive-2",
+     "title": "Everyday habits",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Access as a habit. Captions on by default. Materials ahead of time. More than one way to contribute.",
+        "Before anyone asks. A meeting is set up. Access is built in. A colleague notices.",
+        "Interrupting small exclusions. Notice who is cut off. Bring the idea back to its owner. Go around the table."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "In a meeting, a colleague is interrupted for the second time. You are not the chair.",
+       "question": "What can you do, right then?",
+       "options": [
+        {
+         "text": "Nothing. It is not your meeting.",
+         "feedback": "It is your meeting too. Silence tells everyone the interrupting is acceptable."
+        },
+        {
+         "text": "Say, \"I would like to hear the rest of what she was saying.\"",
+         "feedback": "Yes. Calm, brief, and it needs no title. It also does not shame anyone.",
+         "best": true
+        },
+        {
+         "text": "Raise it with the interrupter afterward.",
+         "feedback": "Worth doing as well. In the moment, your colleague still lost the floor."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "accordion",
+       "heading": "Habits that include",
+       "intro": "Select each heading.",
+       "items": [
+        {
+         "title": "Send materials ahead",
+         "body": "People can prepare, translate or use assistive technology."
+        },
+        {
+         "title": "Captions and readable formats by default",
+         "body": "No one has to ask or identify themselves."
+        },
+        {
+         "title": "Offer more than one way to contribute",
+         "body": "Speaking, writing, before or after."
+        },
+        {
+         "title": "Return ideas to their owner",
+         "body": "Name who said it first."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "sorting",
+       "heading": "Habit or exception?",
+       "intro": "Sort each practice.",
+       "categories": [
+        "Built in for everyone",
+        "Only on request"
+       ],
+       "items": [
+        {
+         "text": "Captions on at every meeting.",
+         "category": 0
+        },
+        {
+         "text": "An interpreter if someone remembers to ask.",
+         "category": 1
+        },
+        {
+         "text": "Slides sent the day before.",
+         "category": 0
+        },
+        {
+         "text": "Large print \"available on request.\"",
+         "category": 1
+        },
+        {
+         "text": "A written way to give input.",
+         "category": 0
+        },
+        {
+         "text": "Accessible venue checked only when someone complains.",
+         "category": 1
+        }
+       ],
+       "done": "What is built in includes people. What is on request makes them ask."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Build access in.",
+        "One calm sentence can return the floor.",
+        "Habits beat good intentions."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Inclusive leadership",
+       "step": "What you might notice",
+       "href": "/learn/leadership/styles/inclusive",
+       "text": "Count how many access arrangements in your meetings are routine and how many must be requested."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Equity",
+   "lessons": [
+    {
+     "id": "ls-16-inclusive-3",
+     "title": "Warmth is not enough",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Why it ranks highest. People stay where they belong. Access becomes normal. Small exclusions are stopped early.",
+        "Could you speak for the community?. A well-meant request. Made again and again. To the same person.",
+        "Two limits. Warmth can leave structures alone. A few people are asked to explain everything. Both have a remedy."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "Your team is warm and welcoming. Promotions over five years have gone almost entirely to one group.",
+       "question": "What does that tell you?",
+       "options": [
+        {
+         "text": "Nothing. Everyone feels included.",
+         "feedback": "Feeling welcome and getting ahead are different things. The second is not happening evenly."
+        },
+        {
+         "text": "That belonging is real and the structure is not fair yet. We need to look at how promotions are decided.",
+         "feedback": "Yes. Both can be true. Warmth is the start, and the process is what decides careers.",
+         "best": true
+        },
+        {
+         "text": "That some people are not applying.",
+         "feedback": "Possibly. Ask why before concluding it is their choice."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "tabs",
+       "heading": "Helps, and what to watch",
+       "intro": "Select each tab.",
+       "items": [
+        {
+         "label": "Belonging",
+         "body": "People stay and contribute where they are valued."
+        },
+        {
+         "label": "Everyday access",
+         "body": "Accessibility becomes part of how the team works."
+        },
+        {
+         "label": "Warmth without structure",
+         "body": "A friendly culture can sit on top of unfair processes."
+        },
+        {
+         "label": "The burden of explaining",
+         "body": "The same people are asked to represent and educate."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "A colleague is repeatedly asked to speak for their whole community. What is the better practice?",
+       "options": [
+        {
+         "text": "Ask for their own view, and consult the proper sources for the community.",
+         "correct": true
+        },
+        {
+         "text": "Keep asking. They know best."
+        },
+        {
+         "text": "Stop asking them anything."
+        }
+       ],
+       "right": "One person is not a community. Ask individuals for their view and use the right channels.",
+       "wrong": "Separate a person from a population."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Belonging and fairness are both needed.",
+        "One person is not a community.",
+        "Pair warmth with fair process."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Inclusive leadership",
+       "step": "What it means for equity",
+       "href": "/learn/leadership/styles/inclusive",
+       "text": "Use the style page to check whether your team's warmth is matched by its results."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Choosing well",
+   "lessons": [
+    {
+     "id": "ls-16-inclusive-4",
+     "title": "Belonging and structure together",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Three habits. Make inclusive practice routine. Pair it with fair process. Measure belonging and results.",
+        "The retreat, replanned. The venue changes. Access is routine. The agenda is shared.",
+        "Wherever you sit. Return the floor. Credit the idea. Ask the three tests."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "You want your meetings to be more inclusive, starting next week.",
+       "question": "Which change will do the most?",
+       "options": [
+        {
+         "text": "Telling everyone their voice matters.",
+         "feedback": "A good sentiment. People believe what the meeting does, not what it says."
+        },
+        {
+         "text": "Sending the agenda and questions ahead, with a written way to respond.",
+         "feedback": "Yes. A change in how the meeting works reaches people a statement never will.",
+         "best": true
+        },
+        {
+         "text": "Making the meeting longer.",
+         "feedback": "More time for the same voices."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "process",
+       "title": "Before your next meeting",
+       "intro": "Run through these.",
+       "steps": [
+        {
+         "title": "Who needs to be there?",
+         "body": "Include the people affected by the decision."
+        },
+        {
+         "title": "Can everyone take part?",
+         "body": "Check the room, format, timing and materials."
+        },
+        {
+         "title": "How will people contribute?",
+         "body": "Offer more than one way."
+        },
+        {
+         "title": "How will you close the loop?",
+         "body": "Record who said what, and what was decided."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "What makes inclusion dependable?",
+       "options": [
+        {
+         "text": "Building it into how meetings and processes run.",
+         "correct": true
+        },
+        {
+         "text": "Reminding people to be kind."
+        },
+        {
+         "text": "Relying on one thoughtful leader."
+        }
+       ],
+       "right": "Routines include people even on a bad day.",
+       "wrong": "Think about what does not depend on memory."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Change how it works, not only what is said.",
+        "Access on the booking list.",
+        "Three tests after every meeting."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Inclusive leadership",
+       "step": "What to try",
+       "href": "/learn/leadership/styles/inclusive",
+       "text": "Use the four checks for your next meeting."
+      }
+     ]
+    },
+    {
+     "id": "ls-16-inclusive-5",
+     "title": "Your next step and knowledge check",
+     "minutes": 4,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "What we have seen. A name left off a summary. Access set up before anyone asked. A warm team with unequal results.",
+        "One small step. Return the floor once. Or add one access habit. Keep it yours.",
+        "Check your understanding. Five questions follow. Each one explains its answer. There is no score."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "What are the three tests of inclusion?",
+       "options": [
+        {
+         "text": "Invited, able to take part, and able to influence the outcome.",
+         "correct": true
+        },
+        {
+         "text": "Hired, trained and reviewed."
+        },
+        {
+         "text": "Present, polite and punctual."
+        }
+       ],
+       "right": "Invitation, participation and influence.",
+       "wrong": "Recall the three tests."
+      },
+      {
+       "kind": "check",
+       "question": "Why build access in instead of offering it on request?",
+       "options": [
+        {
+         "text": "No one has to ask or identify themselves.",
+         "correct": true
+        },
+        {
+         "text": "It costs nothing."
+        },
+        {
+         "text": "Requests are not allowed."
+        }
+       ],
+       "right": "Built-in access includes people without marking them out.",
+       "wrong": "Think about what asking costs a person."
+      },
+      {
+       "kind": "check",
+       "question": "How does most workplace exclusion happen?",
+       "options": [
+        {
+         "text": "Through many small daily moments.",
+         "correct": true
+        },
+        {
+         "text": "Through rare dramatic acts."
+        },
+        {
+         "text": "Through written policy only."
+        }
+       ],
+       "right": "Small moments add up.",
+       "wrong": "Think about interruptions and credit."
+      },
+      {
+       "kind": "check",
+       "question": "What is the limit of warmth alone?",
+       "options": [
+        {
+         "text": "Unfair structures can remain under a friendly culture.",
+         "correct": true
+        },
+        {
+         "text": "It makes people uncomfortable."
+        },
+        {
+         "text": "It slows work."
+        }
+       ],
+       "right": "Belonging does not fix an unfair process.",
+       "wrong": "Compare how people feel with how results fall."
+      },
+      {
+       "kind": "check",
+       "question": "What can anyone do in a meeting?",
+       "options": [
+        {
+         "text": "Say, \"I would like to hear the rest of what they were saying.\"",
+         "correct": true
+        },
+        {
+         "text": "Wait for the chair."
+        },
+        {
+         "text": "Nothing without authority."
+        }
+       ],
+       "right": "Returning the floor needs no title.",
+       "wrong": "Look for the action open to everyone."
+      },
+      {
+       "kind": "note",
+       "lead": "You have finished this course, and the series.",
+       "text": "Keep three questions close: who was invited, who could take part, and whose voice changed the outcome?"
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Inclusive leadership",
+       "step": "What next",
+       "href": "/learn/leadership/styles/inclusive",
+       "text": "Return to the leadership styles page to see all sixteen styles along the scale."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Leadership styles guide: inclusive leadership",
+   "href": "/learn/leadership/styles/inclusive",
+   "note": "The program's description of the style, its effects and practical guardrails, on which this course is built."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1432, Respectful Workplace",
+   "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+   "note": "The standard of conduct for respectful treatment at work."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1436, Harassment and Discrimination Prohibited",
+   "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+   "note": "Covers harassment, discrimination and retaliation, and the formal routes for reporting them."
+  }
+ ]
+};

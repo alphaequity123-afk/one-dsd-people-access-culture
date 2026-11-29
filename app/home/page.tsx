@@ -1,3 +1,5 @@
+
+import { IntroductionVideo } from "@/components/introduction-video";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "@/components/app-link";
@@ -39,10 +41,10 @@ const TIERS = [
 // The same five-second animation at four sizes (2026-11-27). The smaller files are re-encodings of
 // the approved 4K original (SSIM 0.99 at their size); the original still serves the largest screens.
 const heroSources: readonly HeroSource[] = [
-  { src: "/videos/one-dsd-hero-720.mp4", width: 1280 },
-  { src: "/videos/one-dsd-hero-1080.mp4", width: 1920 },
-  { src: "/videos/one-dsd-hero-1440.mp4", width: 2560 },
-  { src: "/videos/one-dsd-hero.mp4", width: 3840 },
+  { src: "/videos/one-dsd-hero-v2-720.mp4", width: 1280 },
+  { src: "/videos/one-dsd-hero-v2-1080.mp4", width: 1920 },
+  { src: "/videos/one-dsd-hero-v2-1440.mp4", width: 2560 },
+  { src: "/videos/one-dsd-hero-v2.mp4", width: 3840 },
 ];
 
 export default async function HomePage() {
@@ -53,11 +55,14 @@ export default async function HomePage() {
       <HeroMotion sources={heroSources}>{heroImage}</HeroMotion>
       <div className="pilot-wrap home-title">
         <h1 id="home-title">People, Access and Culture</h1>
+        <p className="home-tagline">A place to learn, plan and act.</p>
         <p>People with disabilities should have a meaningful say in their lives and opportunities to belong, contribute and grow. Together, we can make our services and our workplace more responsive to the people who rely on them.</p>
         <p><Link className="home-guide-link" href="/begin-with-equity">Begin with equity in practice</Link></p>
         <p className="home-guide"><Link className="home-guide-link" href="/user-guide">How to use this site</Link></p>
       </div>
     </section>
+
+      <IntroductionVideo />
 
     <div className="pilot-wrap">
       <HomeCommandCenter copy={ask?.copy ?? {}} askAvailable={Boolean(ask?.enabled)} researchAvailable={Boolean(ask?.research?.enabled)} />

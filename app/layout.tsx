@@ -37,6 +37,11 @@ import { staticPageCopy } from "@/lib/content/page-copy-contract";
 import { offlineShareOrigin } from "@/lib/offline/mode";
 import { SHARE_ORIGIN_META } from "@/lib/product/share-link";
 import { frontDoorScript } from "@/lib/program/front-door";
+import { riseCourses } from "@/lib/content/courses/rise/courses";
+
+/** Pages shown on their own, with no website banner or footer: shared links, embedded tools and video courses. */
+const STANDALONE_PREFIXES = ["/share/", "/embedded-tools/",
+  ...riseCourses.filter(course => course.presentation === "video").map(course => `/courses/${course.id}`)];
 
 /**
  * A shared page (/share/…) hides the full footer, but two facts from it must still
@@ -117,21 +122,21 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           copy={contextSurface.values}
           copyAvailable={contextSurface.available}
         >
-          <ChromeGate hideOnPrefixes={["/share/", "/embedded-tools/"]} hideOnExact={["/"]}>
+          <ChromeGate hideOnPrefixes={STANDALONE_PREFIXES} hideOnExact={["/"]}>
             <SourceLink href="#main" className="skip-link">
               Skip to main content
             </SourceLink>
             <PublishedProgramHeader />
           </ChromeGate>
           <main id="main" tabIndex={-1} className="flex-1">
-            <ChromeGate hideOnPrefixes={["/share/", "/embedded-tools/"]} hideOnExact={["/"]}><DsdResourceActions canCreate={owner} /></ChromeGate>
+            <ChromeGate hideOnPrefixes={STANDALONE_PREFIXES} hideOnExact={["/"]}><DsdResourceActions canCreate={owner} /></ChromeGate>
             <ChromeGate onlyOnPrefixes={["/minnesota-communities", "/equity-framework", "/courses/dc-l43", "/courses/dc-t32", "/leading/community"]}><aside aria-label="Participation capacity" style={{maxWidth:"75ch",margin:"1rem auto",padding:"1rem"}}><p><strong>Prepare within the capacity available.</strong> Community engagement capacity is limited. Confirm an open decision, responsible owner, staff time, accessible arrangements and follow-through before inviting participation. Community profiles, internal discussion and AI are preparation, not community participation. Co-design requires people affected to help develop and revise options with meaningful influence.</p><a href="/equity-centered-practice">Use the equity-centered practice framework</a></aside></ChromeGate>
             <InternalPage>{children}</InternalPage>
-            <ChromeGate hideOnPrefixes={["/share/", "/embedded-tools/"]} hideOnExact={["/"]}><CourseMediaForPage /></ChromeGate>
+            <ChromeGate hideOnPrefixes={STANDALONE_PREFIXES} hideOnExact={["/"]}><CourseMediaForPage /></ChromeGate>
             <OpenDetailsForHash />
 
           </main>
-          <ChromeGate hideOnPrefixes={["/share/", "/embedded-tools/"]} hideOnExact={["/"]}>
+          <ChromeGate hideOnPrefixes={STANDALONE_PREFIXES} hideOnExact={["/"]}>
             <PacFooter />
             <UniversalEditor owner={owner} />
           </ChromeGate>

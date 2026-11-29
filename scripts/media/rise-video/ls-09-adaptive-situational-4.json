@@ -1,0 +1,127 @@
+{
+ "course": "ls-09-adaptive-situational",
+ "lesson": "ls-09-adaptive-situational-4",
+ "title": "Adapting well",
+ "speakers": {
+  "k": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "j": {
+   "cast": 1,
+   "label": "Brian"
+  },
+  "a": {
+   "cast": 5,
+   "label": "Supervisor"
+  },
+  "b": {
+   "cast": 8,
+   "label": "Management analyst"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Three habits",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Fix technical barriers now",
+    "Use evidence for readiness",
+    "Say why you are shifting"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "Give me the working rules."
+    ],
+    [
+     "k",
+     0,
+     "Fix what can be fixed today."
+    ],
+    [
+     "k",
+     1,
+     "Judge readiness on evidence, and ask."
+    ],
+    [
+     "k",
+     2,
+     "And when you change your approach, say so. Otherwise people guess at the reason."
+    ]
+   ]
+  },
+  {
+   "heading": "Not quite ready, revisited",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "The standard is stated",
+    "The record is reviewed",
+    "The opportunity is given with support"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "I looked again at the community session. I could not name what you were missing."
+    ],
+    [
+     "b",
+     1,
+     "I have led eleven sessions with partner groups."
+    ],
+    [
+     "a",
+     1,
+     "I had not seen that list. You should lead it. What would help?"
+    ],
+    [
+     "b",
+     2,
+     "A run-through of the budget questions, since those are new to me."
+    ],
+    [
+     "a",
+     2,
+     "Done. Thursday."
+    ]
+   ]
+  },
+  {
+   "heading": "Wherever you sit",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Say what you need",
+    "Ask what ready means",
+    "Name the kind of problem"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "If you are the one being led, you can help your leader read you correctly."
+    ],
+    [
+     "j",
+     1,
+     "Say where you want guidance and where you want room."
+    ],
+    [
+     "k",
+     2,
+     "And if you are told you are not ready, ask what ready looks like and what would show it."
+    ]
+   ]
+  }
+ ]
+}

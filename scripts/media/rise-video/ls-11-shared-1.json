@@ -1,0 +1,132 @@
+{
+ "course": "ls-11-shared",
+ "lesson": "ls-11-shared-1",
+ "title": "Whoever knows most, leads",
+ "speakers": {
+  "k": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "j": {
+   "cast": 1,
+   "label": "Brian"
+  },
+  "a": {
+   "cast": 5,
+   "label": "Supervisor"
+  },
+  "b": {
+   "cast": 6,
+   "label": "Case manager"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Leadership as something people do",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Not one box on a chart",
+    "It moves with the work",
+    "Each leads where they know most"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "Is this the same as participative leadership? Everybody gets a say?"
+    ],
+    [
+     "k",
+     0,
+     "Close, but different. There, one leader gathers input and decides. Here, the leading itself moves."
+    ],
+    [
+     "j",
+     1,
+     "To whoever knows the most about that piece."
+    ],
+    [
+     "k",
+     2,
+     "Yes. One person leads the data work, another leads community contact, a third leads the budget. Leadership becomes something people do, not a seat someone holds."
+    ]
+   ]
+  },
+  {
+   "heading": "You take this one",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A project with several parts",
+    "Each part has a lead",
+    "The supervisor steps into a supporting role"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "For the transition project, I would like you to lead the family communication piece. You know those conversations better than I do."
+    ],
+    [
+     "b",
+     1,
+     "And you?"
+    ],
+    [
+     "a",
+     1,
+     "I will lead the budget section and follow your lead on communication. The analyst leads the data."
+    ],
+    [
+     "b",
+     2,
+     "So when families are involved, the call is mine."
+    ],
+    [
+     "a",
+     2,
+     "Yes. I approve the final plan, and I will say publicly who led what."
+    ]
+   ]
+  },
+  {
+   "heading": "What changed",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Knowledge is in charge",
+    "More people gain experience",
+    "One person still approves"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Notice what did not happen. Nobody gave up accountability."
+    ],
+    [
+     "j",
+     1,
+     "The supervisor still approves the plan."
+    ],
+    [
+     "k",
+     1,
+     "But the case manager is leading, visibly, on something that matters."
+    ],
+    [
+     "k",
+     2,
+     "That is real experience, and it goes on the record."
+    ]
+   ]
+  }
+ ]
+}

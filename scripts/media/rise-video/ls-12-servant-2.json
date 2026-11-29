@@ -1,0 +1,127 @@
+{
+ "course": "ls-12-servant",
+ "lesson": "ls-12-servant-2",
+ "title": "When kindness is not enough",
+ "speakers": {
+  "k": {
+   "cast": 6,
+   "label": "Robert"
+  },
+  "j": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "a": {
+   "cast": 1,
+   "label": "Team lead"
+  },
+  "b": {
+   "cast": 2,
+   "label": "Program specialist"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "The limit of being kind",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Care can avoid friction",
+    "Avoided friction protects the status quo",
+    "Someone still pays"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "The risk in this style comes from its best quality."
+    ],
+    [
+     "j",
+     1,
+     "Caring too much?"
+    ],
+    [
+     "k",
+     2,
+     "Caring in a way that avoids discomfort. Some things only change when someone is willing to be uncomfortable."
+    ]
+   ]
+  },
+  {
+   "heading": "Keeping the peace",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A pattern of interruptions",
+    "The leader soothes",
+    "Nothing is addressed"
+   ],
+   "lines": [
+    [
+     "b",
+     0,
+     "He talked over me again in the planning meeting. Three times."
+    ],
+    [
+     "a",
+     1,
+     "I am so sorry. That must be frustrating. I really value what you bring."
+    ],
+    [
+     "b",
+     1,
+     "Thank you. Will you say something to him?"
+    ],
+    [
+     "a",
+     2,
+     "I would rather not make it a thing. He means well."
+    ]
+   ]
+  },
+  {
+   "heading": "Who was served?",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "The specialist got sympathy",
+    "The interrupter got protection",
+    "The pattern continues"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "The team lead was warm about it."
+    ],
+    [
+     "k",
+     0,
+     "Genuinely. And at the end, who was actually served?"
+    ],
+    [
+     "j",
+     1,
+     "The person doing the interrupting. Nothing was asked of him."
+    ],
+    [
+     "k",
+     1,
+     "That is the trap. Comfort for the person harmed, and no cost for the behavior."
+    ],
+    [
+     "k",
+     2,
+     "Serving a team sometimes means a direct conversation that nobody enjoys."
+    ]
+   ]
+  }
+ ]
+}

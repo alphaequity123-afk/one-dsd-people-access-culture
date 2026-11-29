@@ -1,0 +1,147 @@
+course(
+ slug='transactional', short='Transactional leadership', title='Transactional leadership and equity',
+ cover='cw-learning-organization', cover_alt='Three colleagues standing together, ready to talk.',
+ summary='How clear expectations and measured results can make work fairer, and how the wrong measure can quietly punish good service.',
+ place="On the curriculum's scale, this style is double-edged. Clear measures can protect fairness, and they can also reward the wrong thing.",
+ outcomes=['Describe transactional leadership in plain terms.', 'Explain how clear, shared criteria can reduce bias.',
+           'Spot a measure that works against access or good service.', 'Ask useful questions about what a number rewards.'],
+ lessons=[
+  dict(title='A clear deal', minutes=4, actors=((5, 'Supervisor'), (6, 'Case manager')),
+   scenes=[
+    ('Knowing where you stand', ['Expectations are stated', 'Results are measured', 'Consequences follow'], [
+      'j0: There is something restful about a job where you know exactly what counts.',
+      'k0: There is. Transactional leadership is built on that. Here is what is expected, here is how we measure it, and here is what follows.',
+      'j1: No guessing about what the boss really wants.',
+      'k2: And no depending on whether the boss happens to like you.']),
+    ('The review', ['The standard was written down', 'The same for everyone', 'The result is not a surprise'], [
+      'a0: We agreed on three things in January. Reviews done within ten days, notes complete, and follow-up calls made.',
+      'b1: I met the first two. I fell behind on calls in March.',
+      'a1: That matches what I have. Let us talk about what got in the way of the calls.',
+      'b2: I appreciate that I knew what you would be looking at.']),
+    ('Why that feels fair', ['The rule came before the judgment', 'Everyone had the same rule', 'It buys reliability'], [
+      'k0: Notice the order. The standard came first, and the judgment came second.',
+      'j1: So the case manager was measured against something they had already seen.',
+      'k1: That is the strength. It makes work reliable, and it makes evaluation harder to bend.',
+      'j2: And the limit?',
+      'k2: It gets what it asks for. People do the counted thing. What is not counted can fade.']),
+   ],
+   activities=[('flashcards', 'The parts of the deal', [('Expectation', 'What is to be done, stated in advance.'), ('Measure', 'How anyone will know it was done.'),
+       ('Consequence', 'What follows from meeting or missing it.'), ('Blind spot', 'Anything valuable that the measure does not count.')])],
+   checks=[('check', 'What is the main strength of this style?', ['People know in advance what counts and how it is judged.', 'It inspires people with a vision.', 'It avoids all measurement.'], 0,
+       'Stated expectations and shared measures make work reliable and evaluation harder to bend.', 'Think about what is known before the judgment is made.')],
+   remember=['Clear expectations are a form of fairness.', 'People do what is counted.', 'The scale describes styles and choices, never people.'],
+   use=('What it looks like', 'Read the patterns on the style page and name one expectation in your work that is clearly stated.')),
+  dict(title='What the number rewards', minutes=5, actors=((1, 'Team lead'), (2, 'Program specialist')),
+   scenes=[
+    ('A measure with a side effect', ['A target looks neutral', 'Some calls take longer for good reason', 'The target does not know that'], [
+      'k0: Let me give you a number. Calls closed per hour.',
+      'j0: Sounds sensible. You want people served quickly.',
+      'k1: Now think about a call with an interpreter. Everything is said twice.',
+      'j2: So that call takes twice as long, and the person who took it looks slow.']),
+    ('The scoreboard', ['Results are posted', 'Careful work ranks last', 'The lesson is to avoid those calls'], [
+      'a0: The monthly numbers are up. You are at the bottom for calls per hour.',
+      'b1: I take most of the interpreter calls, and the ones where someone needs the form read aloud.',
+      'a1: The target is the same for everyone.',
+      'b2: Then the target is telling people not to take those calls.']),
+    ('Following the incentive', ['People notice what is rewarded', 'Hard calls get passed along', 'Callers with the most barriers wait longest'], [
+      'j0: Nobody set out to punish good service.',
+      'k0: No. The measure did it without anyone deciding to.',
+      'j1: What happens next on that team?',
+      'k1: People learn which calls cost them. They get shorter with those callers, or pass them along.',
+      'k2: So the people who face the most barriers get the least patience. The number looks better every month.']),
+    ('Work nobody counts', ['Mentoring a new colleague', 'Serving on an equity committee', 'Explaining the system to a family'], [
+      'k0: There is a second gap. Some of the most valuable work has no column.',
+      'j1: Helping a new colleague. Sitting on a committee. Translating a letter informally because no one else can.',
+      'k2: That work often falls to the same people. If the review counts only output, their extra effort disappears from the record.']),
+   ],
+   activities=[('accordion', 'Questions to ask of any measure', [('Who looks worse for doing the right thing?', 'If careful service lowers the score, the measure needs adjusting.'),
+       ('What does it leave out?', 'List the valuable work that has no column.'), ('Who chose it?', 'A measure chosen without the people doing the work often misses what they know.'),
+       ('What would people do to hit it?', 'Imagine the easiest way to raise the number, and ask whether you want that.')]),
+       ('sorting', 'Counted or uncounted?', 'In a typical review, which of these would show up?', ['Usually counted', 'Often uncounted'], [
+       ('Cases closed this month.', 0), ('Mentoring a new colleague.', 1), ('Training hours completed.', 0),
+       ('Extra time with a caller who needs an interpreter.', 1), ('Deadlines met.', 0), ('Serving on an accessibility working group.', 1)],
+       'What is uncounted is not unimportant. A fair review finds a way to see it.')],
+   remember=['A neutral-looking target can have unequal effects.', 'People follow the incentive.', 'Some of the most valuable work has no column.'],
+   use=('What you might notice', 'Take one number your team reports and ask who looks worse for doing the right thing.')),
+  dict(title='Equity in the measures', minutes=5, actors=((7, 'Community liaison'), (8, 'Management analyst')),
+   scenes=[
+    ('Where measuring helps', ['Values become commitments', 'Someone is answerable', 'Progress can be seen'], [
+      'j0: After that last lesson I am suspicious of every number.',
+      'k0: Do not be. Equity efforts often fail for the opposite reason. Nobody is answerable for anything.',
+      'k1: A stated goal, an owner and a date turn a good intention into something that happens.',
+      'j2: So measuring is how you find out whether the fine words were true.']),
+    ('Criteria instead of impressions', ['Vague judgments invite bias', 'Written criteria narrow it', 'The same questions for everyone'], [
+      'k0: Here is another strength. Compare two comments in a promotion file.',
+      'k1: One says, does not feel like leadership material. The other says, led three projects and met each deadline.',
+      'j2: The first could be about anything. Accent, style, a disability.',
+      'k2: Written criteria do not remove bias, but they give it less room.']),
+    ('One hundred percent', ['Everyone completed the training', 'The practice did not change', 'The count was the goal'], [
+      'a0: The report says everyone finished the language access training.',
+      'b1: One hundred percent. It was the target.',
+      'a1: Families are still being told to bring a relative to interpret.',
+      'b2: Then we measured attendance and called it change.']),
+    ('Where measuring harms', ['A count can replace the purpose', 'People do the minimum', 'The real result goes unexamined'], [
+      'j0: So the training number was true and useless.',
+      'k0: True, and aimed at the wrong thing. It counted who sat through it.',
+      'j1: What would you count instead?',
+      'k2: Something closer to the person served. How often a qualified interpreter was actually used, and how long people waited for one.']),
+   ],
+   activities=[('tabs', 'Helps or harms', [('Accountability', 'A named goal, owner and date make equity work more likely to happen.'),
+       ('Fair criteria', 'Written standards applied to everyone leave less room for bias than impressions.'),
+       ('Box checking', 'When the count becomes the goal, people do the minimum and the culture stays the same.'),
+       ('Invisible work', 'Mentoring, committee service and navigating inaccessible systems often go unrecorded.')])],
+   checks=[('check', 'Everyone completed a required training, but the practice has not changed. What does that suggest?', ['The measure counted attendance, not the result.', 'The training was perfect.', 'Measurement should stop.'], 0,
+       'A completion count shows who attended. A measure closer to the person served would show whether practice changed.', 'Ask what the number actually counted.')],
+   remember=['Measure something close to the person served.', 'Written criteria leave bias less room.', 'A count is not the purpose.'],
+   use=('What it means for equity', 'Use the style page to find one equity goal near you and ask who owns it and how anyone would know.')),
+  dict(title='Measuring what matters', minutes=5, actors=((1, 'Team lead'), (2, 'Program specialist')),
+   scenes=[
+    ('Fix the measure, keep the clarity', ['Do not throw out measurement', 'Adjust what it counts', 'Add the purpose'], [
+      'j0: So what do I do with a bad measure? Drop it?',
+      'k0: Usually not. People still deserve to know what counts.',
+      'k1: Adjust it so careful service does not look like failure.',
+      'k2: And say what it is for, so people can use judgment when the number and the purpose pull apart.']),
+    ('The scoreboard, revisited', ['Interpreter calls counted separately', 'Resolved on first contact matters', 'The person doing the work was asked'], [
+      'a0: I looked at the calls measure again. You were right about what it was teaching.',
+      'b1: What changes?',
+      'a1: Interpreter and read-aloud calls are tracked on their own. And we add whether the person got what they needed the first time.',
+      'b2: That I would be glad to be measured on.',
+      'a2: I should have asked you before I posted the first one.']),
+    ('Wherever you sit', ['If you set measures: test them first', 'If you are measured: describe the effect', 'Ask for the uncounted to be seen'], [
+      'k0: If you set measures, try one on paper before you post it. Who looks worse for doing right?',
+      'j1: And if I am the one being measured?',
+      'k1: Describe the effect on the people served. That is hard to dismiss.',
+      'k2: And ask how the work with no column will be seen in your review.']),
+   ],
+   activities=[('process', 'Test a measure', 'Before a measure is used, walk through these.', [
+       ('State the purpose', 'What is this number supposed to protect or improve?'), ('Find the hard case', 'Who would score worse for serving someone well?'),
+       ('Ask the people measured', 'What do they see that the number misses?'), ('Adjust and review', 'Change it, set a date, and look again.')])],
+   checks=[('check', 'A measure makes interpreter calls look like poor performance. What is the best response?', ['Adjust the measure so careful service is not penalized.', 'Stop taking interpreter calls.', 'Remove all measures.'], 0,
+       'Keep the clarity, and change what the measure counts.', 'Look for the answer that keeps fairness and fixes the side effect.')],
+   remember=['Keep the clarity, change the count.', 'Ask the people being measured.', 'Say what the measure is for.'],
+   use=('What to try', 'Run one measure you know through the four steps.')),
+  dict(title='Your next step and knowledge check', minutes=4,
+   scenes=[
+    ('What we have seen', ['A clear deal', 'A number with a side effect', 'Measures that serve the purpose'], [
+      'k0: We started with the comfort of knowing what counts.',
+      'j1: Then we watched a number teach a team to avoid the callers who needed the most.',
+      'k2: And we saw it repaired without giving up clarity.']),
+    ('One small step', ['Pick one number', 'Ask who looks worse for doing right', 'Keep it yours'], [
+      'j0: I am going to pick one number I report and ask who looks worse for doing the right thing.',
+      'k1: If you find someone, write down what you see, plainly.',
+      'k2: Your next step can stay private.']),
+    ('Check your understanding', ['Five questions follow', 'Each one explains its answer', 'There is no score'], [
+      'j0: Five questions are under this video.',
+      'k1: Each one explains why an answer fits.',
+      'k2: There is no score. Use them to test your own thinking.']),
+   ],
+   checks=[
+    ('check', 'Which describes transactional leadership?', ['Clear expectations, measured results and consequences.', 'Leading mainly through personal charm.', 'Leaving people to set their own goals.'], 0, 'It rests on a stated exchange: expectation, measure, consequence.', 'Look for the stated deal.'),
+    ('check', 'How can written criteria support fairness?', ['They leave less room for impressions and bias.', 'They guarantee there is no bias.', 'They make reviews unnecessary.'], 0, 'Criteria narrow the room for bias, though they do not remove it.', 'Criteria reduce bias. They do not end it.'),
+    ('check', 'What is the risk of a single speed target?', ['It can penalize staff who serve people facing more barriers.', 'It makes everyone slower.', 'It has no effect on behavior.'], 0, 'Some service takes longer for good reason, and a single target cannot tell.', 'Think about calls that take longer for good reason.'),
+    ('check', 'Why can a 100 percent training completion rate mislead?', ['It counts attendance, not whether practice changed.', 'It is always false.', 'Training never helps.'], 0, 'Completion shows who attended. Results show whether anything changed.', 'Ask what was actually counted.'),
+    ('check', 'What is a good first question about any measure?', ['Who looks worse for doing the right thing?', 'How can we raise it fastest?', 'Who is at the bottom?'], 0, 'That question finds the side effect before it does harm.', 'Look for the question that protects good service.'),
+   ],
+   note=('You have finished this course.', 'Keep one question close: what does this number reward, and is that what we want?'),
+   use=('What next', 'Return to the style page for the guardrails, and choose the one step that fits your role.')),
+ ])

@@ -75,6 +75,7 @@ def main():
     parser.add_argument('--jobs', type=Path, default=ROOT/'output/rise-recording-jobs.json')
     parser.add_argument('--lesson', action='append', help='Record only this lesson id; repeatable.')
     parser.add_argument('--check', action='store_true', help='Verify references and list the work, then stop.')
+    parser.add_argument('--keep-going', action='store_true', help='Report a sentence that fails verification and record the rest.')
     args = parser.parse_args()
 
     profile = json.loads((ROOT/'config/character-voices.json').read_text(encoding='utf8'))
@@ -199,7 +200,13 @@ def main():
         for index, sentence in enumerate(sentences(text)):
             if index:
                 audio.append(np.zeros(round(gap*RATE), dtype=np.float32))
-            wave, receipt = record(sentence, character)
+            try:
+                wave, receipt = record(sentence, character)
+            except RuntimeError as error:
+                if not args.keep_going:
+                    raise
+                print(f'SKIPPED {error}', flush=True)
+                wave, receipt = np.zeros(1, dtype=np.float32), {'text': sentence, 'skipped': True}
             audio.append(wave)
             receipts.append(receipt)
         return np.concatenate(audio), receipts

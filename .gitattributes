@@ -47,3 +47,9 @@ public/audio/racism-dsd/** !filter !diff !merge -text
 # Small approved leadership guides travel as exact Git blobs.
 public/downloads/leadership/one-dsd-leadership-styles-guide.docx !filter !diff !merge -text
 public/downloads/leadership/one-dsd-leadership-styles-guide.pdf !filter !diff !merge -text
+
+# Course and introduction video media are ordinary files, like the course audio (2026-11-29).
+public/learning-media/rise/**/*.mp4 !filter !diff !merge -text
+public/learning-media/rise/**/*.jpg !filter !diff !merge -text
+public/videos/introduction/* !filter !diff !merge -text
+public/images/cast/4k/*.webp !filter !diff !merge -text

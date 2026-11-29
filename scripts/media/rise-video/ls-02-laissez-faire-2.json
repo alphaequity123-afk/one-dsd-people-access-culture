@@ -1,0 +1,161 @@
+{
+ "course": "ls-02-laissez-faire",
+ "lesson": "ls-02-laissez-faire-2",
+ "title": "Who fills the gap",
+ "speakers": {
+  "k": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "j": {
+   "cast": 1,
+   "label": "Brian"
+  },
+  "a": {
+   "cast": 6,
+   "label": "Case manager"
+  },
+  "b": {
+   "cast": 5,
+   "label": "Supervisor"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Power does not disappear",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "It moves somewhere informal",
+    "Long tenure and loud voices carry it",
+    "Nobody is accountable for it"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Here is the part I find most important. When a leader steps back, power does not vanish."
+    ],
+    [
+     "j",
+     0,
+     "Where does it go?"
+    ],
+    [
+     "k",
+     1,
+     "To whoever is ready to pick it up. The longest serving person, the most confident voice, the group that eats lunch together."
+    ],
+    [
+     "j",
+     2,
+     "And none of them was asked to be fair about it."
+    ]
+   ]
+  },
+  {
+   "heading": "The hard cases",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "Assignments settle informally",
+    "The newest person gets what is left",
+    "Raising it changes little"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "I have had the hardest cases three months running. Can we look at how they are assigned?"
+    ],
+    [
+     "b",
+     1,
+     "The team usually sorts that out on its own."
+    ],
+    [
+     "a",
+     1,
+     "The people who sort it out are not the people getting them."
+    ],
+    [
+     "b",
+     2,
+     "I would rather not get in the middle."
+    ]
+   ]
+  },
+  {
+   "heading": "Who learns the unwritten rules",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Insiders already know them",
+    "Others are left guessing",
+    "Reviews then judge the guess"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "In a vacuum, the rules are still there. They are just unwritten."
+    ],
+    [
+     "j",
+     1,
+     "So someone new, or someone who does not share the insider habits, learns them by breaking one."
+    ],
+    [
+     "k",
+     1,
+     "A neurodivergent colleague who needs explicit instructions, or a first-generation professional, can be especially exposed."
+    ],
+    [
+     "j",
+     2,
+     "And then the review says they missed the mark."
+    ],
+    [
+     "k",
+     2,
+     "A mark nobody ever showed them."
+    ]
+   ]
+  },
+  {
+   "heading": "Feedback that never comes",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Good work goes unseen",
+    "Harmful behavior goes unaddressed",
+    "Strong people may leave"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "At least no feedback means no criticism."
+    ],
+    [
+     "k",
+     0,
+     "It also means no recognition, and no one stopping the colleague who talks over people."
+    ],
+    [
+     "k",
+     2,
+     "People who are tired of carrying it may leave, and the team rarely learns why."
+    ]
+   ]
+  }
+ ]
+}
