@@ -15,6 +15,7 @@ import { facetValue } from "@/lib/graph/facets";
 import { publishedResourceSupplements } from "@/lib/intelligence/retrieval/published-resource-supplements";
 import { availableSourceDocs } from "@/lib/intelligence/retrieval/available-source-docs";
 import { htmlToText } from "@/lib/downloads/html-text";
+import { currentPageHref, currentPageTitle, programPageDocs } from "@/lib/search/program-pages";
 
 export type SiteSearchResult = { id: string; title: string; href: string; excerpt: string; area: PageArea | "state"; external: boolean };
 export type SearchTiming = (stage: "library" | "supplements" | "ranking", milliseconds: number) => void;
@@ -51,7 +52,7 @@ function buildAgencyDocs(forAnswers: boolean): Doc[] {
 async function allDocs(scope: StaffProgramScope, timing?: SearchTiming): Promise<Doc[]> {
   const started = performance.now();
   const [staff, program] = await Promise.all([recentStaffDocs(scope), recentProgramResources(scope)]);
-  const base = availableSourceDocs([...staff, ...program.destinations, ...agencyDocs(), ...statePageDocs()]);
+  const base = availableSourceDocs([...staff, ...program.destinations, ...agencyDocs(), ...statePageDocs(), ...programPageDocs()]);
   const loaded = performance.now();
   timing?.("library", loaded - started);
   const supplements = await publishedResourceSupplements(scope, base);
@@ -72,12 +73,12 @@ export async function siteSearch(query: string, scope: StaffProgramScope, limit 
   const seen = new Set<string>(), out: SiteSearchResult[] = [];
   for (const hit of hits) {
     if (unavailableExternalUrl(hit.href)) continue;
-    const href = hit.href.split("#")[0];
+    const href = currentPageHref(hit.href.split("#")[0]);
     if (seen.has(href)) continue;
     seen.add(href);
     const originalIsExternal = /^https?:\/\//.test(hit.href);
     const [kind, id] = hit.id.split(":", 2);
-    const destination = kind === "agency" ? agencyPageHref(id) : kind === "state-page" ? stateReadingHref(id) : externalReadingHref(hit.href) ?? externalSourceHref(hit.href) ?? hit.href;
+    const destination = kind === "agency" ? agencyPageHref(id) : kind === "state-page" ? stateReadingHref(id) : currentPageHref(hit.href) !== hit.href ? currentPageHref(hit.href) : externalReadingHref(hit.href) ?? externalSourceHref(hit.href) ?? hit.href;
     const doc = byIdentity.get(`${hit.kind}:${hit.id}:${hit.href}`);
     const sourceText = doc?.text || doc?.summary || "";
     // Strip authored HTML before selecting the display window: a window cut
@@ -85,7 +86,7 @@ export async function siteSearch(query: string, scope: StaffProgramScope, limit 
     // and evidence continue to use the unchanged source document.
     const excerpt = /<\/?[a-z][^>]*>/i.test(sourceText)
       ? searchExcerpt(htmlToText(sourceText), q, hit.title) : searchExcerpt(sourceText, q, hit.title);
-    out.push({ id: hit.id, title: hit.title, href: destination, excerpt, area: originalIsExternal ? "state" : pageArea(href), external: /^https?:\/\//.test(destination) });
+    out.push({ id: hit.id, title: currentPageTitle(hit.title, hit.href), href: destination, excerpt, area: originalIsExternal ? "state" : pageArea(href), external: /^https?:\/\//.test(destination) });
     if (out.length === limit) break;
   }
   timing?.("ranking", performance.now() - ranked);
