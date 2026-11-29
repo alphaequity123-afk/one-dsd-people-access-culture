@@ -31,6 +31,24 @@ import { CommunityHashForward } from "./cp-community-hash-forward";
 import { isNativeCommunity } from "@/lib/content/hub/organizations";
 import "./community-editorial.css";
 
+
+
+/** A practical entry to this particular brief, not a substitute for community participation. */
+function AfricanAmericanGuidedEntry() {
+  return <section aria-labelledby="guided-entry-title">
+    <h2 id="guided-entry-title">Put this brief to work</h2>
+    <p>Use these five steps to prepare for a decision or conversation. African American Minnesotans have different experiences and perspectives; this brief cannot tell you what any individual thinks or needs.</p>
+    <ol>
+      <li><h3>1. Understand the history and place</h3><p>Learn about Black Minnesotans’ community life and contributions alongside the history of exclusion, the Great Migration and Rondo. Consider how past decisions and your agency’s own relationships may shape trust today. What do you need to learn before deciding?</p><p><Link href="/minnesota-communities/african-american/history">Explore history and culture</Link></p></li>
+      <li><h3>2. Prepare for a real decision</h3><p>Name the decision, who is responsible and what can still change. Identify whose experiences are missing and question your assumptions. Check whether you have the time, accessible formats and resources to follow through before inviting participation.</p><p><Link href="/minnesota-communities/prepare">Prepare for a conversation</Link></p></li>
+      <li><h3>3. Ask and listen with respect</h3><p>Ask: “What matters most to you about this?” “What has worked, and what has made it harder?” “Who else should be involved, and how would people prefer to participate?” Ask how to pronounce names and what communication and disability access each person needs. Listen without treating anyone as a spokesperson for an entire community.</p><p><Link href="/minnesota-communities/african-american/working-with">Explore working with the community</Link></p></li>
+      <li><h3>4. Make sense of feedback and examine options</h3><p>Check your understanding with the people who shared their experiences. Consider feedback alongside relevant data and other evidence; look for barriers in the process rather than making assumptions about people. Explain uncertainty and any limits on what can be changed.</p><p><Link href="/minnesota-communities/african-american/learning">Connect learning to an equity analysis</Link></p></li>
+      <li><h3>5. Act, report back and keep learning</h3><p>Record the themes without unnecessary personal information. Identify the decision owner, next action and review date. Tell participants what changed, what did not and why, and how they can continue the conversation. Reflect on what you would do differently next time.</p><p><Link href="/minnesota-communities/african-american/sources">Review sources and continue learning</Link></p></li>
+    </ol>
+    <p>This guide supports preparation. It does not replace direct engagement or give permission to speak for a community.</p>
+  </section>;
+}
+
 function inlineText(text: string): ReactNode {
   // Render content as text/links, never as executable source HTML.
   return text.split(/(\[[^\]]+\]\(https:\/\/[^\s)]+\))/g).map((part, index) => {
@@ -229,6 +247,7 @@ export async function CommunityDesignPage({ id, part }: { id: string; part?: str
           {downloads}
           {reflection}
           {communityOverview}
+          {id === "african-american" ? <AfricanAmericanGuidedEntry /> : null}
           <CommunityPartsList id={id} parts={parts} />
           <CommunityHashForward id={id} parts={parts.map(entry => entry.slug)} />
         </article>
