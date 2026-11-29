@@ -35,17 +35,26 @@ import "./community-editorial.css";
 
 /** A practical entry to this particular brief, not a substitute for community participation. */
 function AfricanAmericanGuidedEntry() {
-  return <section aria-labelledby="guided-entry-title">
-    <h2 id="guided-entry-title">Put this brief to work</h2>
-    <p>Use these five steps to prepare for a decision or conversation. African American Minnesotans have different experiences and perspectives; this brief cannot tell you what any individual thinks or needs.</p>
-    <ol>
-      <li><h3>1. Understand the history and place</h3><p>Learn about Black Minnesotans’ community life and contributions alongside the history of exclusion, the Great Migration and Rondo. Consider how past decisions and your agency’s own relationships may shape trust today. What do you need to learn before deciding?</p><p><Link href="/minnesota-communities/african-american/history">Explore history and culture</Link></p></li>
-      <li><h3>2. Prepare for a real decision</h3><p>Name the decision, who is responsible and what can still change. Identify whose experiences are missing and question your assumptions. Check whether you have the time, accessible formats and resources to follow through before inviting participation.</p><p><Link href="/minnesota-communities/prepare">Prepare for a conversation</Link></p></li>
-      <li><h3>3. Ask and listen with respect</h3><p>Ask: “What matters most to you about this?” “What has worked, and what has made it harder?” “Who else should be involved, and how would people prefer to participate?” Ask how to pronounce names and what communication and disability access each person needs. Listen without treating anyone as a spokesperson for an entire community.</p><p><Link href="/minnesota-communities/african-american/working-with">Explore working with the community</Link></p></li>
-      <li><h3>4. Make sense of feedback and examine options</h3><p>Check your understanding with the people who shared their experiences. Consider feedback alongside relevant data and other evidence; look for barriers in the process rather than making assumptions about people. Explain uncertainty and any limits on what can be changed.</p><p><Link href="/minnesota-communities/african-american/learning">Connect learning to an equity analysis</Link></p></li>
-      <li><h3>5. Act, report back and keep learning</h3><p>Record the themes without unnecessary personal information. Identify the decision owner, next action and review date. Tell participants what changed, what did not and why, and how they can continue the conversation. Reflect on what you would do differently next time.</p><p><Link href="/minnesota-communities/african-american/sources">Review sources and continue learning</Link></p></li>
-    </ol>
-    <p>This guide supports preparation. It does not replace direct engagement or give permission to speak for a community.</p>
+  return <section aria-labelledby="guided-entry-title" style={{maxWidth:"70ch", margin:"3rem auto", lineHeight:1.75}}>
+    <p className="community-eyebrow">From understanding to action</p>
+    <h2 id="guided-entry-title">Let the story inform the work</h2>
+    <p>Every interaction begins with a person, a family, and a story already in progress. Learning about African American life in Minnesota can help us approach that story with greater curiosity, care, and awareness.</p>
+    <h3>Begin with place and history</h3>
+    <p>Black Minnesotans have built communities, institutions, and traditions across the state. The history of Rondo and the Great Migration sits alongside that creativity and leadership. Knowing this history can deepen our understanding of the relationships and experiences people bring to a conversation.</p>
+    <h3>Bring curiosity to the conversation</h3>
+    <p>Imagine a team is improving how families learn about a service. A form may seem clear to the people who designed it, yet a family may experience it differently. Ask: What matters most to you? What has made this process easier or harder? What would help? Listen for what the person tells you rather than assuming one experience represents a whole community.</p>
+    <h3>Turn what you hear into action</h3>
+    <p>Look for the barriers people describe, consider what can change, and use the equity analysis toolkit to explore options. Share what you learned, what changed, and what still needs work. That connection between listening and follow-through is equity-centered practice.</p>
+    <details><summary>Explore the five-part pathway</summary><div>
+      <ol>
+        <li><strong>Learn.</strong> Explore the history, contributions, and community life that shape the context for your work.</li>
+        <li><strong>Prepare.</strong> Name the decision and what can still change.</li>
+        <li><strong>Listen.</strong> Ask open questions and make room for different experiences.</li>
+        <li><strong>Consider.</strong> Bring feedback, evidence, and an equity lens together.</li>
+        <li><strong>Act and follow through.</strong> Make the next step clear and share what happened.</li>
+      </ol>
+      <p><Link href="/minnesota-communities/african-american/history">Explore history and culture</Link> · <Link href="/minnesota-communities/african-american/working-with">Working with the community</Link> · <Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link></p>
+    </div></details>
   </section>;
 }
 
@@ -242,13 +251,18 @@ export async function CommunityDesignPage({ id, part }: { id: string; part?: str
         <article>
           <p className="community-eyebrow">Minnesota Communities</p><h1>{title}</h1>
           {opening ? <p className="community-opening">{opening}</p> : null}
-          {collectionLink}
-          {spotlightSection}
-          {downloads}
-          {reflection}
-          {communityOverview}
-          {id === "african-american" ? <AfricanAmericanGuidedEntry /> : null}
-          <CommunityPartsList id={id} parts={parts} />
+          {id === "african-american" ? <>
+            {spotlightSection}
+            <AfricanAmericanGuidedEntry />
+            {communityOverview}
+            {reflection}
+            <details><summary>Explore this community brief</summary><CommunityPartsList id={id} parts={parts} /></details>
+            {collectionLink}
+            {downloads}
+          </> : <>
+            {collectionLink}{spotlightSection}{downloads}{reflection}{communityOverview}
+            <CommunityPartsList id={id} parts={parts} />
+          </>}
           <CommunityHashForward id={id} parts={parts.map(entry => entry.slug)} />
         </article>
       </div>
