@@ -1,0 +1,156 @@
+{
+ "course": "ls-03-directive",
+ "lesson": "ls-03-directive-2",
+ "title": "When direction becomes a habit",
+ "speakers": {
+  "k": {
+   "cast": 4,
+   "label": "John"
+  },
+  "j": {
+   "cast": 7,
+   "label": "Takoda"
+  },
+  "a": {
+   "cast": 5,
+   "label": "Supervisor"
+  },
+  "b": {
+   "cast": 6,
+   "label": "Case manager"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "After the emergency",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "The urgent mode stays on",
+    "Every step is specified",
+    "Experience goes unused"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "The trouble starts when the outage ends and the instructions do not."
+    ],
+    [
+     "j",
+     1,
+     "Every task comes with the method attached."
+    ],
+    [
+     "k",
+     2,
+     "And a person with fifteen years of experience is treated like it is their first week."
+    ]
+   ]
+  },
+  {
+   "heading": "The checklist",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A skilled worker has a better way",
+    "The answer is the script",
+    "The idea goes nowhere"
+   ],
+   "lines": [
+    [
+     "b",
+     0,
+     "For this family, I would start with the housing question. It decides everything else."
+    ],
+    [
+     "a",
+     1,
+     "Please follow the order on the checklist."
+    ],
+    [
+     "b",
+     1,
+     "The checklist puts housing last. They may not stay for the whole meeting."
+    ],
+    [
+     "a",
+     2,
+     "I need them all done the same way."
+    ]
+   ]
+  },
+  {
+   "heading": "What the team learns",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Waiting to be told",
+    "Good ideas kept quiet",
+    "Readiness to lead is never tested"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "The supervisor wants consistency. That is not unreasonable."
+    ],
+    [
+     "k",
+     0,
+     "It is not. But notice what the case manager knows that the checklist does not."
+    ],
+    [
+     "j",
+     1,
+     "That the family might leave before the question that matters."
+    ],
+    [
+     "k",
+     1,
+     "When that knowledge is turned away often enough, people stop offering it. They wait for instructions."
+    ],
+    [
+     "j",
+     2,
+     "And nobody finds out who could have led."
+    ]
+   ]
+  },
+  {
+   "heading": "Who gets the tight leash",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Close direction is not spread evenly",
+    "Autonomy is how people get noticed",
+    "Check the pattern, not one case"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "One more question, and it is an uncomfortable one. Who gets directed closely, and who gets trusted?"
+    ],
+    [
+     "j",
+     1,
+     "You mean it might follow something other than skill."
+    ],
+    [
+     "k",
+     2,
+     "It can. If some people are always told how while others are given room, the second group collects the experience that leads to promotion."
+    ]
+   ]
+  }
+ ]
+}

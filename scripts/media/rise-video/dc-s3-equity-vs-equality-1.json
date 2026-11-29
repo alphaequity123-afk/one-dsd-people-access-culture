@@ -1,0 +1,156 @@
+{
+ "course": "dc-s3-equity-vs-equality",
+ "lesson": "dc-s3-equity-vs-equality-1",
+ "title": "Equality and equity are partners, not opposites",
+ "speakers": {
+  "kelly": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "john": {
+   "cast": 1,
+   "label": "Brian"
+  },
+  "spec": {
+   "cast": 2,
+   "label": "Program specialist"
+  },
+  "case": {
+   "cast": 6,
+   "label": "Case manager"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "The same link for everyone",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "One form, one link, one deadline",
+    "It feels fair",
+    "Sent is not the same as usable"
+   ],
+   "lines": [
+    [
+     "john",
+     0,
+     "I want to defend something. If my team sends everyone the same form and the same deadline, I call that fair."
+    ],
+    [
+     "kelly",
+     1,
+     "It is a decent start. Nobody got a head start and nobody got a different story."
+    ],
+    [
+     "john",
+     1,
+     "But you have a face on."
+    ],
+    [
+     "kelly",
+     2,
+     "Because I want to know what happened after they clicked. Could they read it? Could a screen reader get through it? Your send button cannot tell us."
+    ]
+   ]
+  },
+  {
+   "heading": "Your team's online form",
+   "pair": [
+    "spec",
+    "case"
+   ],
+   "points": [
+    "Everyone got the same thing",
+    "Nobody checked whether it works",
+    "Two different claims"
+   ],
+   "lines": [
+    [
+     "spec",
+     0,
+     "Everyone got the same link and the same deadline. That is equal, is it not?"
+    ],
+    [
+     "case",
+     1,
+     "Equal to send, maybe. I am not sure everyone could open it, read it or finish it."
+    ],
+    [
+     "spec",
+     2,
+     "So we know what we did. We do not know what they could do."
+    ]
+   ]
+  },
+  {
+   "heading": "Two questions, working together",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "Is it the same for everyone?",
+    "Can everyone actually use it?",
+    "You need both answers"
+   ],
+   "lines": [
+    [
+     "kelly",
+     0,
+     "That is the whole thing in two questions. The first is equality. Same standard, same honest explanation."
+    ],
+    [
+     "kelly",
+     1,
+     "The second is equity. Can people actually reach it, and is what stops them part of the requirement or just part of the route?"
+    ],
+    [
+     "john",
+     2,
+     "So equity is not throwing the rules out."
+    ],
+    [
+     "kelly",
+     2,
+     "Not at all. Drop equality and people get different answers depending on who picks up the phone. Drop equity and the rule is fair on paper only."
+    ]
+   ]
+  },
+  {
+   "heading": "Ask, do not assume",
+   "pair": [
+    "kelly",
+    "john"
+   ],
+   "points": [
+    "A label is not a need",
+    "Ask about the task",
+    "Let people keep their choice"
+   ],
+   "lines": [
+    [
+     "john",
+     0,
+     "Could I save time by guessing? Older adults probably want paper."
+    ],
+    [
+     "kelly",
+     0,
+     "Some do. Some would be insulted. A group tells you where you might look, never what one person needs."
+    ],
+    [
+     "john",
+     1,
+     "So I ask what got in the way."
+    ],
+    [
+     "kelly",
+     2,
+     "And you let them say what would help. Removing one barrier someone has named does more than three you imagined."
+    ]
+   ]
+  }
+ ]
+}

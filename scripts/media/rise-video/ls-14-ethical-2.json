@@ -1,0 +1,127 @@
+{
+ "course": "ls-14-ethical",
+ "lesson": "ls-14-ethical-2",
+ "title": "Same is not always fair",
+ "speakers": {
+  "k": {
+   "cast": 6,
+   "label": "Robert"
+  },
+  "j": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "a": {
+   "cast": 1,
+   "label": "Team lead"
+  },
+  "b": {
+   "cast": 2,
+   "label": "Program specialist"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "\"I treat everyone the same\"",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "It sounds like fairness",
+    "People do not start from the same place",
+    "Identical can exclude"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Here is a sentence good people say with pride. I treat everyone exactly the same."
+    ],
+    [
+     "j",
+     1,
+     "I have said it. I meant it as a promise."
+    ],
+    [
+     "k",
+     2,
+     "I know. The difficulty is that identical treatment only produces fair results when people face identical conditions."
+    ]
+   ]
+  },
+  {
+   "heading": "One rule for all",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A strict equal rule",
+    "A real difference in need",
+    "Fairness is questioned"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "I give everyone the same deadline and the same format. No exceptions. That is how I stay fair."
+    ],
+    [
+     "b",
+     1,
+     "One of our team reads with a screen reader. The scanned packet takes them three times as long."
+    ],
+    [
+     "a",
+     1,
+     "If I change it for one person, others will ask why."
+    ],
+    [
+     "b",
+     2,
+     "Then we can tell them why. Or send a readable version to everyone."
+    ]
+   ]
+  },
+  {
+   "heading": "Where the principle points",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "The aim is equal chance to do the work",
+    "Sameness is one tool",
+    "Sometimes it is the wrong one"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "The team lead is trying to be principled."
+    ],
+    [
+     "k",
+     0,
+     "They are. I would ask what the principle is for."
+    ],
+    [
+     "j",
+     1,
+     "So that nobody gets an unfair advantage."
+    ],
+    [
+     "k",
+     1,
+     "Right. And the scanned packet gives everyone else an advantage they did not earn."
+    ],
+    [
+     "k",
+     2,
+     "Fairness is about whether people can do the work on equal terms. Sameness is a method. It serves the principle most days, and sometimes it defeats it."
+    ]
+   ]
+  }
+ ]
+}

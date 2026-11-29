@@ -1,0 +1,147 @@
+course(
+ slug='directive', short='Directive leadership', title='Directive leadership and equity',
+ cover='cw-pace-pressure-decisions', cover_alt='Three colleagues standing together, ready to talk.',
+ summary='When clear, firm direction protects fairness and access, when it starts to shut people out, and how to tell which one is happening.',
+ place="On the curriculum's scale, this style is double-edged. It can protect people or hold them back, depending on when and how it is used.",
+ outcomes=['Describe directive leadership and tell it apart from authoritarian control.', 'Name the moments when firm direction protects staff and the public.',
+           'Notice when direction has become a habit that leaves knowledge unused.', 'Give or ask for direction in a way that keeps reasons and feedback in view.'],
+ lessons=[
+  dict(title='When someone has to call it', minutes=4, actors=((1, 'Team lead'), (2, 'Program specialist')),
+   scenes=[
+    ('A morning with no time', ['Some moments need one clear voice', 'Confusion is the real danger', 'Direction can be a kindness'], [
+      'j0: I will say it plainly. Sometimes I just want someone to tell me what to do.',
+      'k0: So do I, on the right day. When the system is down and people are waiting, a discussion is not what anyone needs.',
+      'j1: In that moment, not knowing is the danger.',
+      'k2: Yes. Clear direction then is a form of care for the team and for the people waiting.']),
+    ('The outage', ['The intake system fails', 'One person sets the order of work', 'Everyone knows their part'], [
+      'a0: The intake system is down. Here is what we do for the next two hours.',
+      'a1: Paper forms at the front desk. Call back anyone with an appointment today, starting with people who need an interpreter.',
+      'b1: Who decides if a case cannot wait?',
+      'a2: Bring those to me. I will explain the rest when we are back up.']),
+    ('Why that was not control for its own sake', ['A reason everyone can see', 'A way to raise an exception', 'A promise to explain'], [
+      'j0: That sounded a lot like the authoritarian course. One person, giving orders.',
+      'k0: It sounds alike. Look at what surrounds it.',
+      'k1: There was a reason anyone could see, and a route for the case that did not fit.',
+      'j2: And a promise to explain afterward.',
+      'k2: Directive leadership sets the goal, the method and the deadline, and checks the work. What keeps it healthy is that it serves the situation and then steps back.']),
+   ],
+   activities=[('flashcards', 'Four parts of healthy direction', [('A visible reason', 'People can see why speed or accuracy matters right now.'),
+       ('A clear instruction', 'Who does what, in what order, by when.'), ('A route for exceptions', 'Somewhere to take the case that does not fit.'),
+       ('An end point', 'A time when the urgent mode stops and the reasons are explained.')])],
+   checks=[('check', 'What most separates healthy direction from authoritarian control?', ['The volume of the instructions.', 'It serves the situation, allows exceptions and steps back afterward.', 'It is always popular.'], 1,
+       'The words can sound the same. The difference is purpose, a route for exceptions and stepping back.', 'Tone and popularity do not settle it. Look at purpose and what happens afterward.')],
+   remember=['Clear direction can protect people.', 'Keep a route for the case that does not fit.', 'The scale describes styles and choices, never people.'],
+   use=('What it looks like', 'Read the patterns on the style page and think of a recent moment when clear direction helped.')),
+  dict(title='When direction becomes a habit', minutes=5, actors=((5, 'Supervisor'), (6, 'Case manager')),
+   scenes=[
+    ('After the emergency', ['The urgent mode stays on', 'Every step is specified', 'Experience goes unused'], [
+      'k0: The trouble starts when the outage ends and the instructions do not.',
+      'j1: Every task comes with the method attached.',
+      'k2: And a person with fifteen years of experience is treated like it is their first week.']),
+    ('The checklist', ['A skilled worker has a better way', 'The answer is the script', 'The idea goes nowhere'], [
+      'b0: For this family, I would start with the housing question. It decides everything else.',
+      'a1: Please follow the order on the checklist.',
+      'b1: The checklist puts housing last. They may not stay for the whole meeting.',
+      'a2: I need them all done the same way.']),
+    ('What the team learns', ['Waiting to be told', 'Good ideas kept quiet', 'Readiness to lead is never tested'], [
+      'j0: The supervisor wants consistency. That is not unreasonable.',
+      'k0: It is not. But notice what the case manager knows that the checklist does not.',
+      'j1: That the family might leave before the question that matters.',
+      'k1: When that knowledge is turned away often enough, people stop offering it. They wait for instructions.',
+      'j2: And nobody finds out who could have led.']),
+    ('Who gets the tight leash', ['Close direction is not spread evenly', 'Autonomy is how people get noticed', 'Check the pattern, not one case'], [
+      'k0: One more question, and it is an uncomfortable one. Who gets directed closely, and who gets trusted?',
+      'j1: You mean it might follow something other than skill.',
+      'k2: It can. If some people are always told how while others are given room, the second group collects the experience that leads to promotion.']),
+   ],
+   activities=[('accordion', 'Signs direction has become the default', [('The method is always specified', 'People are told how, even for work they know well.'),
+       ('Questions slow things down', 'Asking why is treated as a delay.'), ('Checking never eases', 'Close review continues long after someone has shown their skill.'),
+       ('Ideas arrive late or never', 'People have stopped suggesting better ways.')]),
+       ('sorting', 'Fits the moment, or habit?', 'Sort each one.', ['Fits the moment', 'Habit'], [
+       ('Step-by-step instructions during a system outage.', 0), ('Step-by-step instructions for an expert, every week.', 1),
+       ('Close guidance for someone in their first month, with a plan to ease off.', 0), ('Reviewing every email a senior colleague sends.', 1),
+       ('A fixed method because the law requires it.', 0), ('A fixed method because it is how the leader would do it.', 1)],
+       'Direction fits when the situation or the person needs it. It becomes habit when neither does.')],
+   remember=['Direction should ease as skill is shown.', 'Unused knowledge is a cost.', 'Notice who is trusted with room.'],
+   use=('What you might notice', 'Pick one task you direct closely, or are directed in, and ask whether the reason still holds.')),
+  dict(title='Two edges for equity', minutes=5, actors=((7, 'Community liaison'), (8, 'Management analyst')),
+   scenes=[
+    ('Where firmness protects', ['Some standards are not up for a vote', 'Accessibility is one', 'So are civil rights duties'], [
+      'k0: Here is where this style earns its place in equity work.',
+      'j0: Go on.',
+      'k1: Whether a notice works with a screen reader is not a matter for debate. Someone has to say, this is the standard, and we meet it.',
+      'j2: So the firm voice protects the person who would otherwise be left out.']),
+    ('Where explicit helps', ['Unwritten rules favor insiders', 'Spelling it out levels the start', 'Especially for newer staff'], [
+      'j0: I had not thought of clear instructions as fair.',
+      'k1: Think about your first month anywhere. Some people already know how things are done. Others are guessing.',
+      'k2: Saying it out loud, step by step, gives everyone the same start.']),
+    ('Designed without them', ['A plan arrives finished', 'The people closest were not asked', 'A known problem is built in'], [
+      'a0: The new outreach schedule came out this morning. Evening sessions are gone.',
+      'b1: It was set by the leadership group. The numbers showed low attendance in the evenings.',
+      'a1: Evenings were when working families could come. Nobody asked us.',
+      'b2: Then the schedule fixed the wrong problem.']),
+    ('Where firmness harms', ['Use direction to carry out', 'Use listening to design', 'A mandate without reasons breeds resistance'], [
+      'k0: That is the other edge. Direction is good at carrying a decision out. It is poor at designing one.',
+      'j1: Because the people who know the barrier are not in the room.',
+      'k1: And when equity itself is only ever announced as a rule, with no reasons and no questions, people can experience it as policing.',
+      'j2: They comply and do not believe in it.']),
+   ],
+   activities=[('tabs', 'Helps or harms', [('Holds the floor', 'Firm direction can enforce accessibility and civil rights standards that should not depend on agreement.'),
+       ('Levels the start', 'Explicit steps reduce the advantage of people who already know the unwritten rules.'),
+       ('Shuts out experience', 'Plans made without the people affected can build barriers in.'),
+       ('Narrows the pipeline', 'People who are only ever directed do not gather the experience that leads to advancement.')])],
+   checks=[('check', 'When is firm direction most useful for equity?', ['When designing a new service.', 'When holding a non-negotiable access standard.', 'When choosing who gets autonomy.'], 1,
+       'Standards such as accessibility should not depend on a vote. Design needs the people affected.', 'Design needs listening. Firmness fits best when a standard must be met.')],
+   remember=['Be firm about the standard.', 'Be open about the design.', 'Give reasons with every rule.'],
+   use=('What it means for equity', 'Use the style page to find one standard that should be firm and one decision that needs more voices.')),
+  dict(title='Directing well', minutes=5, actors=((2, 'Program specialist'), (5, 'Supervisor')),
+   scenes=[
+    ('Three habits', ['Say why', 'Check who gets room', 'Look back together'], [
+      'j0: Suppose I really do need to direct. How do I do it well?',
+      'k0: Start with the reason. Is it the law, safety, or access? Say which.',
+      'k1: Then look at who you direct closely and who you trust, and ask whether skill explains the difference.',
+      'k2: And afterward, ask the people who did the work what you should change.']),
+    ('The same checklist, another way', ['The reason is given', 'Judgment has a place', 'The change is captured'], [
+      'b0: The checklist order is there so nothing required gets missed. That part stays.',
+      'a1: Could I start with housing when a family may need to leave early?',
+      'b1: Yes. Cover every item, in the order that serves them, and note when you change it.',
+      'a2: I will. I think we will see a pattern.',
+      'b2: If we do, we change the checklist.']),
+    ('If you are the one being directed', ['Ask for the reason', 'Offer what you see', 'Ask when it will ease'], [
+      'j0: And when I am on the receiving end?',
+      'k0: You can ask what the instruction is protecting. Most leaders have an answer.',
+      'k1: Then offer what you see, tied to the people affected.',
+      'k2: And it is fair to ask when you might have more room, and what would show you are ready.']),
+   ],
+   activities=[('process', 'Before you direct', 'Step through these when you are about to give a firm instruction.', [
+       ('Name the reason', 'Law, safety, a deadline or an access standard. Say which.'), ('Say what is fixed', 'Separate the requirement from the method.'),
+       ('Leave a route', 'Say where exceptions and concerns go.'), ('Set a look-back', 'Name when you will ask how it went.')])],
+   checks=[('check', 'A supervisor says, "Cover every item, in the order that serves the family, and note changes." What does that keep?', ['Only the worker\'s freedom.', 'The requirement, with room for judgment and a record to learn from.', 'Only the checklist.'], 1,
+       'The requirement stays firm while method and learning stay open.', 'Look for both: a firm requirement and room for judgment.')],
+   remember=['A reason turns an order into an explanation.', 'Separate what is required from how.', 'Ask the people who did the work.'],
+   use=('What to try', 'Choose one of the three habits and try it once this week.')),
+  dict(title='Your next step and knowledge check', minutes=4,
+   scenes=[
+    ('What we have seen', ['Direction that protects', 'Direction that becomes habit', 'Two edges for equity'], [
+      'k0: We began with an outage, where one clear voice helped everyone.',
+      'j1: Then we saw the same voice turn away what an experienced person knew.',
+      'k2: The skill is knowing which moment you are in.']),
+    ('One small step', ['If you lead: add the reason', 'If you are led: ask what it protects', 'Keep it yours'], [
+      'j0: Next time I give an instruction, I am going to add the reason in one sentence.',
+      'k1: And if you receive one, try asking what it is protecting.',
+      'k2: Your next step can stay private.']),
+    ('Check your understanding', ['Five questions follow', 'Each one explains its answer', 'There is no score'], [
+      'j0: Five questions are under this video.',
+      'k1: Each one explains why an answer fits.',
+      'k2: There is no score. Use them to test your own thinking.']),
+   ],
+   checks=[
+    ('check', 'Which describes directive leadership?', ['The leader sets the goal, method and deadline and checks the work.', 'The leader gives no guidance.', 'The team votes on every decision.'], 0, 'It centers the what, how and when in the leader.', 'Look for who sets the goal, the method and the deadline.'),
+    ('check', 'When does this style help most?', ['When time is short and confusion is risky.', 'When experienced staff are redesigning a service.', 'When trust is being built over years.'], 0, 'It fits urgent, unclear moments.', 'Think about when not knowing is the main danger.'),
+    ('check', 'What is a sign that direction has become a habit?', ['The method is specified even for experts.', 'Instructions come with reasons.', 'Close guidance eases over time.'], 0, 'Specifying the method for people who know the work leaves their knowledge unused.', 'Look for direction that no longer matches the person or situation.'),
+    ('check', 'How can firm direction support equity?', ['By holding access standards that should not be debated.', 'By designing services without input.', 'By limiting who gets autonomy.'], 0, 'Accessibility and civil rights duties are floors, and firmness protects them.', 'Firmness protects standards. It does not replace listening in design.'),
+    ('check', 'You are closely directed and want more room. What is a fair step?', ['Ask what would show you are ready, and when it can be reviewed.', 'Ignore the instructions.', 'Say nothing.'], 0, 'Asking for the measure and a review date keeps it about the work.', 'Look for a step that makes the path to more room clear.'),
+   ],
+   note=('You have finished this course.', 'Keep one question close: does this moment need a firm voice, or more voices?'),
+   use=('What next', 'Return to the style page for the guardrails, and choose the one step that fits your role.')),
+ ])

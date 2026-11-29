@@ -1,0 +1,127 @@
+{
+ "course": "ls-10-empowering",
+ "lesson": "ls-10-empowering-2",
+ "title": "Set up to succeed, or to fail",
+ "speakers": {
+  "k": {
+   "cast": 6,
+   "label": "Robert"
+  },
+  "j": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "a": {
+   "cast": 1,
+   "label": "Team lead"
+  },
+  "b": {
+   "cast": 2,
+   "label": "Program specialist"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Delegation that is not a gift",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Authority without resources",
+    "High risk, little backing",
+    "Blame waiting at the end"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Not every handover is empowering. Some are a problem being passed along."
+    ],
+    [
+     "j",
+     1,
+     "Here, you fix it. No time, no money, no authority."
+    ],
+    [
+     "k",
+     2,
+     "And when it fails, the failure has an owner."
+    ]
+   ]
+  },
+  {
+   "heading": "The committee",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "An equity effort needs a lead",
+    "No time is set aside",
+    "No authority is given"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "I would like you to lead the accessibility working group. You are the natural choice."
+    ],
+    [
+     "b",
+     1,
+     "Thank you. How many hours do I have for it?"
+    ],
+    [
+     "a",
+     1,
+     "It would be alongside your current work. And the group cannot direct other units, only recommend."
+    ],
+    [
+     "b",
+     2,
+     "Then I would be answerable for results I have no means to produce."
+    ]
+   ]
+  },
+  {
+   "heading": "What was missing",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Time",
+    "Authority",
+    "Someone standing behind it"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "The team lead meant it as a compliment."
+    ],
+    [
+     "k",
+     0,
+     "I think so. But look at the terms. Extra work, no relief, and no power to make anything happen."
+    ],
+    [
+     "j",
+     1,
+     "And it is an equity task handed to the person assumed to care most about it."
+    ],
+    [
+     "k",
+     1,
+     "That pattern is common enough to have a name. People from underrepresented groups are handed difficult, under-resourced efforts and then judged on the outcome."
+    ],
+    [
+     "k",
+     2,
+     "An honest handover asks, would I accept this on these terms?"
+    ]
+   ]
+  }
+ ]
+}

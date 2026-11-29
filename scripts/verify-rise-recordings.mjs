@@ -13,6 +13,7 @@ const rise = new URL('../lib/content/courses/rise/', import.meta.url);
 const publicDir = fileURLToPath(new URL('../public', import.meta.url));
 const { loadRiseCourses } = await import(new URL('../scripts/media/rise-courses.mjs', import.meta.url).href);
 const { riseLessons } = await import(new URL('types.ts', rise).href);
+const { riseVideos } = await import(new URL('videos.ts', rise).href);
 const recordings = JSON.parse(readFileSync(fileURLToPath(new URL('recordings.json', rise)), 'utf8'));
 
 const problems = [];
@@ -29,6 +30,8 @@ let lessons = 0;
 let lines = 0;
 for (const course of await loadRiseCourses()) {
   for (const lesson of riseLessons(course)) {
+    // A video lesson is heard through its video; it has captions and a transcript instead of page narration.
+    if (riseVideos[lesson.id]) continue;
     lessons += 1;
     const entry = recordings[lesson.id];
     if (!entry) { problems.push(`${lesson.id}: nothing recorded`); continue; }

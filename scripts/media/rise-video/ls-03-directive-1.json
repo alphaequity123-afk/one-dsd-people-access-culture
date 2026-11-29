@@ -1,0 +1,132 @@
+{
+ "course": "ls-03-directive",
+ "lesson": "ls-03-directive-1",
+ "title": "When someone has to call it",
+ "speakers": {
+  "k": {
+   "cast": 6,
+   "label": "Robert"
+  },
+  "j": {
+   "cast": 3,
+   "label": "Kelly"
+  },
+  "a": {
+   "cast": 1,
+   "label": "Team lead"
+  },
+  "b": {
+   "cast": 2,
+   "label": "Program specialist"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "A morning with no time",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Some moments need one clear voice",
+    "Confusion is the real danger",
+    "Direction can be a kindness"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "I will say it plainly. Sometimes I just want someone to tell me what to do."
+    ],
+    [
+     "k",
+     0,
+     "So do I, on the right day. When the system is down and people are waiting, a discussion is not what anyone needs."
+    ],
+    [
+     "j",
+     1,
+     "In that moment, not knowing is the danger."
+    ],
+    [
+     "k",
+     2,
+     "Yes. Clear direction then is a form of care for the team and for the people waiting."
+    ]
+   ]
+  },
+  {
+   "heading": "The outage",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "The intake system fails",
+    "One person sets the order of work",
+    "Everyone knows their part"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "The intake system is down. Here is what we do for the next two hours."
+    ],
+    [
+     "a",
+     1,
+     "Paper forms at the front desk. Call back anyone with an appointment today, starting with people who need an interpreter."
+    ],
+    [
+     "b",
+     1,
+     "Who decides if a case cannot wait?"
+    ],
+    [
+     "a",
+     2,
+     "Bring those to me. I will explain the rest when we are back up."
+    ]
+   ]
+  },
+  {
+   "heading": "Why that was not control for its own sake",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "A reason everyone can see",
+    "A way to raise an exception",
+    "A promise to explain"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "That sounded a lot like the authoritarian course. One person, giving orders."
+    ],
+    [
+     "k",
+     0,
+     "It sounds alike. Look at what surrounds it."
+    ],
+    [
+     "k",
+     1,
+     "There was a reason anyone could see, and a route for the case that did not fit."
+    ],
+    [
+     "j",
+     2,
+     "And a promise to explain afterward."
+    ],
+    [
+     "k",
+     2,
+     "Directive leadership sets the goal, the method and the deadline, and checks the work. What keeps it healthy is that it serves the situation and then steps back."
+    ]
+   ]
+  }
+ ]
+}

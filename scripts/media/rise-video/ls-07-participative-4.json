@@ -1,0 +1,122 @@
+{
+ "course": "ls-07-participative",
+ "lesson": "ls-07-participative-4",
+ "title": "Making participation real",
+ "speakers": {
+  "k": {
+   "cast": 1,
+   "label": "Brian"
+  },
+  "j": {
+   "cast": 8,
+   "label": "Noor"
+  },
+  "a": {
+   "cast": 5,
+   "label": "Supervisor"
+  },
+  "b": {
+   "cast": 6,
+   "label": "Case manager"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Three moves",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Say what is open",
+    "Open more than one door",
+    "Close the loop"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "Give me the short version of doing this well."
+    ],
+    [
+     "k",
+     0,
+     "Say at the start what is open for input and what is already fixed."
+    ],
+    [
+     "k",
+     1,
+     "Offer more than one way to respond."
+    ],
+    [
+     "k",
+     2,
+     "And afterward, tell people what you decided and why. Including the ideas you did not take."
+    ]
+   ]
+  },
+  {
+   "heading": "Any thoughts, revisited",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "The question went out early",
+    "Written replies were welcome",
+    "The decision came with reasons"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "I sent the phone schedule on Monday and asked for concerns in writing or in person by Thursday."
+    ],
+    [
+     "b",
+     1,
+     "I wrote that the late shift leaves no one who can take relay calls."
+    ],
+    [
+     "a",
+     1,
+     "You were right. I moved one trained person to the late shift. I kept the start time, because coverage at eight is required."
+    ],
+    [
+     "b",
+     2,
+     "I can accept the part that did not change. I know why."
+    ]
+   ]
+  },
+  {
+   "heading": "Wherever you sit",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Ask what is open",
+    "Ask for time or another format",
+    "Protect the people asked most"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "If you are asked for input, it is fair to ask what is actually open."
+    ],
+    [
+     "j",
+     1,
+     "And to ask for the question in advance, or to reply in writing."
+    ],
+    [
+     "k",
+     2,
+     "If you lead, look at who you keep asking. Give them time for it, credit for it, and the freedom to say no."
+    ]
+   ]
+  }
+ ]
+}

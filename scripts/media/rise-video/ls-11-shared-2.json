@@ -1,0 +1,127 @@
+{
+ "course": "ls-11-shared",
+ "lesson": "ls-11-shared-2",
+ "title": "Everyone's job, no one's job",
+ "speakers": {
+  "k": {
+   "cast": 4,
+   "label": "John"
+  },
+  "j": {
+   "cast": 7,
+   "label": "Takoda"
+  },
+  "a": {
+   "cast": 1,
+   "label": "Team lead"
+  },
+  "b": {
+   "cast": 2,
+   "label": "Program specialist"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "When sharing gets vague",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Many leaders, unclear owners",
+    "More meetings, fewer decisions",
+    "Important work slips"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "Shared leadership has a failure that looks like politeness."
+    ],
+    [
+     "j",
+     1,
+     "Everybody assumes somebody else has it."
+    ],
+    [
+     "k",
+     2,
+     "And the thing nobody dropped still ends up on the floor."
+    ]
+   ]
+  },
+  {
+   "heading": "The accessibility check",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A step everyone values",
+    "No one was named",
+    "It was missed"
+   ],
+   "lines": [
+    [
+     "a",
+     0,
+     "The guide went out yesterday without the accessibility check."
+    ],
+    [
+     "b",
+     1,
+     "I thought communications was doing it. They thought we were."
+    ],
+    [
+     "a",
+     1,
+     "We all said it mattered."
+    ],
+    [
+     "b",
+     2,
+     "We did. We never said whose it was."
+    ]
+   ]
+  },
+  {
+   "heading": "The quiet pattern",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Equity tasks are \"everyone's\"",
+    "So they have no owner",
+    "One name fixes it"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "That is painfully familiar."
+    ],
+    [
+     "k",
+     0,
+     "And look at which task it was. Equity and access work is often declared everyone's responsibility."
+    ],
+    [
+     "j",
+     1,
+     "Which sounds like commitment."
+    ],
+    [
+     "k",
+     1,
+     "And works like abandonment. If no one is named, no one is answerable."
+    ],
+    [
+     "k",
+     2,
+     "The fix is small. For each piece: one lead, one approver, and the people who contribute."
+    ]
+   ]
+  }
+ ]
+}

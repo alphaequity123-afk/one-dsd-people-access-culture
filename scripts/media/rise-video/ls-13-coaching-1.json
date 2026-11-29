@@ -1,0 +1,132 @@
+{
+ "course": "ls-13-coaching",
+ "lesson": "ls-13-coaching-1",
+ "title": "Questions before answers",
+ "speakers": {
+  "k": {
+   "cast": 2,
+   "label": "LaToya"
+  },
+  "j": {
+   "cast": 4,
+   "label": "John"
+  },
+  "a": {
+   "cast": 5,
+   "label": "Supervisor"
+  },
+  "b": {
+   "cast": 6,
+   "label": "Case manager"
+  }
+ },
+ "scenes": [
+  {
+   "heading": "Growing people on purpose",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "Everyday problems become practice",
+    "The leader asks before telling",
+    "Skill builds over time"
+   ],
+   "lines": [
+    [
+     "j",
+     0,
+     "I am a fixer. Someone brings me a problem, I solve it. Is that so bad?"
+    ],
+    [
+     "k",
+     0,
+     "It is generous. It also means every problem keeps coming to you."
+    ],
+    [
+     "j",
+     1,
+     "So what does a coach do?"
+    ],
+    [
+     "k",
+     2,
+     "Asks what you have tried, what you think is going on, and what you would do next. Then helps you test it."
+    ]
+   ]
+  },
+  {
+   "heading": "What would you try?",
+   "pair": [
+    "a",
+    "b"
+   ],
+   "points": [
+    "A hard conversation ahead",
+    "The supervisor asks, not tells",
+    "The plan becomes the worker's own"
+   ],
+   "lines": [
+    [
+     "b",
+     0,
+     "I have to tell a family their request was denied. I do not know how to start."
+    ],
+    [
+     "a",
+     0,
+     "What worries you most about it?"
+    ],
+    [
+     "b",
+     1,
+     "That they will hear no and stop listening before I explain the appeal."
+    ],
+    [
+     "a",
+     1,
+     "So what could you say first?"
+    ],
+    [
+     "b",
+     2,
+     "That there is a next step, and I will walk them through it. Then the decision."
+    ]
+   ]
+  },
+  {
+   "heading": "What the questions did",
+   "pair": [
+    "k",
+    "j"
+   ],
+   "points": [
+    "The worker found the answer",
+    "It will be used again",
+    "It took a few minutes more"
+   ],
+   "lines": [
+    [
+     "k",
+     0,
+     "The supervisor never told the case manager what to say."
+    ],
+    [
+     "j",
+     1,
+     "And the answer was better than what I would have handed over."
+    ],
+    [
+     "k",
+     1,
+     "Because it came from the person who knows that family."
+    ],
+    [
+     "k",
+     2,
+     "The cost is time and patience. In a true emergency, you just answer."
+    ]
+   ]
+  }
+ ]
+}

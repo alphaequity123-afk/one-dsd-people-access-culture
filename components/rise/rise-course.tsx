@@ -51,6 +51,7 @@ export function RiseCourseOverview({ course }: { course: RiseCourse }) {
     <ul className="rise-ov-outcomes">{course.outcomes.map((o, i) => <li key={i}>{o}</li>)}</ul>
   </>;
   return <div className={`rise${compactIntro ? " rise-toolkit-overview" : ""}`}>
+    {course.presentation === "video" ? <ExitBar /> : null}
     {compactIntro ? <header className="rise-toolkit-intro">
       <div className="rise-toolkit-photo">
         <Image src={course.cover.src} alt={course.cover.alt} width={1536} height={1024} priority sizes="(min-width: 720px) 720px, 100vw" />
@@ -61,7 +62,8 @@ export function RiseCourseOverview({ course }: { course: RiseCourse }) {
         <Link className="rise-pill" href={lessonHref(course.id, next.id)}>{startLabel}</Link>
       </div>
     </header> : <header className="rise-cover">
-      <Image src={course.cover.src} alt="" fill priority sizes="100vw" className="rise-cover-img" />
+      {/* Owner rule 2026-11-28: nothing is ever drawn on top of a hero image, so faces are never covered. */}
+      <Image src={course.cover.src} alt={course.cover.alt} width={1536} height={1024} priority sizes="(min-width: 1000px) 960px, 100vw" className="rise-cover-photo" />
       <div className="rise-cover-in">
         <p className="rise-eyebrow">{course.eyebrow}</p>
         <h1>{course.title}</h1>
@@ -105,10 +107,11 @@ export function RiseLessonView({ course, lessonId }: { course: RiseCourse; lesso
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, [lessonId]);
+  const isVideoCourse = course.presentation === "video";
   return <div className={`rise rise-shell${menuOpen ? "" : " is-closed"}${listOpen ? " list-open" : ""}`}>
     <nav className="rise-side" aria-label="Course menu" hidden={!menuOpen}>
       <Link className="rise-side-head" href={`/courses/${course.id}`}>
-        <Image src={course.cover.src} alt="" fill sizes="280px" className="rise-cover-img" />
+        <Image src={course.cover.src} alt="" width={1536} height={1024} sizes="280px" className="rise-side-photo" />
         <span className="rise-side-title">{course.title}</span>
         <span className="rise-side-prog">{pct}% complete</span>
         <span className="rise-side-bar"><i style={{ width: `${pct}%` }} /></span>
@@ -120,22 +123,44 @@ export function RiseLessonView({ course, lessonId }: { course: RiseCourse; lesso
       </div>)}
     </nav>
     <div className="rise-main">
+      {isVideoCourse ? <ExitBar /> : null}
       <div className="rise-topline" aria-hidden="true"><i style={{ width: `${progress}%` }} /></div>
       <button type="button" className="rise-menu-btn" aria-expanded={menuOpen} onClick={() => setMenuOpen(o => !o)}>{menuOpen ? "Hide menu" : "Menu"}</button>
-      <div className="rise-lh">
-        <p className="rise-count">Lesson {index + 1} of {lessons.length}</p>
+      <div className={isVideoCourse ? "rise-lh rise-lh--video" : "rise-lh"}>
+        {isVideoCourse ? null : <p className="rise-count">Lesson {index + 1} of {lessons.length}</p>}
         <h1>{lesson.title}</h1>
         <p className="rise-lh-min">{lesson.minutes} minutes</p>
         <span className="rise-lh-bar" />
       </div>
-      <div className="rise-rule" />
-      {lesson.narration?.src ? <section className="rise-b"><div className="rise-col rise-audio"><p className="rise-label">Listen to this lesson</p><LearningAudio src={lesson.narration.src} title={`Listen to the lesson: ${lesson.title}`} /><details><summary>Read the narration</summary>{lesson.narration.script.split(/\n\n/).map((t, k) => <p key={k}>{t}</p>)}</details></div></section> : null}
-      <LessonBlocks key={lesson.id} lesson={lesson} />
+      {isVideoCourse ? null : <div className="rise-rule" />}
+      {lesson.video ? <LessonVideo key={`video-${lesson.id}`} video={lesson.video} title={lesson.title} /> : null}
+      {!lesson.video && lesson.narration?.src ? <section className="rise-b"><div className="rise-col rise-audio"><p className="rise-label">Listen to this lesson</p><LearningAudio src={lesson.narration.src} title={`Listen to the lesson: ${lesson.title}`} /><details><summary>Read the narration</summary>{lesson.narration.script.split(/\n\n/).map((t, k) => <p key={k}>{t}</p>)}</details></div></section> : null}
+      <LessonBlocks key={lesson.id} lesson={lesson.video ? afterVideo(lesson) : lesson} />
       {next
-        ? <Link className="rise-next" href={lessonHref(course.id, next.id)} onClick={() => mark(lesson.id)}>Lesson {index + 2} – {next.title}<span className="rise-chev" aria-hidden="true" /></Link>
+        ? <Link className="rise-next" href={lessonHref(course.id, next.id)} onClick={() => mark(lesson.id)}>{isVideoCourse ? "Next:" : `Lesson ${index + 2} –`} {next.title}<span className="rise-chev" aria-hidden="true" /></Link>
         : <Link className="rise-next" href={`/courses/${course.id}`} onClick={() => mark(lesson.id)}>Finish and return to the course<span className="rise-chev" aria-hidden="true" /></Link>}
     </div>
   </div>;
+}
+
+/** The way out of a video course, which has no website banner. It sits above the pictures, never on them. */
+function ExitBar() {
+  return <div className="rise-exit"><Link href="/courses">Exit course</Link></div>;
+}
+
+/** A video lesson teaches in the video; the page under it keeps only what the learner does next. */
+const afterVideo = (lesson: RiseLesson): RiseLesson =>
+  ({ ...lesson, blocks: lesson.blocks.filter(b => (b.kind === "scenario" ? !b.lines : !["text", "statement", "image", "twoColumn", "audio", "quote"].includes(b.kind))) });
+
+function LessonVideo({ video, title }: { video: NonNullable<RiseLesson["video"]>; title: string }) {
+  return <section className="rise-b"><figure className="rise-lesson-video">
+    <video controls playsInline preload="metadata" poster={video.poster} aria-label={`Video lesson: ${title}`}>
+      <source src={video.src} type="video/mp4" />
+      <track kind="captions" src={video.captions} srcLang="en" label="English" default />
+      Your browser cannot play this video. The transcript below has every word.
+    </video>
+    <details><summary>Read the transcript</summary>{video.transcript.map((line, i) => <p key={i}>{line}</p>)}</details>
+  </figure></section>;
 }
 
 function LessonBlocks({ lesson }: { lesson: RiseLesson }) {
