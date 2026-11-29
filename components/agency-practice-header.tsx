@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { agencyHref, agencyOrigin, agencyZoneEnabled } from "@/lib/program/agency-zone";
 import { onDsdFrontDoor, toFrontDoor } from "@/lib/program/front-door";
 import paths from "@/lib/program/agency-learning-paths.json";
@@ -10,11 +10,13 @@ import { useLearningTrail, trailHref } from "./use-learning-trail";
 
 // Owner decision 2026-11-22: these pages now reach people only through the One DSD site, so they carry its menu
 // (same items and order as the front door's components/site-header.tsx for One DSD; Ask and Search sit in the banner).
-const sections = [["Home", "/"], ["Your work", "/work"], ["Begin with equity", "/start"], ["Learn", "/learn"], ["Leadership", "/learn/leadership"], ["Library", "/library"], ["Communities", "/minnesota-communities"]];
+const sections = [["Home", "/"], ["Your work", "/work"], ["Across DHS", "/areas", "pac-unit-dhs"], ["Begin with equity", "/start", "pac-unit-dsd"], ["Learn", "/learn"], ["Workplace", "/one-dsd/workplace"], ["Leadership", "/learn/leadership"], ["Library", "/library"], ["Topics A–Z", "/topics"], ["Communities", "/minnesota-communities"]];
 
 /** Agency branding spans the connected program; the learning trail survives related-page visits. */
 export function AgencyPracticeHeader({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
   const trail = useLearningTrail(paths);
   // On a One DSD front door, agency links lead to the same page there, so people stay in One DSD.
   useEffect(() => {
@@ -34,17 +36,16 @@ export function AgencyPracticeHeader({ children }: { children: ReactNode }) {
 
   return <>
     <header className="agency-practice-header">
-      <div className="agency-strip"><div className="agency-practice-shell"><span>Minnesota Department of Human Services</span><span>Staff learning and practice resource</span></div></div>
       <div className="agency-practice-shell agency-practice-brand-row">
         <a className="agency-practice-brand" href="/">
           {/* The existing DHS logo is kept at its original aspect ratio. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/dhs-logo.png" width={319} height={68} alt="Minnesota Department of Human Services" />
-          <span><strong className="pac-unit-dhs">One DHS</strong><strong className="pac-unit-dsd">One DSD</strong><span>People, Access and Culture</span></span>
+          <span className="agency-practice-name"><strong className="pac-unit-dhs">One DHS</strong><strong className="pac-unit-dsd">One DSD</strong><span>People, Access and Culture</span></span>
         </a>
-        <div className="agency-practice-tools"><a href="/ask">Ask</a><a href="/library">Search</a></div>
+        <div className="agency-practice-tools"><a href="/ask">Ask</a><a href="/library">Search</a><button type="button" className="agency-practice-menu" aria-expanded={open} aria-controls="agency-practice-nav" onClick={() => setOpenOn(open ? null : pathname)}>Menu</button></div>
       </div>
-      <nav aria-label="Program"><ul className="agency-practice-shell">{sections.map(([label, href]) => <li key={label}><a href={href} aria-current={pathname === href ? "page" : label === "Learn" && trail ? "location" : undefined}>{label}</a></li>)}</ul></nav>
+      <nav id="agency-practice-nav" className={open ? "is-open" : undefined} aria-label="Program"><ul className="agency-practice-shell">{sections.map(([label, href, unit]) => <li key={label} className={unit}><a href={href} aria-current={pathname === href ? "page" : label === "Learn" && trail ? "location" : undefined}>{label}</a></li>)}</ul></nav>
     </header>
     {title ? <aside className="agency-practice-return" aria-label="Learning pathway">
       <a href={returnHref}>Back to learning pathway: {title}</a>
