@@ -55,6 +55,7 @@ export default async function CulturalIntelligencePage() {
     <div className={`${styles.content} space-y-10`}>
       <WaterFoundationFeature />
       <p className="max-w-4xl leading-7">{text("scopeLine")}</p>
+      <p className="max-w-4xl leading-7"><Link className="font-semibold underline" href="/learn/cultural-intelligence/research">Research and articles: what studies say about cultural intelligence</Link></p>
       <details className="border-b border-line pb-3 print:hidden"><summary className="min-h-11 cursor-pointer py-2 font-semibold text-[#183247]">Download or share this page</summary><ResourceDownloads kind="learn-page" id="cultural-intelligence" noun="collection" scope={scope} /></details>
       <Hub2Choices label="Collection sections" className="lg:grid-cols-4" choices={[
         { href: "#learn", title: "Learn", body: interculturalAvailable ? "Courses grouped by capability and community, a guided learning path and short explainers." : "Courses grouped by capability and community, and short explainers.", action: "Open Learn" },
