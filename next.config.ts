@@ -1,4 +1,6 @@
 import legacyCourseDataRedirects from "./config/legacy-course-data-redirects.json";
+
+const TRIBAL_REFERRAL_COURSES = ["dc-l27-geographic-equity-rural-suburban-urban-and-triba", "dc-l41-government-to-government-relations-with-tribal-n", "dc-l42-leading-timely-and-meaningful-tribal-consultatio", "dc-s41-the-11-tribal-nations-in-minnesota", "dc-s49-tribal-data-sovereignty", "dc-s50-partnering-with-tribal-service-providers", "dc-t84-collaborating-with-tribal-nations-as-partners"];
 import type { NextConfig } from "next";
 
 const development = process.env.NODE_ENV === "development";
@@ -168,6 +170,12 @@ const nextConfig: NextConfig = {
       { source: "/contribute/:path*", destination: "/support", permanent: false },
       { source: "/library/self-directed-:number", destination: "/learning/self-directed/index.html?course=:number", permanent: false },
       { source: "/resources/self-directed-:number", destination: "/learning/self-directed/index.html?course=:number", permanent: false },
+      // Owner decision 2026-11-29: Tribal courses are not published; their addresses open the Tribal referral page,
+      // which points to the person or area responsible, so no one reaches a missing page.
+      ...TRIBAL_REFERRAL_COURSES.flatMap(id => [
+        { source: `/courses/${id}`, destination: "/learn/tribal-referral", permanent: false },
+        { source: `/library/course-${id}`, destination: "/learn/tribal-referral", permanent: false },
+      ]),
       { source: "/courses/dc-l94-equity-and-ethics-in-ai-and-automation", destination: "/courses", permanent: false },
       { source: "/courses/dc-s99-responsible-use-of-ai-tools-at-work", destination: "/courses", permanent: false },
       { source: "/library/course-dc-l94-equity-and-ethics-in-ai-and-automation", destination: "/library", permanent: false },

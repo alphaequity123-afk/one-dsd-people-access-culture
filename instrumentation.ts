@@ -19,7 +19,6 @@ export async function register() {
     const { startCloneScheduler } = await import("./lib/intelligence/clone/scheduler");
     startCloneScheduler();
   }
-  if (process.env.NEXT_RUNTIME === "nodejs" && process.env.NODE_ENV === "production" && process.env.PAC_CLONE_AGENTS === "on") {
-    void import("./lib/intelligence/retrieval/local-semantic").then(({ warmLocalSemantic }) => warmLocalSemantic()).catch(() => { /* Ask reports this itself and answers without it. */ });
-  }
+  // No start-up warm of the local semantic model: instrumentation gets its own module copy, so a warm here loaded a
+  // second model that Ask never used (Ask audit 2026-11-10; removed on One DHS the same week). Ask loads it on first use.
 }
