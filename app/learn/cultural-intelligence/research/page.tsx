@@ -21,7 +21,7 @@ export default function CulturalIntelligenceResearchPage() {
         <h2 id="cq-read" className="text-2xl font-semibold">Before you read</h2>
         <p>Cultural intelligence, often called CQ, is the ability to work well with people from different cultures. Researchers usually describe four parts: drive (wanting to learn), knowledge, strategy (planning and checking your thinking) and action.</p>
         <p>Most of these studies come from businesses, schools and other countries, not from Minnesota human services. Treat them as background that raises good questions, not as proof of what will happen in your team. None of them describes any one person or community.</p>
-        <p><Link className="font-semibold underline" href="/learn/cultural-intelligence">Back to Cultural Intelligence</Link></p>
+        <p><Link className="font-semibold underline" href="/learn/cultural-intelligence/research/case-studies">Case studies: how organizations have used it</Link> · <Link className="font-semibold underline" href="/learn/cultural-intelligence">Back to Cultural Intelligence</Link></p>
       </section>
       <nav aria-label="Research topics"><ul className="flex flex-wrap gap-x-5 gap-y-2">{cqResearchThemes.map(theme => <li key={theme.id}><a className="underline" href={`#${theme.id}`}>{theme.title}</a></li>)}</ul></nav>
       {cqResearchThemes.map(theme => <section key={theme.id} id={theme.id} aria-labelledby={`${theme.id}-title`} className="max-w-3xl">
