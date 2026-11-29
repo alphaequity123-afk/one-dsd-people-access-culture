@@ -18,10 +18,10 @@ const pathways = [
 // The same five-second animation at four sizes (2026-11-27). The smaller files are re-encodings of
 // the approved 4K original (SSIM 0.99 at their size); the original still serves the largest screens.
 const heroSources: readonly HeroSource[] = [
-  { src: "/videos/one-dsd-hero-720.mp4", width: 1280 },
-  { src: "/videos/one-dsd-hero-1080.mp4", width: 1920 },
-  { src: "/videos/one-dsd-hero-1440.mp4", width: 2560 },
-  { src: "/videos/one-dsd-hero.mp4", width: 3840 },
+  { src: "/videos/one-dsd-hero-v2-720.mp4", width: 1280 },
+  { src: "/videos/one-dsd-hero-v2-1080.mp4", width: 1920 },
+  { src: "/videos/one-dsd-hero-v2-1440.mp4", width: 2560 },
+  { src: "/videos/one-dsd-hero-v2.mp4", width: 3840 },
 ];
 
 export default function HomePage() {
