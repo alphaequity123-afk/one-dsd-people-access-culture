@@ -139,3 +139,26 @@
     display: none;
   }
 }
+
+/* Landing look (owner, 2026-11-29): raised card and rounded buttons, as on the landing page. */
+.panel {
+  border: 1px solid #dfe6ee;
+  border-radius: 20px !important;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(11, 42, 74, .05), 0 18px 40px -24px rgba(11, 42, 74, .28);
+}
+.panel .actions button,
+.panel button {
+  border: 1px solid #b9c7d6;
+  border-radius: 999px !important;
+  padding: 0.55rem 1.25rem;
+  color: #003865;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(11, 42, 74, .12), 0 9px 18px -10px rgba(11, 42, 74, .5);
+  transition: transform .15s ease, background-color .15s ease;
+}
+.panel button:hover:not(:disabled) { background: #003865; color: #fff; transform: translateY(-1px); }
+.panel button.submit { background: #003865; border-color: #003865; color: #fff; }
+.panel button:disabled { box-shadow: none; }
+.panel textarea, .panel input { border-radius: 16px !important; }
+@media (prefers-reduced-motion: reduce) { .panel button { transition: none; transform: none; } }

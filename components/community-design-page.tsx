@@ -31,6 +31,33 @@ import { CommunityHashForward } from "./cp-community-hash-forward";
 import { isNativeCommunity } from "@/lib/content/hub/organizations";
 import "./community-editorial.css";
 
+
+
+/** A practical entry to this particular brief, not a substitute for community participation. */
+function AfricanAmericanGuidedEntry() {
+  return <section aria-labelledby="guided-entry-title" style={{maxWidth:"70ch", margin:"3rem auto", lineHeight:1.75}}>
+    <p className="community-eyebrow">From understanding to action</p>
+    <h2 id="guided-entry-title">Let the story inform the work</h2>
+    <p>Every interaction begins with a person, a family, and a story already in progress. Learning about African American life in Minnesota can help us approach that story with greater curiosity, care, and awareness.</p>
+    <h3>Begin with place and history</h3>
+    <p>Black Minnesotans have built communities, institutions, and traditions across the state. The history of Rondo and the Great Migration sits alongside that creativity and leadership. Knowing this history can deepen our understanding of the relationships and experiences people bring to a conversation.</p>
+    <h3>Bring curiosity to the conversation</h3>
+    <p>Imagine a team is improving how families learn about a service. A form may seem clear to the people who designed it, yet a family may experience it differently. Ask: What matters most to you? What has made this process easier or harder? What would help? Listen for what the person tells you rather than assuming one experience represents a whole community.</p>
+    <h3>Turn what you hear into action</h3>
+    <p>Look for the barriers people describe, consider what can change, and use the equity analysis toolkit to explore options. Share what you learned, what changed, and what still needs work. That connection between listening and follow-through is equity-centered practice.</p>
+    <details><summary>Explore the five-part pathway</summary><div>
+      <ol>
+        <li><strong>Learn.</strong> Explore the history, contributions, and community life that shape the context for your work.</li>
+        <li><strong>Prepare.</strong> Name the decision and what can still change.</li>
+        <li><strong>Listen.</strong> Ask open questions and make room for different experiences.</li>
+        <li><strong>Consider.</strong> Bring feedback, evidence, and an equity lens together.</li>
+        <li><strong>Act and follow through.</strong> Make the next step clear and share what happened.</li>
+      </ol>
+      <p><Link href="/minnesota-communities/african-american/history">Explore history and culture</Link> · <Link href="/minnesota-communities/african-american/working-with">Working with the community</Link> · <Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link></p>
+    </div></details>
+  </section>;
+}
+
 function inlineText(text: string): ReactNode {
   // Render content as text/links, never as executable source HTML.
   return text.split(/(\[[^\]]+\]\(https:\/\/[^\s)]+\))/g).map((part, index) => {
@@ -224,12 +251,18 @@ export async function CommunityDesignPage({ id, part }: { id: string; part?: str
         <article>
           <p className="community-eyebrow">Minnesota Communities</p><h1>{title}</h1>
           {opening ? <p className="community-opening">{opening}</p> : null}
-          {collectionLink}
-          {spotlightSection}
-          {downloads}
-          {reflection}
-          {communityOverview}
-          <CommunityPartsList id={id} parts={parts} />
+          {id === "african-american" ? <>
+            {spotlightSection}
+            <AfricanAmericanGuidedEntry />
+            {communityOverview}
+            {reflection}
+            <details><summary>Explore this community brief</summary><CommunityPartsList id={id} parts={parts} /></details>
+            {collectionLink}
+            {downloads}
+          </> : <>
+            {collectionLink}{spotlightSection}{downloads}{reflection}{communityOverview}
+            <CommunityPartsList id={id} parts={parts} />
+          </>}
           <CommunityHashForward id={id} parts={parts.map(entry => entry.slug)} />
         </article>
       </div>
