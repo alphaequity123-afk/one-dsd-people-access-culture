@@ -25,6 +25,8 @@ const OFFICIAL_HOSTS = new Set([
   "mn.gov", "www.mn.gov", "revisor.mn.gov", "www.revisor.mn.gov", "lrl.mn.gov", "www.lrl.mn.gov",
   "medicaid.gov", "www.medicaid.gov", "cms.gov", "www.cms.gov", "ecfr.gov", "www.ecfr.gov",
   "federalregister.gov", "www.federalregister.gov", "govinfo.gov", "www.govinfo.gov",
+  // Owner decision 2026-11-29: Charting the LifeCourse is the division's planning framework; its publisher is its source.
+  "lifecoursetools.com", "www.lifecoursetools.com",
 ]);
 const GOVDELIVERY_PREFIX = "https://content.govdelivery.com/accounts/MNDHS/";
 
