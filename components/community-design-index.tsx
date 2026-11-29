@@ -1,3 +1,4 @@
+import { PacBand } from "@/components/pac-band";
 import { DsdConversationGuide } from "@/components/dsd-conversation-guide";
 import Link from "@/components/app-link";
 import { LiveSearchForm } from "./live-search-form";
@@ -43,7 +44,7 @@ export async function CommunityDesignIndex({ query = "" }: { query?: string }) {
   return <EditableSurfaceRegion surface={pageSurface}><div className="community-editorial">
     <div className="community-index-layout">
       <p className="community-eyebrow">People, place, and perspective</p>
-      <h1>{copy("introTitle", "Minnesota Communities")}</h1><p className="community-opening">{copy("introLede", "Minnesota's communities carry long histories, real contributions and everyday experiences that shape how people meet public services. These briefs offer that context so you can ask better questions and plan for access, never to describe any one person.")}</p>
+      <PacBand title={copy("introTitle", "Minnesota Communities")} lead="Histories, contributions and context to help you ask better questions." image="/images/home/people-access-culture-hero.webp"><p className="community-opening">{copy("introLede", "Minnesota's communities carry long histories, real contributions and everyday experiences that shape how people meet public services. These briefs offer that context so you can ask better questions and plan for access, never to describe any one person.")}</p></PacBand>
       <LiveSearchForm action="/minnesota-communities" className="community-search"><label htmlFor="community-query">{copy("searchLabel", "Find a community")}</label><div><input id="community-query" type="search" name="q" defaultValue={query} placeholder={copy("searchExample", "") || undefined} /><button type="submit">{copy("searchButton", "Search")}</button>{normalized ? <Link href="/minnesota-communities">Clear search</Link> : null}</div></LiveSearchForm>
       <p role="status">{normalized ? `${matching.length} matching ${matching.length === 1 ? "brief" : "briefs"}` : `${entries.length} community and place briefs`}</p>
       {normalized ? list(matching) : <><h2>Explore communities</h2>{list(featured)}<details className="community-more"><summary>All other communities and places ({more.length})</summary>{list(more)}</details></>}
