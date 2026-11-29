@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-05",
+ "checked": "2026-11-29",
  "kinds": [
   {
    "id": "statute",
@@ -229,6 +229,53 @@
     "assessment",
     "remote",
     "informed choice"
+   ]
+  },
+  {
+   "id": "self-directed-workforce-bargaining-agreement",
+   "title": "Collective bargaining for individual providers of self-directed services",
+   "kind": "statute",
+   "programs": [
+    "Community First Services and Supports",
+    "Consumer Directed Community Supports"
+   ],
+   "appliesTo": [
+    "individual providers",
+    "people receiving services",
+    "families"
+   ],
+   "summary": "Under section 256B.0711, the state bargains with SEIU Healthcare Minnesota and Iowa for individual providers who work for people directing their own services. Minnesota Management and Budget is the employer for bargaining only; the workers are not state employees for payroll or benefits. The 2023 to 2025 agreement set tiered wages by hours worked and expired June 30, 2025. House File 2367 (2025) would ratify the successor agreement and direct stipends under it.",
+   "requires": [
+    "The agreement covers individual providers of self-directed services, including Consumer Directed Community Supports workers and budget-model workers of Community First Services and Supports; agency-model workers are not covered.",
+    "Wages and terms are set through bargaining and ratified by the Legislature.",
+    "The final terms of the 2025 successor agreement should be confirmed against the enacted law."
+   ],
+   "equityCheck": [
+    "Check that families who direct their own services know what the agreement means for their workers' pay and training.",
+    "Check whether wage changes reach workers in rural areas and in culturally specific care, where shortages are greatest."
+   ],
+   "effective": "",
+   "lastUpdated": "",
+   "checked": "2026-11-29",
+   "source": {
+    "title": "Minnesota Statutes 256B.0711 Qualified self-directed services workforce",
+    "url": "https://www.revisor.mn.gov/statutes/cite/256B.0711",
+    "date": ""
+   },
+   "relatedSources": [
+    {
+     "title": "House Research bill summary, House File 2367 (2025)",
+     "url": "https://house.mn.gov/hrd/bs/94/HF2367.pdf"
+    }
+   ],
+   "relatedPages": [
+    "/community-outreach/providers"
+   ],
+   "tags": [
+    "workforce",
+    "self-direction",
+    "bargaining",
+    "wages"
    ]
   },
   {
@@ -658,6 +705,58 @@
     "medical assistance",
     "256b.0949",
     "language access"
+   ]
+  },
+  {
+   "id": "early-intensive-intervention-oversight-2025-2027",
+   "title": "Early Intensive Developmental and Behavioral Intervention: oversight and 2027 limits",
+   "kind": "statute",
+   "programs": [
+    "Early Intensive Developmental and Behavioral Intervention"
+   ],
+   "appliesTo": [
+    "providers",
+    "families",
+    "lead agencies"
+   ],
+   "summary": "Spending on Early Intensive Developmental and Behavioral Intervention, the autism benefit under section 256B.0949, grew from about $6.1 million in 2018 to about $433 million in 2025. The Department of Human Services moved the service to high risk in spring 2025, paused new enrollment in November 2025, began prepayment review in December 2025 and started provisional licensing in January 2026. Laws 2026, chapter 121, adds hour limits from July 1, 2027.",
+   "requires": [
+    "From July 1, 2027, or federal approval if later: intensive services up to 40 hours a week, travel up to 2 hours a day, observation and direction up to 20 hours a week and planning up to 300 units a year.",
+    "A medical-necessity exception to those limits is final and not subject to appeal.",
+    "Providers operate under high-risk screening, prepayment review and provisional licensing standards."
+   ],
+   "equityCheck": [
+    "Charges concern individual providers; check that enforcement does not cut off legitimate families, including Somali families, from care.",
+    "Check that families get clear notice, in their language, when a provider is suspended or a limit applies, and help finding another provider.",
+    "Because the exception cannot be appealed, check that the decision process is clear and consistent for every family."
+   ],
+   "effective": "2027-07-01",
+   "lastUpdated": "",
+   "checked": "2026-11-29",
+   "source": {
+    "title": "Laws of Minnesota 2026, chapter 121, article 9",
+    "url": "https://www.revisor.mn.gov/laws/2026/0/121/laws.9.50.0",
+    "date": "2026"
+   },
+   "relatedSources": [
+    {
+     "title": "Minnesota Statutes 256B.0949 Early Intensive Developmental and Behavioral Intervention",
+     "url": "https://www.revisor.mn.gov/statutes/cite/256B.0949"
+    },
+    {
+     "title": "House Research summary of Laws 2026, chapter 121",
+     "url": "https://www.house.mn.gov/hrd/as/94/as121.pdf"
+    }
+   ],
+   "relatedPages": [
+    "/equity-review",
+    "/community-outreach/providers"
+   ],
+   "tags": [
+    "autism",
+    "program integrity",
+    "2027",
+    "service limits"
    ]
   },
   {
@@ -4618,6 +4717,56 @@
    ]
   },
   {
+   "id": "public-guardianship-252a",
+   "title": "Public guardianship for adults with developmental disabilities (Minnesota Statutes chapter 252A)",
+   "kind": "statute",
+   "programs": [
+    "Public guardianship"
+   ],
+   "appliesTo": [
+    "people receiving services",
+    "families",
+    "lead agencies"
+   ],
+   "summary": "Under chapter 252A, the commissioner of human services is the public guardian for adults with developmental disabilities. Public guardianship is the most restrictive option and is used only when no less restrictive alternative is available. Much of the day-to-day work is delegated to counties. Since 2023 the department has funded supported decision-making as an alternative to guardianship.",
+   "requires": [
+    "Public guardianship applies only when no less restrictive alternative, such as supported decision-making, is available.",
+    "The commissioner is the public guardian; counties carry out much of the work under delegation.",
+    "A Legislative Task Force on Guardianship report is due January 15, 2027."
+   ],
+   "equityCheck": [
+    "Check that supported decision-making and other less restrictive options were offered and explained in the person's language before guardianship.",
+    "Check that the person's own preferences are recorded and honored in decisions made for them.",
+    "Check whether access to alternatives differs across counties and communities."
+   ],
+   "effective": "",
+   "lastUpdated": "",
+   "checked": "2026-11-29",
+   "source": {
+    "title": "Minnesota Statutes chapter 252A Public guardianship for adults with developmental disabilities",
+    "url": "https://www.revisor.mn.gov/statutes/cite/252A",
+    "date": ""
+   },
+   "relatedSources": [
+    {
+     "title": "Supported decision-making grants, legislative report, 2026",
+     "url": "https://www.lrl.mn.gov/docs/2026/mandated/260552.pdf"
+    },
+    {
+     "title": "Public guardianship legislative report, 2025",
+     "url": "https://www.lrl.mn.gov/docs/2025/Mandated/250234.pdf"
+    }
+   ],
+   "relatedPages": [
+    "/community-outreach/how-the-system-connects"
+   ],
+   "tags": [
+    "guardianship",
+    "supported decision-making",
+    "least restrictive"
+   ]
+  },
+  {
    "id": "public-guardianship-minnesota-statutes-252a",
    "title": "Public guardianship of adults with developmental disabilities (Minnesota Statutes chapter 252A)",
    "kind": "statute",
@@ -4863,6 +5012,118 @@
     "tribal agency",
     "personal service plan",
     "monitoring"
+   ]
+  },
+  {
+   "id": "waiver-case-management-working-group-2026",
+   "title": "Waiver case management working group and rate evaluation (Laws 2026, chapter 121, sections 53 and 54)",
+   "kind": "statute",
+   "programs": [
+    "Brain Injury Waiver",
+    "Community Alternative Care Waiver",
+    "Community Access for Disability Inclusion Waiver",
+    "Developmental Disabilities Waiver"
+   ],
+   "appliesTo": [
+    "case managers",
+    "lead agencies",
+    "providers",
+    "people receiving services"
+   ],
+   "summary": "Section 53 creates an advisory working group on waiver case management. It compares how case management works across delivery models, including county, Tribal, managed care and contracted providers, and reports by September 1, 2027. Section 54 then requires a rate method that covers the cost of high-quality, person-centered and culturally responsive case management, with a report due December 15, 2028.",
+   "requires": [
+    "Members come from nine categories, including contracted case management providers, and at least 30 percent must live or work outside the seven-county metropolitan area.",
+    "The first meeting was due by August 1, 2026, then at least monthly; meetings follow the Open Meeting Law.",
+    "The group examines funding and caseloads; accountability and grievance processes across delivery models; vacancy, turnover and pay data; barriers to culturally responsive case management; training; client transfers; and recommendations.",
+    "The working group report is due September 1, 2027.",
+    "Section 54 takes effect July 1, 2027, must consider the working group's recommendations, and its rate evaluation report is due December 15, 2028."
+   ],
+   "equityCheck": [
+    "Compare models on the evidence without assuming one delivery model from the start.",
+    "Check that people who use case management, including people outside the metropolitan area, have a real voice in the group.",
+    "Check that grievance paths are clear to people in every delivery model, in their language."
+   ],
+   "effective": "2026-07-01",
+   "lastUpdated": "",
+   "checked": "2026-11-29",
+   "source": {
+    "title": "Laws of Minnesota 2026, chapter 121, article 9, sections 53 and 54",
+    "url": "https://www.revisor.mn.gov/laws/2026/0/121/laws.9.50.0",
+    "date": "2026"
+   },
+   "relatedSources": [
+    {
+     "title": "House Research summary of Laws 2026, chapter 121",
+     "url": "https://www.house.mn.gov/hrd/as/94/as121.pdf"
+    }
+   ],
+   "relatedPages": [
+    "/community-outreach/county-agencies",
+    "/equity-review"
+   ],
+   "tags": [
+    "case management",
+    "working group",
+    "delivery models",
+    "rates"
+   ]
+  },
+  {
+   "id": "waiver-service-limits-2027",
+   "title": "Waiver service limits starting in 2027 (Laws 2026, chapter 121)",
+   "kind": "statute",
+   "programs": [
+    "Brain Injury Waiver",
+    "Community Alternative Care Waiver",
+    "Community Access for Disability Inclusion Waiver",
+    "Developmental Disabilities Waiver",
+    "Early Intensive Developmental and Behavioral Intervention"
+   ],
+   "appliesTo": [
+    "people receiving services",
+    "case managers",
+    "lead agencies",
+    "providers"
+   ],
+   "summary": "Laws 2026, chapter 121, article 9, sets new limits on how much of several waiver services can be authorized. Most limits start January 1, 2027, or when federal approval of the waiver amendments arrives, whichever is later, so the real start date depends on that approval. Limits on Early Intensive Developmental and Behavioral Intervention, community residential services and provider administrative fees start July 1, 2027.",
+   "requires": [
+    "Chore services: no more than 24 units (6 hours) a week. Homemaker cleaning and home management: no more than 16 hours a week. Personal emergency response: one unit a month.",
+    "Family training and counseling: 2 hours a week. Independent living skills: 6 hours a day. Assistive technology on the Developmental Disabilities Waiver: $10,000 a year.",
+    "Day support: 8 hours a day. In-home support with training: 182.5 hours a month. Night supervision: 10 hours a day, no more than 8 of them asleep.",
+    "In-home respite: 30 consecutive days per occurrence. Waiver transportation: 28 one-way trips a week. Customized living: the Elderly Waiver limit under section 256S.202 multiplied by 126.36 percent.",
+    "Integrated community supports: hourly limits by case mix from January 1, 2027, with new integrated community supports services replacing them October 1, 2027, and no new licenses or settings from January 1, 2027, except for capacity.",
+    "From July 1, 2027: Early Intensive Developmental and Behavioral Intervention intensive services 40 hours a week, travel 2 hours a day, observation and direction 20 hours a week and planning 300 units a year; community residential services hours set by case mix (0, 6, 16 or 24 a day) with an exception path for extraordinary needs; provider administrative fees capped at 6 percent of total service cost.",
+    "The medical-necessity exception for Early Intensive Developmental and Behavioral Intervention is final and not subject to appeal."
+   ],
+   "equityCheck": [
+    "Find the people whose current authorizations exceed a new limit before it starts, and have lead agencies begin exception requests so families do not carry that work.",
+    "Check that notices about the limits reach people in their language and format, and say plainly what changes and what a person can do.",
+    "Check whether the limits fall harder on rural people, people with high support needs and families that rely on culturally specific providers.",
+    "Check that each of the 11 Tribal Nations was consulted on changes that affect Tribal lead agencies."
+   ],
+   "effective": "2027-01-01",
+   "lastUpdated": "",
+   "checked": "2026-11-29",
+   "source": {
+    "title": "Laws of Minnesota 2026, chapter 121, article 9",
+    "url": "https://www.revisor.mn.gov/laws/2026/0/121/laws.9.50.0",
+    "date": "2026"
+   },
+   "relatedSources": [
+    {
+     "title": "House Research summary of Laws 2026, chapter 121",
+     "url": "https://www.house.mn.gov/hrd/as/94/as121.pdf"
+    }
+   ],
+   "relatedPages": [
+    "/equity-review",
+    "/community-outreach/how-the-system-connects"
+   ],
+   "tags": [
+    "service limits",
+    "2027",
+    "waiver amendments",
+    "exceptions"
    ]
   },
   {
@@ -13001,6 +13262,54 @@
    ]
   },
   {
+   "id": "disability-hub-mn",
+   "title": "Disability Hub MN and Disability Benefits 101",
+   "kind": "department-policy",
+   "programs": [
+    "Disability Hub MN",
+    "Disability Benefits 101"
+   ],
+   "appliesTo": [
+    "people receiving services",
+    "families",
+    "case managers",
+    "lead agencies"
+   ],
+   "summary": "Disability Hub MN is a free statewide resource network the Department of Human Services manages through a contract with the Metropolitan Center for Independent Living and the Southeastern Minnesota Center for Independent Living. It runs a No Wrong Door phone and chat service open to anyone, at 866-333-2466, Monday to Friday, 8:30 a.m. to 5 p.m. Disability Benefits 101 (db101.org) helps people see how work and income would change their benefits.",
+   "requires": [
+    "Anyone can call or chat with Disability Hub MN; no eligibility check is needed to ask a question.",
+    "Disability Benefits 101 is designed for Minnesotans on disability benefits aged 13 to 64, though anyone can use it, and pairs with the Benefits Planning Toolkit."
+   ],
+   "equityCheck": [
+    "Check that people know the Hub exists, especially families new to services and people outside the metropolitan area.",
+    "Check that help is available in the person's language and through the contact method they can use.",
+    "Point people to benefits planning before a job change, so fear of losing benefits does not stop them from working."
+   ],
+   "effective": "",
+   "lastUpdated": "",
+   "checked": "2026-11-29",
+   "source": {
+    "title": "Department of Human Services, home and community services technical assistance",
+    "url": "https://mn.gov/dhs/disability-aging/home-and-community-services/resources/technical-assistance/",
+    "date": ""
+   },
+   "relatedSources": [
+    {
+     "title": "Home and community-based services access and navigation, legislative report, November 2026",
+     "url": "https://www.lrl.mn.gov/docs/2026/mandated/261812.pdf"
+    }
+   ],
+   "relatedPages": [
+    "/community-outreach/how-the-system-connects"
+   ],
+   "tags": [
+    "navigation",
+    "benefits planning",
+    "employment",
+    "no wrong door"
+   ]
+  },
+  {
    "id": "disability-waiver-amendments-2025-implementation-timelines",
    "title": "Disability waiver amendment approval and implementation timelines (2025 legislation)",
    "kind": "department-policy",
@@ -14663,6 +14972,55 @@
     "bulletin",
     "policy manual",
     "2024"
+   ]
+  },
+  {
+   "id": "provider-revalidation-and-enrollment-freeze-2026",
+   "title": "High-risk provider revalidation and federal enrollment freeze, 2026",
+   "kind": "bulletin",
+   "programs": [
+    "Home and community-based services",
+    "Nonemergency medical transportation"
+   ],
+   "appliesTo": [
+    "providers",
+    "lead agencies",
+    "people receiving services"
+   ],
+   "summary": "By May 31, 2026, the Department of Human Services reviewed 5,583 high-risk providers. It revalidated 2,061 and sent 3,411 disenrollment notices: 2,491 for incomplete or inaccurate paperwork, 916 for failed site visits and 4 for background studies. It referred 59 to the Inspector General. A federally directed freeze on new enrollment for high-risk services and seven-county metropolitan nonemergency medical transportation runs to January 27, 2027 unless extended.",
+   "requires": [
+    "High-risk providers must revalidate their enrollment, including ownership and site requirements.",
+    "Providers may appeal a disenrollment; about 2,600 appealed by June 24, 2026, and about 2,100 had payment suspensions lifted.",
+    "New enrollment for the listed high-risk services is frozen until January 27, 2027 unless extended; the separate freeze on early intensive intervention providers is handled apart."
+   ],
+   "equityCheck": [
+    "Most disenrollments were for paperwork, not fraud; check whether small, newer and immigrant-owned providers lost enrollment for reasons a clearer process could prevent.",
+    "When a provider leaves, check that each person they served keeps care without a gap and gets help finding another provider.",
+    "Check whether disenrollments fall unevenly by region or language; public data does not yet show this."
+   ],
+   "effective": "2026",
+   "lastUpdated": "",
+   "checked": "2026-11-29",
+   "source": {
+    "title": "Department of Human Services provider revalidation update, June 4, 2026",
+    "url": "https://content.govdelivery.com/accounts/MNDHS/bulletins/41a6cae",
+    "date": "2026-06-04"
+   },
+   "relatedSources": [
+    {
+     "title": "Department of Human Services enrollment freeze extension, July 15, 2026",
+     "url": "https://content.govdelivery.com/accounts/MNDHS/bulletins/42084d2"
+    }
+   ],
+   "relatedPages": [
+    "/community-outreach/providers",
+    "/equity-review"
+   ],
+   "tags": [
+    "program integrity",
+    "revalidation",
+    "enrollment",
+    "continuity of care"
    ]
   },
   {
