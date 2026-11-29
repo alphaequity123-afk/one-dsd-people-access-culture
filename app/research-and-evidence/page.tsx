@@ -1,3 +1,4 @@
+import { PacBand } from "@/components/pac-band";
 import Link from "@/components/app-link";
 import { PER_PAGE, RESEARCH_ENTRIES, RESEARCH_SECTIONS, researchLetters, researchTopics, searchResearch, trainingBasis } from "@/lib/content/research-catalog";
 import type { ResearchEntry } from "@/lib/content/research-catalog";
@@ -40,10 +41,7 @@ export default async function ResearchAndEvidencePage({ searchParams }: { search
   const keep = { q, section, topic, letter };
 
   return <div className={styles.page}>
-    <header className={styles.hero}>
-      <h1>Research and evidence</h1>
-      <p>Find the studies, data, laws, guidance and community background behind the work, and see what kind of evidence each one is.</p>
-    </header>
+    <PacBand title="Research and evidence" lead="Find the studies, data, laws, guidance and community background behind the work, and see what kind of evidence each one is." image="/images/home/research.jpg" />
 
     <form className={styles.search} action={BASE} method="get" role="search">
       <label>Search<input type="search" name="q" defaultValue={q} placeholder="Words in a title, author or summary" /></label>
