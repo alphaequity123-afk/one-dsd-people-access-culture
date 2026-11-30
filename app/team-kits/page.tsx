@@ -50,7 +50,6 @@ export default function TeamKitsPage() {
       actions={[
         { label: "Open 15-Minute Facilitation Guides", href: "/practice-tracks#facilitation", note: "Covers person-centered planning, language access, supervision, and subculture handoffs." },
         { label: "15-Minute Team Learning Lab Builder", href: "/work-packets?packet=learning-lab-kit", note: "Customize a voluntary team learning lab around a real de-identified habit or tension." },
-        { label: "One DSD Consult Handoff", href: "/practice-tracks#handoff", note: "Prepare a brief when your team would benefit from live facilitation support." },
       ]}
       guardrailNote="Strictly voluntary and non-evaluative—no scores, no attendance tracking, and no client or staff names."
     />

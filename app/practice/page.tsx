@@ -124,7 +124,6 @@ export default async function PracticePage({ searchParams }: { searchParams?: Pr
         actions={[
           { label: "Open all 8 Work Packet Builders", href: "/work-packets", note: "Includes the Intercultural Encounter Prep Sheet, Policy Walk-Through, and Legislative Bill Brief." },
           { label: "Practice Policy & Subculture Scenarios", href: "/practice-tracks#scenarios", note: "Test how to separate federal/state floors from ritual rules and align compliance with frontline teams." },
-          { label: "Prepare a One DSD Consult Handoff", href: "/practice-tracks#handoff", note: "Summarize what you have tried and where human consultation or facilitation would help." },
         ]}
       />
     </>
