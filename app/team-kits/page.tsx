@@ -1,3 +1,4 @@
+import { HubConsultativeStrip } from "@/components/hub-consultative-strip";
 import Link from "@/components/app-link";
 import type { Metadata } from "next";
 
@@ -42,5 +43,16 @@ export default function TeamKitsPage() {
       <p>{kit.record}</p>
     </details>)}
     <p className="calm-note">Supervisors who want slides can use the editable PowerPoint that comes with each <Link href="/learning/self-directed/index.html">self-directed course</Link>.</p>
-  </div>;
+      <HubConsultativeStrip
+      eyebrow="Ready for equity committees, equity teams & staff meetings"
+      title="12 Minnesota Intercultural Practice Scenarios with 15-minute guides"
+      guidance="Looking for a short, realistic discussion to open a DSD Equity Team meeting, ADSA Equity Committee session, or unit huddle? Pick any of the 12 Minnesota scenarios and download a ready-to-facilitate 15-minute Word or text guide."
+      actions={[
+        { label: "Open 15-Minute Facilitation Guides", href: "/practice-tracks#facilitation", note: "Covers person-centered planning, language access, supervision, and subculture handoffs." },
+        { label: "15-Minute Team Learning Lab Builder", href: "/work-packets?packet=learning-lab-kit", note: "Customize a voluntary team learning lab around a real de-identified habit or tension." },
+        { label: "One DSD Consult Handoff", href: "/practice-tracks#handoff", note: "Prepare a brief when your team would benefit from live facilitation support." },
+      ]}
+      guardrailNote="Strictly voluntary and non-evaluative—no scores, no attendance tracking, and no client or staff names."
+    />
+</div>;
 }

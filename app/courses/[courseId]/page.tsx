@@ -26,6 +26,7 @@ import { ResourceDownloads } from "@/components/resource-downloads";
 import { AnalyzeInToolkitLink } from "@/components/analyze-in-toolkit-link";
 import { CourseMediaJumpSlot, CourseMediaSlot } from "@/components/course-media-for-page";
 import { FeaturedMediaPanel, mediaLength } from "@/components/featured-media-panel";
+import { CourseConsultativeBridge } from "@/components/course-consultative-bridge";
 import type { Metadata } from "next";
 import "../courses.css";
 import "../rise.css";
@@ -74,5 +75,7 @@ export default async function CoursePage({params}:{params:Promise<{courseId:stri
     <LearningJourneyLink scope={scope} resourceId={"course-"+course.id} />
     <p className={styles.credit}>{TRAINING_CREDIT_NOTICE}</p>
     <details id="sources" className={`${styles.sources} course-more-item`}><summary>Sources and further reading</summary><ul>{pack.sources.map((source,i)=><li id={`source-${i+1}`} key={i}>{courseLink(source.href)?<SourceLink href={courseLink(source.href)}>{source.title}</SourceLink>:<span>{source.title}</span>}<p>{source.note}</p></li>)}</ul><p><Link href="/learn/sources">All research and sources across the program</Link></p></details>
-  </EditableSurfaceRegion></div>;
+  </EditableSurfaceRegion>
+  <CourseConsultativeBridge courseTitle={course.title} appliedNextStep={course.learning?.appliedNextStep} />
+  </div>;
 }

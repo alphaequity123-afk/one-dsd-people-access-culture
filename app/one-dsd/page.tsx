@@ -1,3 +1,4 @@
+import { HubConsultativeStrip } from "@/components/hub-consultative-strip";
 import { DsdInventoryMap } from "@/components/multimedia/dsd-inventory-map";
 import styles from "@/components/dsd-experience.module.css";
 import type { Metadata } from "next";
@@ -78,6 +79,7 @@ export default async function OneDsdPage({ searchParams }: { searchParams?: Prom
   })).filter((door) => door.title.trim() && door.label.trim());
   const routeLinks = linkListValue(copy, "routeLinks");
   return (
+    <>
     <EditableSurfaceRegion surface={surface} className={`${styles.page} ${styles.programPage}`}>
       <PageIntro
         tone="business"
@@ -206,5 +208,16 @@ export default async function OneDsdPage({ searchParams }: { searchParams?: Prom
         </nav>
       </div>
     </EditableSurfaceRegion>
+      <HubConsultativeStrip
+        eyebrow="Rooted in DSD · Connected to One DHS"
+        title="How One DSD anchors the wider DHS equity ecosystem"
+        guidance="One DSD People, Access and Culture is built for Disability Services Division realities—HCBS waivers, 245D, MnCHOICES, DWRS, Olmstead, and self-direction—while running on the shared One DHS backbone so other divisions and equity teams can plug into the same model."
+        actions={[
+          { label: "See One DHS & Division Nodes", href: "/practice-tracks", note: "Explore the four-level developmental spine and how division nodes stay aligned across DHS." },
+          { label: "15-Minute Facilitation Guides", href: "/practice-tracks#facilitation", note: "Ready-to-run discussion guides for the DSD Equity Team, ADSA Equity Committee, and unit meetings." },
+          { label: "Work Packets & My Work Folio", href: "/work-packets", note: "Eight voluntary, non-credit working draft tools saved strictly in your browser." },
+        ]}
+      />
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import { HubConsultativeStrip } from "@/components/hub-consultative-strip";
 
 import { SourceLink } from "@/components/app-link";
 import { catPaginate, catParam } from "@/lib/cat-paging";
@@ -142,6 +143,7 @@ export default async function LearnPage({ searchParams }: { searchParams?: Promi
   const staffGuide = items.find((c) => c.id === "lm-how-this-program-works");
   const practice = items.filter((c) => c.type === "practice_note");
   return (
+    <>
     <EditableSurfaceRegion surface={surface} className={`${styles.page} ${preview.page}`}>
       <header className={`${styles.hero} ${preview.hero}`}>
         <div className={styles.heroInner}>
@@ -219,6 +221,18 @@ export default async function LearnPage({ searchParams }: { searchParams?: Promi
         {catalog.available ? <details className={styles.participation}><summary>{stringValue(catalog.values, "participationDetailsLabel")}</summary><ParticipationNotice surface="learning" /></details> : <ParticipationNotice surface="learning" />}
       </div>
     </EditableSurfaceRegion>
+      <HubConsultativeStrip
+        eyebrow="Bridge courses into Tuesday morning"
+        title="Practice what you learn in realistic Minnesota moments"
+        guidance="Your 72 self-directed courses stay intact right here as the vetted knowledge base. Pair any course with the Four-Level Practice Tracks, 12 intercultural scenarios, or an editable Work Packet to carry the insight into your week."
+        actions={[
+          { label: "12 Intercultural Practice Scenarios", href: "/practice-tracks#scenarios", note: "Practice waiver planning, interpreter pacing, supervision, and policy handoffs with zero scores." },
+          { label: "Four-Level Practice Tracks", href: "/practice-tracks", note: "Follow a private, non-scored path that pulls only the readings and tools you need right now." },
+          { label: "Intercultural Encounter Prep Sheet", href: "/work-packets?packet=intercultural-encounter", note: "Check assumptions, family dynamics, and plain-language questions in five minutes." },
+        ]}
+        guardrailNote="Cultural Humility Floor: Society-level patterns are hypotheses to check with curiosity, never labels for the person in front of you."
+      />
+    </>
   );
 }
 

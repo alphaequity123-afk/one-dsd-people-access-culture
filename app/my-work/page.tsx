@@ -1,3 +1,4 @@
+import { HubConsultativeStrip } from "@/components/hub-consultative-strip";
 import { SELF_DIRECTED_COURSES } from "@/lib/content/self-directed";
 import { SelfDirectedContinue } from "@/components/self-directed-continue";
 import Link from "@/components/app-link";
@@ -35,6 +36,7 @@ export default async function MyWorkPage({ searchParams }: { searchParams?: Prom
     </section>
   </EditableSurfaceRegion>;
   return (
+    <>
     <EditableSurfaceRegion surface={surface}>
       <PageIntro
         kicker={stringValue(copy, "introKicker")}
@@ -83,5 +85,16 @@ export default async function MyWorkPage({ searchParams }: { searchParams?: Prom
         <ParticipationNotice surface="my_work" />
       </div>
     </EditableSurfaceRegion>
+      <HubConsultativeStrip
+        eyebrow="Private working space in this browser"
+        title="Keep your drafts and level reflections together"
+        guidance="Your Work Packets folio and private four-level reflections stay strictly in your own browser—never scored, never tracked, and never sent to a server or HR."
+        actions={[
+          { label: "Open My Work Folio & 8 Work Packets", href: "/work-packets", note: "Review saved drafts, update status or follow-up dates, and download Word or text copies." },
+          { label: "Open Private Level Reflections", href: "/practice-tracks", note: "Check in on your four-level practice notes and step forward whenever you feel steady." },
+          { label: "Export a Consultation Handoff", href: "/practice-tracks#handoff", note: "Turn your private prep into a clean, de-identified summary for human consultation." },
+        ]}
+      />
+    </>
   );
 }

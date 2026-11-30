@@ -1,3 +1,4 @@
+import { HubConsultativeStrip } from "@/components/hub-consultative-strip";
 import type { Metadata } from "next";
 import Link from "@/components/app-link";
 import { EditableSurfaceRegion, prepareEditableSurface } from "@/components/editable-surface";
@@ -70,6 +71,7 @@ export default async function PracticePage({ searchParams }: { searchParams?: Pr
   </article>;
 
   return (
+    <>
     <EditableSurfaceRegion surface={surface}>
       <PageIntro title={stringValue(copy, "introTitle")} lede={withoutPublishedSaveClaims(stringValue(copy, "introLede"))} />
       <div className="pilot-topic space-y-6">
@@ -115,5 +117,16 @@ export default async function PracticePage({ searchParams }: { searchParams?: Pr
         </details>
       </div>
     </EditableSurfaceRegion>
+      <HubConsultativeStrip
+        eyebrow="Actionable working drafts"
+        title="Turn disability-equity judgment into a concrete piece of work"
+        guidance="When you need a practical draft for a meeting, waiver policy walk-through, legislative bill review, plain-language notice, or cross-cultural conversation, build and download it privately here."
+        actions={[
+          { label: "Open all 8 Work Packet Builders", href: "/work-packets", note: "Includes the Intercultural Encounter Prep Sheet, Policy Walk-Through, and Legislative Bill Brief." },
+          { label: "Practice Policy & Subculture Scenarios", href: "/practice-tracks#scenarios", note: "Test how to separate federal/state floors from ritual rules and align compliance with frontline teams." },
+          { label: "Prepare a One DSD Consult Handoff", href: "/practice-tracks#handoff", note: "Summarize what you have tried and where human consultation or facilitation would help." },
+        ]}
+      />
+    </>
   );
 }

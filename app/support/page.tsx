@@ -1,3 +1,4 @@
+import { HubConsultativeStrip } from "@/components/hub-consultative-strip";
 import type { Metadata } from "next";
 import styles from "@/components/workspace-presentation.module.css";
 import Link from "@/components/app-link";
@@ -20,6 +21,7 @@ export default async function SupportPage({ searchParams }: { searchParams?: Pro
     description: stringValue(copy, `door${index}Description`),
   })).filter(door => door.href !== ROUTES.ask.href);
   if ((await searchParams)?.view !== "guidance") return (
+    <>
     <EditableSurfaceRegion surface={surface} className="pilot-topic">
       <header>
         <h1>{stringValue(copy, "introTitle")}</h1>
@@ -67,5 +69,17 @@ export default async function SupportPage({ searchParams }: { searchParams?: Pro
         </details>
       </div>
     </EditableSurfaceRegion>
+      <HubConsultativeStrip
+        eyebrow="80/20 Human-Centered Consultation"
+        title="Arrive at human consultation ten steps ahead"
+        guidance="Use the digital preparation tools for the patient first 80%—sorting assumptions, testing scenarios, and drafting options—then bring a clean, de-identified handoff summary into live conversation with One DSD Consult, the DSD Equity Team, or the ADSA Equity Committee."
+        actions={[
+          { label: "Build a Human Consultation Handoff", href: "/practice-tracks#handoff", note: "Generate a non-PII summary with built-in privacy checks and automatic Tribal sovereignty routing." },
+          { label: "Open Work Packets", href: "/work-packets", note: "Bring a working draft rather than a blank page to your next consultation or review." },
+          { label: "Four-Level Practice Tracks", href: "/practice-tracks", note: "Explore voluntary guidance before deciding whether formal routing or human coaching is needed." },
+        ]}
+        guardrailNote="Mandatory Tribal route: Any Tribal Nation consultation or sovereignty context routes directly to the ADSA Tribal Collective and DHS Office of Indian Policy."
+      />
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import { HubConsultativeStrip } from "@/components/hub-consultative-strip";
 
 import { SourceLink } from "@/components/app-link";
 import { DevelopmentPathways } from "@/components/development-pathways";
@@ -20,6 +21,7 @@ export default async function StartPage() {
   const surface = await prepareEditableSurface("start.page");
   const copy = surface.values;
   return (
+    <>
     <EditableSurfaceRegion surface={surface}>
       <div className={styles.page}>
       <div className={styles.hero}>
@@ -44,5 +46,16 @@ export default async function StartPage() {
       </div>
       </div>
     </EditableSurfaceRegion>
+      <HubConsultativeStrip
+        eyebrow="One DSD Flagship Practitioner Node"
+        title="Prefer a step-by-step guided path?"
+        guidance="Alongside the finder above, you can enter One DSD through four voluntary practice levels—moving from everyday assumptions and realistic Minnesota scenarios to downloadable working drafts and One DSD Consult handoffs."
+        actions={[
+          { label: "Open Four-Level Practice Tracks", href: "/practice-tracks", note: "Start where you are—Grounding, Real Encounters, Operational Practice, or Culture Stewardship." },
+          { label: "Build a Work Packet (8 drafts)", href: "/work-packets", note: "Leave with an editable Word or text draft tailored to Disability Services Division work." },
+          { label: "One DSD Consult Handoff", href: "/practice-tracks#handoff", note: "Prepare a de-identified 80% summary before bringing a complex issue to human consultation." },
+        ]}
+      />
+    </>
   );
 }

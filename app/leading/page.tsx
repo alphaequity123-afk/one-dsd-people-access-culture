@@ -1,3 +1,4 @@
+import { HubConsultativeStrip } from "@/components/hub-consultative-strip";
 import type { Metadata } from "next";
 import Link from "@/components/app-link";
 import { CollectionItemLink } from "@/components/collection-item-link";
@@ -101,5 +102,15 @@ export default async function LeadingPage({ searchParams }: { searchParams?: Pro
       <p className="flex flex-wrap gap-x-6 gap-y-2"><Link href="/support/right-person">Find the person or area responsible</Link><Link href="/learn/collections">Collections for all staff</Link><Link href="/one-dsd/leadership">Equity leadership and growth</Link><Link href={TRIBAL_REFERRAL_HREF}>Native American and Tribal-specific guidance</Link></p>
     </Hub2More>
     <details className={base.credit}><summary>About participation and privacy</summary><p>Please do not type anyone&apos;s name or details into Ask. Use general work questions and examples without confidential details. {LEADING_PRIVACY_SENTENCE}</p><ParticipationNotice surface="learning" /></details>
-  </div></div>;
+      <HubConsultativeStrip
+      eyebrow="Level 4 · Culture Stewardship for Leaders"
+      title="Bridge subcultures and make fair habits outlast turnover"
+      guidance="Policies stall when Administrative compliance, Professional expertise, and Customer-Interface realities talk past one another. Pair executive sponsorship with the DSD Equity Team and ADSA Equity Committee, and practice real leadership moments with your team."
+      actions={[
+        { label: "Level 4: Culture Stewardship Track", href: "/practice-tracks", note: "Work through Hofstede's three subcultures, sponsor-practitioner alignment, and 90-day habits." },
+        { label: "15-Minute Facilitation Guides", href: "/practice-tracks#facilitation", note: "Run a calm, non-evaluative Minnesota scenario in your next supervisor or unit meeting." },
+        { label: "Policy, Bill & Conversation Work Packets", href: "/work-packets", note: "Build downloadable working drafts for legislative bills, waiver reviews, and hard conversations." },
+      ]}
+    />
+</div></div>;
 }
