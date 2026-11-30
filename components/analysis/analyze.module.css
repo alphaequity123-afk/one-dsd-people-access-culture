@@ -75,3 +75,14 @@
   .chip, .kind, .notice { border: 1px solid #000; background: none; color: #000; }
   .worksheetLine { min-height: 6rem; }
 }
+
+/* Learn this step: the lessons that teach each part of the analysis. */
+.learn { max-width: 72ch; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); padding: .85rem 1.1rem; }
+.learn > summary { cursor: pointer; color: var(--blue); font-weight: 650; }
+.learn > summary:focus-visible { outline: 3px solid var(--blue-mid); outline-offset: 3px; }
+.learn[open] > summary { margin-bottom: .9rem; }
+.learnSteps { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .9rem; counter-reset: none; }
+.learnSteps > li { border-top: 1px solid var(--gray-200); padding-top: .8rem; }
+.learnSteps h3 { font-size: 1.02rem; margin: 0 0 .3rem; }
+.learnSteps ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+.learnSteps li li span { color: var(--gray-600); font-size: .92rem; }

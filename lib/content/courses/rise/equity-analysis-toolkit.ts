@@ -290,7 +290,7 @@ export const equityAnalysisToolkit: RiseCourse = {
               "Define what success would look like for the people affected.",
               "Protect privacy with small numbers, and still look for the barrier.",
             ] },
-            work("Step 2: Data", "Record what the data shows by group, the story behind it, what success looks like and what's missing."),
+            work("Step 2: Data", "Record what the data shows by group, the story behind it, what success looks like and what's missing.", [{ label: "Requirements and review evidence", href: "/practice/requirements" }]),
           ],
         },
         {
@@ -456,7 +456,7 @@ export const equityAnalysisToolkit: RiseCourse = {
               "Ask whether the plan is realistic before calling it done.",
               "The next two lessons check alignment and whether it will last.",
             ] },
-            work("Step 5: Implementation", "Write the plan: strategies, actions, responsible roles, deadlines, resources, and what's not yet funded or staffed."),
+            work("Step 5: Implementation", "Write the plan: strategies, actions, responsible roles, deadlines, resources, and what's not yet funded or staffed.", [{ label: "Program implementation", href: "/program/implementation" }, { label: "Program model", href: "/program/model" }]),
           ],
         },
         {
@@ -565,7 +565,7 @@ export const equityAnalysisToolkit: RiseCourse = {
               "Give each review a role and a date, and report back.",
               "Name what's still unresolved.",
             ] },
-            work("Step 6: Accountability, communication and evaluation", "Record how you'll evaluate results, who reviews them and when, how you'll report back, and what's unresolved."),
+            work("Step 6: Accountability, communication and evaluation", "Record how you'll evaluate results, who reviews them and when, how you'll report back, and what's unresolved.", [{ label: "Requirements and review evidence", href: "/practice/requirements" }]),
           ],
         },
         {
@@ -659,14 +659,3 @@ export const equityAnalysisToolkit: RiseCourse = {
     { title: "Disaggregating data and assessing inequities (Massachusetts)", href: "https://mass.gov/info-details/disaggregating-data-and-assessing-inequities", note: "Small-number suppression to protect privacy, and why striking differences in small groups should still be investigated." },
   ],
 };
-
-/** Each step of the analysis tool, with the lesson that teaches it (tool → lesson connections). */
-export const TOOLKIT_STEP_LESSONS = [
-  { step: "Preparation", lesson: "dhs-equity-analysis-toolkit-3" },
-  { step: "Set desired results and outcomes", lesson: "dhs-equity-analysis-toolkit-4" },
-  { step: "Data", lesson: "dhs-equity-analysis-toolkit-5" },
-  { step: "Engaging communities", lesson: "dhs-equity-analysis-toolkit-6" },
-  { step: "Benefits and burdens", lesson: "dhs-equity-analysis-toolkit-7" },
-  { step: "Implementation", lesson: "dhs-equity-analysis-toolkit-9" },
-  { step: "Accountability, communication and evaluation", lesson: "dhs-equity-analysis-toolkit-12" },
-].map(item => ({ ...item, href: `/courses/dhs-equity-analysis-toolkit/${item.lesson}` }));
