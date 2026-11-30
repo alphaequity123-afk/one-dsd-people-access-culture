@@ -91,7 +91,7 @@ export function CourseConsultativeBridge({
       await navigator.clipboard.writeText(draft);
       setStatusMessage("Draft copied to your clipboard.");
     } catch {
-      setStatusMessage("Copy is unavailable in this browser. Use Download Word or Download text.");
+      setStatusMessage("Copy didn't work here. Use Download Word or Download text.");
     }
   }
 
@@ -102,7 +102,7 @@ export function CourseConsultativeBridge({
       unit: "One DSD",
       draft,
     });
-    setStatusMessage("Saved to My Work Folio in this browser only.");
+    setStatusMessage("Saved to My Work Folio.");
   }
 
   return (
@@ -110,9 +110,8 @@ export function CourseConsultativeBridge({
       <summary>Carry this course into your work (build a working draft)</summary>
       <div style={{ marginTop: "0.85rem" }}>
         <p style={{ marginTop: 0 }}>
-          The completed course, podcast, and readings above stay untouched. Use this voluntary
-          preparation sheet to turn one idea from <strong>{courseTitle}</strong> into a concrete
-          draft for your next meeting, notice, or team huddle.
+          Turn one idea from <strong>{courseTitle}</strong> into a draft for your next meeting,
+          notice or team huddle.
         </p>
 
         <div className="pac-draft-grid">

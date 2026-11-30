@@ -97,7 +97,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
   function handleSaveReflection(note: string, feelingSteady: boolean) {
     const next = saveProgramReflection(currentLevel.id, note, feelingSteady);
     setReflections(next);
-    setReflectionStatus("Saved privately in this browser only.");
+    setReflectionStatus("Saved.");
   }
 
   function handleSelectScenario(id: string) {
@@ -111,7 +111,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
       await navigator.clipboard.writeText(text);
       onDone("Copied to your clipboard.");
     } catch {
-      onDone("Copy is unavailable in this browser. Use Download Word or Download text.");
+      onDone("Copy didn't work here. Use Download Word or Download text.");
     }
   }
 

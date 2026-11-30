@@ -50,7 +50,9 @@ export function withResponsibleWording<T>(value: T): T {
   if (typeof value === "string") return withoutSystemNotices(responsibleWording(value)) as unknown as T;
   if (Array.isArray(value)) {
     let changed = false;
-    const next = value.map(item => { const out = withResponsibleWording(item); if (out !== item) changed = true; return out; });
+    const next = value.map(item => { const out = withResponsibleWording(item); if (out !== item) changed = true; return out; })
+      // A list item that was only a removed notice leaves no empty bullet behind.
+      .filter((out, i) => !(typeof value[i] === "string" && value[i] !== "" && out === ""));
     return (changed ? next : value) as unknown as T;
   }
   if (value && typeof value === "object") {

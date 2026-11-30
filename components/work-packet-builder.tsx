@@ -80,7 +80,7 @@ export function WorkPacketBuilder({ unitShort = "One DSD" }: { unitShort?: strin
       await navigator.clipboard.writeText(draft);
       setStatusMessage("Draft copied to your clipboard.");
     } catch {
-      setStatusMessage("Copy is unavailable in this browser. Use Download Word or Download text.");
+      setStatusMessage("Copy didn't work here. Use Download Word or Download text.");
     }
   }
 
@@ -92,7 +92,7 @@ export function WorkPacketBuilder({ unitShort = "One DSD" }: { unitShort?: strin
       draft,
     });
     setFolio(next);
-    setStatusMessage("Saved to My Work Folio in this browser only.");
+    setStatusMessage("Saved to My Work Folio.");
   }
 
   function updateReflection(entryId: string, reflection: string) {
