@@ -1,5 +1,5 @@
 /* Shared treatment for portable lessons and working documents. */
-body[data-page-purpose] { background: #f3f5f8; color: #172b3c; font-family: Aptos, "Segoe UI", system-ui, sans-serif; --blue: #003865; --blue-mid: #005ea8; --green-strong: #005793; --line: #cdd7e2; --radius: 6px; }
+body[data-page-purpose] { background: #f3f5f8; color: #172b3c; font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif; --blue: #003865; --blue-mid: #005ea8; --green-strong: #005793; --line: #cdd7e2; --radius: 6px; }
 body[data-page-purpose] main { max-width: 1160px; margin-inline: auto; padding-block: clamp(30px, 5vw, 56px) clamp(48px, 7vw, 80px); min-width: 0; }
 body[data-page-purpose] main :is(h1,h2,h3) { color: #172b3c; font-weight: 600; line-height: 1.25; overflow-wrap: break-word; }
 body[data-page-purpose] main h1 { font-size: clamp(2rem,3.5vw,3rem); max-width: 30ch; letter-spacing: -.025em; }

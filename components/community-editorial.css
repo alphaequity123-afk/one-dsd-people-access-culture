@@ -1,6 +1,6 @@
 .community-editorial{background:#fff;color:#26323b;font:17px/1.8 'Segoe UI',Arial,sans-serif}
 .community-editorial *{box-sizing:border-box}
-.community-editorial-header{background:#173951;color:#fff;border:0;font-family:'Segoe UI',Arial,sans-serif}
+.community-editorial-header{background:#173951;color:#fff;border:0;font-family:"Google Sans Flex", "Segoe UI", system-ui, sans-serif}
 .community-editorial-brand{max-width:1230px;margin:auto;display:flex;align-items:center;gap:28px;padding:22px 32px;font-size:19px;line-height:1.4}
 .community-editorial-brand img{background:#fff;width:190px;height:auto;padding:8px}
 .community-editorial-header nav{max-width:1230px;margin:auto;display:flex;gap:8px 24px;flex-wrap:wrap;padding:0 32px 14px}

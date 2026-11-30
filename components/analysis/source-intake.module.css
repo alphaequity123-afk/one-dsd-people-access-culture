@@ -23,7 +23,7 @@
 .sourceName { font-weight: 700; color: #183247; overflow-wrap: anywhere; min-width: 0; }
 .field { font-weight: 600; font-size: .95rem; margin-top: .4rem; }
 .input, .textarea { width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid #9aa3b2; border-radius: .25rem; padding: .6rem .75rem; min-height: 2.75rem; background: #fff; color: #172b3a; font: inherit; }
-.textarea { resize: vertical; line-height: 1.6; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; }
+.textarea { resize: vertical; line-height: 1.6; font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif; font-size: .92rem; }
 .input:focus-visible, .textarea:focus-visible { outline: 3px solid #1f4e79; outline-offset: 1px; }
 .input:disabled, .textarea:disabled { color: #394957; background: #f4f6f8; opacity: 1; }
 .overLimit { border-color: #a12121; }

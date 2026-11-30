@@ -4,7 +4,7 @@ body.dsd-calm {
   --muted: #43566a;
   background: #f3f5f8;
   color: var(--text);
-  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+  font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif;
   line-height: 1.6;
 }
 
