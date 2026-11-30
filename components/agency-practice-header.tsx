@@ -10,7 +10,7 @@ import { useLearningTrail, trailHref } from "./use-learning-trail";
 
 // Owner decision 2026-11-22: these pages now reach people only through the One DSD site, so they carry its menu
 // (same items and order as the front door's components/site-header.tsx for One DSD; Ask and Search sit in the banner).
-const sections = [["Home", "/"], ["Your work", "/work"], ["Across DHS", "/areas", "pac-unit-dhs"], ["Begin with equity", "/start", "pac-unit-dsd"], ["Learn", "/learn"], ["Workplace", "/one-dsd/workplace"], ["Leadership", "/learn/leadership"], ["Library", "/library"], ["Communities", "/minnesota-communities"]];
+const sections = [["Home", "/"], ["Learn", "/learn"], ["Workplace", "/one-dsd/workplace"], ["Leadership", "/learn/leadership"], ["Library", "/library"], ["Communities", "/minnesota-communities"]];
 
 /** Agency branding spans the connected program; the learning trail survives related-page visits. */
 export function AgencyPracticeHeader({ children }: { children: ReactNode }) {
