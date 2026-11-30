@@ -68,13 +68,10 @@ export function ParticipationNotice(props: ParticipationNoticeProps) {
 
   if (staffNotice) {
     const consultation = surface === "consultation_submission" || surface === "consultation_tracking";
-    // One short line per page; the page's own detail sits one click away. Consultation pages keep their retention terms in view.
-    if (!consultation) return (
-      <section className="text-sm text-muted" aria-label="Your privacy and participation" data-participation-class={contract.participationClass}>
-        <p className="m-0">{surface === "ask" ? "Ask is voluntary. Your question and recent conversation may be sent to outside services, so use general examples and leave out confidential details." : "Choose the optional learning or practice that fits your work. Read this page's details below for its privacy and storage limits. Formal responsibilities still apply."} <Link href="/about#participation-title">Read how participation and privacy work.</Link></p>
-        <details className="mt-1"><summary className="cursor-pointer">More about this page</summary><div className="mt-2 space-y-2">{staffNotice.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></details>
-      </section>
-    );
+    // Owner rule (2026-11-30): no system language on staff pages; help, never a burden. Ask keeps one line that protects people.
+    if (!consultation) return surface === "ask" ? (
+      <p className="text-sm text-muted m-0" data-participation-class={contract.participationClass}>Keep names and case details out of your question.</p>
+    ) : null;
     return (
       <section className="text-sm text-muted space-y-2" aria-label="Your privacy and participation" data-participation-class={contract.participationClass}>
         {staffNotice.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

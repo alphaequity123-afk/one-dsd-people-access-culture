@@ -1,3 +1,5 @@
+import { withoutSystemNotices } from "./system-notices";
+
 /**
  * Owner's wording rule: whoever holds a responsibility is "the person or area responsible",
  * never an "office". Official names such as "Office of the Legislative Auditor" are left alone:
@@ -44,7 +46,8 @@ export function responsibleWording(text: string): string {
 const UNTOUCHED = /^(?:href|url|src|id|slug|introTranscript|introAudio|transcript|captions|poster|audio|video|quote|citation|sourceUrl|image|coverImage)$/i;
 
 export function withResponsibleWording<T>(value: T): T {
-  if (typeof value === "string") return responsibleWording(value) as unknown as T;
+  // The owner's wording rules that hold everywhere: "the person or area responsible", and no system language.
+  if (typeof value === "string") return withoutSystemNotices(responsibleWording(value)) as unknown as T;
   if (Array.isArray(value)) {
     let changed = false;
     const next = value.map(item => { const out = withResponsibleWording(item); if (out !== item) changed = true; return out; });

@@ -18,7 +18,6 @@ import { Hub2More } from "@/components/hub2-choices";
 import styles from "./learning-family.module.css";
 import preview from "./learning-preview.module.css";
 import { getLearningJourney } from "@/lib/content/learning-journey";
-import { TRAINING_CREDIT_NOTICE } from "@/lib/program/learning-credit";
 import { learningStageHref } from "@/lib/content/learning-journey";
 import { DhsReferenceLink } from "@/components/dhs-reference-link";
 import { publishedCourses, courseContentItem, courseSummary, courseHref } from "@/lib/content/courses/published";

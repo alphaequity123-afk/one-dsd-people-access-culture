@@ -10,7 +10,6 @@ import Image from "next/image";
 import { RelatedReadings } from "@/components/related-readings";
 import styles from "../course-design.module.css";
 import { LearningJourneyLink } from "@/components/learning-journey-link";
-import { TRAINING_CREDIT_NOTICE } from "@/lib/program/learning-credit";
 import { progressionLabel, resourceProgressionLevel } from "@/lib/content/progression";
 import Link from "@/components/app-link";
 import { notFound, redirect } from "next/navigation";
@@ -73,7 +72,6 @@ export default async function CoursePage({params}:{params:Promise<{courseId:stri
     <RelatedReadings courseId={course.id} collapsed />
     <ConnectedWith href={`/courses/${course.id}`} collapsed />
     <LearningJourneyLink scope={scope} resourceId={"course-"+course.id} />
-    <p className={styles.credit}>{TRAINING_CREDIT_NOTICE}</p>
     <details id="sources" className={`${styles.sources} course-more-item`}><summary>Sources and further reading</summary><ul>{pack.sources.map((source,i)=><li id={`source-${i+1}`} key={i}>{courseLink(source.href)?<SourceLink href={courseLink(source.href)}>{source.title}</SourceLink>:<span>{source.title}</span>}<p>{source.note}</p></li>)}</ul><p><Link href="/learn/sources">All research and sources across the program</Link></p></details>
   </EditableSurfaceRegion>
   <CourseConsultativeBridge courseTitle={course.title} appliedNextStep={course.learning?.appliedNextStep} />

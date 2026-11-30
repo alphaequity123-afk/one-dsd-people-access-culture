@@ -12,7 +12,6 @@ import { courseLink, courseSummary } from "@/lib/content/courses/published";
 import { getEditableSurfaceDefinition } from "@/lib/content/staff-surface-registry";
 import { requestedContentScope } from "@/lib/product/request-context";
 import { ResourceDownloads } from "@/components/resource-downloads";
-import { TRAINING_CREDIT_NOTICE } from "@/lib/program/learning-credit";
 import type { Metadata } from "next";
 import "../../../courses/courses.css";
 
@@ -105,7 +104,6 @@ export default async function SharedCoursePage({ params }: { params: Promise<{ c
           <div className={styles.jobSections}>{pack.jobAid.sections.map((section, i) => <div key={i}><h3>{section.heading}</h3><ul>{section.items.map((item, n) => <li key={n}>{item}</li>)}</ul></div>)}</div>
         </div>
       </details>
-      <p className={styles.credit}>{TRAINING_CREDIT_NOTICE}</p>
       <section id="sources" className={styles.sources}>
         <h2>Sources and further reading</h2>
         <ul>

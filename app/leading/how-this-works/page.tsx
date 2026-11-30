@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/app-link";
 import { LEADING_LABEL, LEADING_PRIVACY_SENTENCE, REQUIRED_COURSE_LABEL, TRIBAL_REFERRAL_HREF } from "@/lib/content/collections";
-import { TRAINING_CREDIT_NOTICE } from "@/lib/program/learning-credit";
 import base from "@/app/learn/collaboration/collaboration.module.css";
 import styles from "@/components/collections.module.css";
 
@@ -45,7 +44,6 @@ export default function LeadingHowThisWorksPage() {
         <li>It does not make or record any personnel, accommodation or complaint decision.</li>
       </ul>
       <h2>Required responsibilities and optional learning</h2>
-      <p>{TRAINING_CREDIT_NOTICE}</p>
       <p>The label &ldquo;{REQUIRED_COURSE_LABEL}&rdquo; refers to the agency responsibility associated with the Equity Analysis Toolkit. This local companion course does not assign or certify required agency training. Follow the designated agency process for training and the applicable policy requirements for equity analysis. <Link href="/courses/dhs-equity-analysis-toolkit">Open the Equity Analysis Toolkit course</Link>.</p>
       <h2>Using the learning</h2>
       <p>Use these courses as guidance for your work, alongside current policy and the person or area responsible for a decision.</p>
