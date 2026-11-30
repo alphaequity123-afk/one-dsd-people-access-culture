@@ -1,0 +1,47 @@
+name: Deploy Kelly voice to Modal
+# Runs only when the owner presses "Run workflow" on GitHub. Deploys the Kelly (C3) voice that spoken Ask
+# uses. The approved reference is stored encrypted in the repository; the repository secret
+# KELLY_REFERENCE_KEY decrypts it here, and its fingerprint is checked before deploying.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type deploy to build and deploy the Kelly voice on Modal GPU
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: deploy-kelly-voice
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: ${{ inputs.confirm == 'deploy' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Decrypt and verify the approved Kelly reference
+        env:
+          KELLY_REFERENCE_KEY: ${{ secrets.KELLY_REFERENCE_KEY }}
+        run: |
+          test -n "$KELLY_REFERENCE_KEY" || { echo "Add the repository secret KELLY_REFERENCE_KEY first."; exit 1; }
+          mkdir -p cloud/voice/.private-kelly
+          printf '%s' "$KELLY_REFERENCE_KEY" > "$RUNNER_TEMP/kelly.key"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in cloud/voice/kelly-reference.wav.enc \
+            -out cloud/voice/.private-kelly/identity.wav -pass file:"$RUNNER_TEMP/kelly.key"
+          rm -f "$RUNNER_TEMP/kelly.key"
+          echo "cfb9359a42e980dd839fa62eb1a7f7a49912f7fb7d3f33f72a205acfb89fb546  cloud/voice/.private-kelly/identity.wav" | sha256sum -c -
+      - name: Install Modal
+        run: python -m pip install modal==1.6.4
+      - name: Deploy the Kelly voice
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: modal deploy cloud/voice/kelly_live_app.py
+      - name: Remove the decrypted reference
+        if: always()
+        run: rm -rf cloud/voice/.private-kelly
