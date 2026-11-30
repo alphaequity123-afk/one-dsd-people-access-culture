@@ -63,7 +63,7 @@ export const USER_GUIDE = {
       "paras": [
         "Courses are grouped by subject and level: Foundation, Intermediate and Advanced. Each lesson ends with a Finish this lesson area. Use its tabs to try a situation, review what to carry forward and choose your next step.",
         "The standards lessons are arranged in tabs: Watch, Discuss, Practice, Use it at work, Full lesson text and Sources. Your next step follows the tabs.",
-        "The self-directed collection has 72 courses. Filter by level, search titles, audiences and outcomes, download an editable PowerPoint, or share a course with a colleague.",
+        "In the self-directed collection, filter by level, search titles, audiences and outcomes, download an editable PowerPoint, or share a course with a colleague.",
         "Readings offer a summary, key ideas and questions to discuss for each book. Use a reading path when you would like help choosing where to begin."
       ],
       "links": [
