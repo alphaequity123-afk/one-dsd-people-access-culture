@@ -290,7 +290,7 @@ export const equityAnalysisToolkit: RiseCourse = {
               "Define what success would look like for the people affected.",
               "Protect privacy with small numbers, and still look for the barrier.",
             ] },
-            work("Step 2: Data", "Record what the data shows by group, the story behind it, what success looks like and what's missing."),
+            work("Step 2: Data", "Record what the data shows by group, the story behind it, what success looks like and what's missing.", [{ label: "Requirements and review evidence", href: "/practice/requirements" }]),
           ],
         },
         {
@@ -456,7 +456,7 @@ export const equityAnalysisToolkit: RiseCourse = {
               "Ask whether the plan is realistic before calling it done.",
               "The next two lessons check alignment and whether it will last.",
             ] },
-            work("Step 5: Implementation", "Write the plan: strategies, actions, responsible roles, deadlines, resources, and what's not yet funded or staffed."),
+            work("Step 5: Implementation", "Write the plan: strategies, actions, responsible roles, deadlines, resources, and what's not yet funded or staffed.", [{ label: "Program implementation", href: "/program/implementation" }, { label: "Program model", href: "/program/model" }]),
           ],
         },
         {
@@ -565,7 +565,7 @@ export const equityAnalysisToolkit: RiseCourse = {
               "Give each review a role and a date, and report back.",
               "Name what's still unresolved.",
             ] },
-            work("Step 6: Accountability, communication and evaluation", "Record how you'll evaluate results, who reviews them and when, how you'll report back, and what's unresolved."),
+            work("Step 6: Accountability, communication and evaluation", "Record how you'll evaluate results, who reviews them and when, how you'll report back, and what's unresolved.", [{ label: "Requirements and review evidence", href: "/practice/requirements" }]),
           ],
         },
         {

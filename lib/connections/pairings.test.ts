@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { riseCourses } from "@/lib/content/courses/rise/courses";
@@ -11,7 +11,7 @@ const FRONT_DOOR = [/^\/learn\/leadership(\/|$)/];
 function hasPage(href: string): boolean {
   let dirs = [path.join(process.cwd(), "app")];
   for (const part of href.split("/").filter(Boolean)) {
-    dirs = dirs.flatMap(dir => [path.join(dir, part), ...["[id]", "[slug]", "[tool]", "[stage]", "[style]", "[card]", "[course]", "[lesson]", "[community]", "[name]"].map(d => path.join(dir, d))]).filter(existsSync);
+    dirs = dirs.flatMap(dir => [path.join(dir, part), ...(existsSync(dir) ? readdirSync(dir).filter(name => name.startsWith("[")).map(name => path.join(dir, name)) : [])]).filter(existsSync);
     if (!dirs.length) return false;
   }
   return dirs.some(dir => existsSync(path.join(dir, "page.tsx")));

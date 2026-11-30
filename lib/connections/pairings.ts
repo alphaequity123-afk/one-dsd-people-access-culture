@@ -48,7 +48,12 @@ export function pairings(): Pairing[] {
     lessonId: lesson.id, lessonTitle: lesson.title, lessonHref: `/courses/${course.id}/${lesson.id}`,
     tool: block.tool, toolHref: clean(block.href), step: block.step,
     toolStep: clean(block.href) === TOOLKIT_HREF ? toolkitStep(block.step) : undefined,
-  }])));
+  }, ...(block.also ?? []).filter(link => link.href.startsWith("/")).map(link => ({
+    // A lesson's further links ("also") pair it with those pages too, e.g. the requirements page.
+    courseId: course.id, courseTitle: course.title,
+    lessonId: lesson.id, lessonTitle: lesson.title, lessonHref: `/courses/${course.id}/${lesson.id}`,
+    tool: link.label, toolHref: clean(link.href), step: undefined, toolStep: undefined,
+  }))])));
   return cache;
 }
 
