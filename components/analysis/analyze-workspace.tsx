@@ -12,9 +12,10 @@ import { AnalysisResult, analysisResultText } from "./analysis-result";
 import styles from "./analyze.module.css";
 import { LTSS_RESOURCES } from "@/lib/consultant-toolkit/ltss";
 import bundledLtssData from "@/public/data/ltss/metadata.json";
-import { TOOLKIT_STEP_LESSONS } from "@/lib/content/courses/rise/equity-analysis-toolkit";
 
 export type CommunityOption = { id: string; title: string };
+/** For each Toolkit step, the lessons that teach it. Worked out on the server so the course text stays out of the browser bundle. */
+export type StepLessonLinks = { step: string; lessons: { title: string; course: string; href: string }[] }[];
 
 /** Native community pages get no added content, so they are never offered here. */
 const EXCLUDED_COMMUNITY_IDS = new Set(["native-american", "tribal-nations", "alaska-native"]);
@@ -52,7 +53,7 @@ function unavailableResult(instrumentId: InstrumentId, reason: string): Analysis
   return { instrumentId, summary: "", answers: [], limitations: [], nextSteps: [], counts: { evidence: 0, inference: 0, gap: 0 }, unavailable: true, unavailableReason: reason, notice: ANALYSIS_NOTICE };
 }
 
-export function AnalyzeWorkspace({ communities, analyzeUrl = "/api/analyze", uploadUrl, toolkit = false }: { communities: readonly CommunityOption[]; analyzeUrl?: string; uploadUrl?: string; toolkit?: boolean }) {
+export function AnalyzeWorkspace({ communities, analyzeUrl = "/api/analyze", uploadUrl, toolkit = false, stepLessons = [] }: { communities: readonly CommunityOption[]; analyzeUrl?: string; uploadUrl?: string; toolkit?: boolean; stepLessons?: StepLessonLinks }) {
   const storageKey = toolkit ? "one-dhs-equity-toolkit-analysis-v1" : KEEP_KEY;
   const id = useId();
   const [instrumentId, setInstrumentId] = useState<InstrumentId>(toolkit ? "equity-analysis" : INSTRUMENTS[0].id);
@@ -228,7 +229,13 @@ export function AnalyzeWorkspace({ communities, analyzeUrl = "/api/analyze", upl
     {toolkit ? <section className={`${styles.step} ${styles.noPrint}`} aria-labelledby={`${id}-start`}>
       <h2 id={`${id}-start`}>Start with a decision</h2>
       <p>Bring a decision and the information you have. This initial scan follows the six DHS equity analysis steps: outcomes, data, community engagement, benefits and burdens, implementation, and accountability.</p>
-      <details className={styles.help}><summary>Learn each step in the DHS Equity Analysis Toolkit course</summary><ol>{TOOLKIT_STEP_LESSONS.map(item => <li key={item.lesson}><Link href={item.href}>{item.step}</Link></li>)}</ol><p>For the groups your decision touches, the <Link href="/minnesota-communities">Minnesota Communities briefs</Link> help with results and engagement.</p></details>
+      {stepLessons.length ? <details className={styles.learn}><summary>Learn this step: a lesson for each part of the analysis</summary>
+        <ol className={styles.learnSteps}>{stepLessons.map(({ step, lessons }) => <li key={step}>
+          <h3>{step}</h3>
+          <ul>{lessons.map(lesson => <li key={lesson.href}><Link href={lesson.href}>{lesson.title}</Link><span> · {lesson.course}</span></li>)}</ul>
+        </li>)}</ol>
+        <p>For the groups your decision touches, the <Link href="/minnesota-communities">Minnesota Communities briefs</Link> help with results and engagement.</p>
+      </details> : null}
       <button type="button" className={styles.secondary} disabled={busy} onClick={addExample}>Add the service-scheduling example</button>
       <p className={styles.help}>The example is a practice situation. It adds to your sources without replacing your work. It does not contain real scheduling results.</p>
       <h3>Long-term services and supports data</h3>

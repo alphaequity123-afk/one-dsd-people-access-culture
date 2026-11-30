@@ -659,14 +659,3 @@ export const equityAnalysisToolkit: RiseCourse = {
     { title: "Disaggregating data and assessing inequities (Massachusetts)", href: "https://mass.gov/info-details/disaggregating-data-and-assessing-inequities", note: "Small-number suppression to protect privacy, and why striking differences in small groups should still be investigated." },
   ],
 };
-
-/** Each step of the analysis tool, with the lesson that teaches it (tool → lesson connections). */
-export const TOOLKIT_STEP_LESSONS = [
-  { step: "Preparation", lesson: "dhs-equity-analysis-toolkit-3" },
-  { step: "Set desired results and outcomes", lesson: "dhs-equity-analysis-toolkit-4" },
-  { step: "Data", lesson: "dhs-equity-analysis-toolkit-5" },
-  { step: "Engaging communities", lesson: "dhs-equity-analysis-toolkit-6" },
-  { step: "Benefits and burdens", lesson: "dhs-equity-analysis-toolkit-7" },
-  { step: "Implementation", lesson: "dhs-equity-analysis-toolkit-9" },
-  { step: "Accountability, communication and evaluation", lesson: "dhs-equity-analysis-toolkit-12" },
-].map(item => ({ ...item, href: `/courses/dhs-equity-analysis-toolkit/${item.lesson}` }));
