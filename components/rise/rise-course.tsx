@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "@/components/app-link";
 import { LearningAudio } from "@/components/learning-audio";
@@ -136,6 +136,9 @@ export function RiseLessonView({ course, lessonId }: { course: RiseCourse; lesso
       {isVideoCourse ? null : <div className="rise-rule" />}
       {lesson.video ? <LessonVideo key={`video-${lesson.id}`} video={lesson.video} title={lesson.title} /> : null}
       {!lesson.video && lesson.narration?.src ? <section className="rise-b"><div className="rise-col rise-audio"><p className="rise-label">Listen to this lesson</p><LearningAudio src={lesson.narration.src} title={`Listen to the lesson: ${lesson.title}`} /><details><summary>Read the narration</summary>{lesson.narration.script.split(/\n\n/).flatMap(text=>sentenceGroups(String(text))).map((t,k)=><p key={k}>{t}</p>)}</details></div></section> : null}
+      {/* The lesson's blocks sit under a Heading 2 that only screen readers announce, so the visible
+          Heading 3 block titles never skip a level and keep their look (owner: text and headings only). */}
+      <h2 className="sr-only">Lesson content</h2>
       <LessonBlocks key={lesson.id} lesson={lesson.video ? afterVideo(lesson) : lesson} />
       {next
         ? <Link className="rise-next" href={lessonHref(course.id, next.id)} onClick={() => mark(lesson.id)}>{isVideoCourse ? "Next:" : `Lesson ${index + 2} –`} {next.title}<span className="rise-chev" aria-hidden="true" /></Link>
@@ -164,10 +167,6 @@ function LessonVideo({ video, title }: { video: NonNullable<RiseLesson["video"]>
   </figure></section>;
 }
 
-/** True when a text block with its own Heading 2 comes before this block in the lesson. */
-const underSection = (parts: RiseBlock[][], p: number, i: number) =>
-  [...parts.slice(0, p).flat(), ...parts[p].slice(0, i)].some(b => b.kind === "text" && Boolean((b as { heading?: string }).heading));
-
 function LessonBlocks({ lesson }: { lesson: RiseLesson }) {
   const parts = useMemo(() => {
     const out: RiseBlock[][] = [[]];
@@ -176,21 +175,9 @@ function LessonBlocks({ lesson }: { lesson: RiseLesson }) {
   }, [lesson]);
   const [shown, setShown] = useState(1);
   return <>{parts.slice(0, shown).map((part, p) => <div key={p} className="rise-part" id={`part-${p}`}>
-    {part.map((block, i) => <RiseLevel.Provider key={`${p}-${i}`} value={underSection(parts, p, i) ? 3 : 2}><Block block={block} id={`${lesson.id}-${p}-${i}`} /></RiseLevel.Provider>)}
+    {part.map((block, i) => <Block key={`${p}-${i}`} block={block} id={`${lesson.id}-${p}-${i}`} />)}
     {p === shown - 1 && p < parts.length - 1 ? <div className="rise-continue"><button type="button" onClick={() => { setShown(shown + 1); setTimeout(() => document.getElementById(`part-${p + 1}`)?.scrollIntoView({ behavior: "smooth" }), 60); }}>Continue</button></div> : null}
   </div>)}</>;
-}
-
-/* A block's heading is one level under the nearest heading above it: Heading 2 when no Heading 2 section
-   comes before it in the lesson, otherwise Heading 3. The class keeps its look the same either way. */
-const RiseLevel = createContext(3);
-function Hd({ sub, children }: { sub?: boolean; children: ReactNode }) {
-  const base = useContext(RiseLevel);
-  const level = base + (sub ? 1 : 0);
-  const Tag = `h${level}` as "h2" | "h3" | "h4";
-  const promoted = level !== (sub ? 4 : 3);
-  // Inline size and spacing so the promoted heading keeps exactly the look it had.
-  return <Tag className={promoted ? (sub ? "rise-h4" : "rise-h3") : undefined} style={promoted && !sub ? { fontSize: "1.3rem", lineHeight: 1.3, marginBottom: ".4em" } : undefined}>{children}</Tag>;
 }
 
 /* ---------- Blocks ---------- */
@@ -198,12 +185,12 @@ function Block({ block, id }: { block: RiseBlock; id: string }) {
   switch (block.kind) {
     case "audio": return <section className="rise-b"><div className="rise-col rise-audio"><p className="rise-label">{block.title}</p><LearningAudio src={block.src} title={block.title} />{block.transcript ? <details><summary>Read the words</summary>{block.transcript.split(/\n\n/).flatMap(text=>sentenceGroups(String(text))).map((t,i)=><p key={i}>{t}</p>)}</details> : null}</div></section>;
     case "text": return <section className="rise-b"><div className="rise-col">{block.heading ? <h2>{block.heading}</h2> : null}{block.paragraphs.flatMap(text=>sentenceGroups(String(text))).map((p,i)=><p key={i}>{p}</p>)}</div></section>;
-    case "twoColumn": return <section className="rise-b"><div className="rise-col rise-two">{block.columns.map((c, i) => <div key={i}><Hd>{c.heading}</Hd><p>{c.text}</p></div>)}</div></section>;
+    case "twoColumn": return <section className="rise-b"><div className="rise-col rise-two">{block.columns.map((c, i) => <div key={i}><h3>{c.heading}</h3><p>{c.text}</p></div>)}</div></section>;
     case "image": return <figure className="rise-b rise-img"><Image src={block.image.src} alt={block.image.alt} width={1536} height={1024} sizes="(max-width: 1100px) 100vw, 1100px" />{block.caption ? <figcaption>{block.caption}</figcaption> : null}</figure>;
     case "statement": return <section className="rise-b"><div className="rise-col rise-statement"><span /><p>{block.text}</p></div></section>;
     case "note": return <section className="rise-b"><div className="rise-col"><div className="rise-note"><p><strong>{block.lead}</strong> {block.text}</p></div></div></section>;
-    case "numbered": return <section className="rise-b"><div className="rise-col"><Hd>{block.heading}</Hd><ol className="rise-num">{block.items.map((t, i) => <li key={i}>{t}</li>)}</ol></div></section>;
-    case "useAtWork": return <section className="rise-b"><div className="rise-col"><div className="rise-work"><p className="rise-label">Use this at work</p><Hd>{block.step ? `${block.tool}: ${block.step}` : block.tool}</Hd><p>{block.text}</p><div className="rise-work-links"><Link className="rise-pill" href={block.href}>Open {block.step ?? block.tool}</Link>{block.also?.map(a => <Link key={a.href} className="rise-work-also" href={a.href}>{a.label}</Link>)}</div></div></div></section>;
+    case "numbered": return <section className="rise-b"><div className="rise-col"><h3>{block.heading}</h3><ol className="rise-num">{block.items.map((t, i) => <li key={i}>{t}</li>)}</ol></div></section>;
+    case "useAtWork": return <section className="rise-b"><div className="rise-col"><div className="rise-work"><p className="rise-label">Use this at work</p><h3>{block.step ? `${block.tool}: ${block.step}` : block.tool}</h3><p>{block.text}</p><div className="rise-work-links"><Link className="rise-pill" href={block.href}>Open {block.step ?? block.tool}</Link>{block.also?.map(a => <Link key={a.href} className="rise-work-also" href={a.href}>{a.label}</Link>)}</div></div></div></section>;
     case "quote": return <section className="rise-b"><div className="rise-col"><blockquote className="rise-quote"><p>“{block.text}”</p><footer>{block.who}</footer></blockquote></div></section>;
     case "accordion": return <Accordion block={block} id={id} />;
     case "tabs": return <Tabs block={block} id={id} />;
@@ -218,16 +205,16 @@ function Block({ block, id }: { block: RiseBlock; id: string }) {
 
 function Accordion({ block, id }: { block: Extract<RiseBlock, { kind: "accordion" }>; id: string }) {
   const [open, setOpen] = useState<number | null>(null);
-  return <section className="rise-b"><div className="rise-col"><Hd>{block.heading}</Hd>{block.intro ? <p>{block.intro}</p> : null}
+  return <section className="rise-b"><div className="rise-col"><h3>{block.heading}</h3>{block.intro ? <p>{block.intro}</p> : null}
     <div className="rise-card">{block.items.map((item, i) => <div className="rise-acc" key={i}>
-      <Hd sub><button type="button" aria-expanded={open === i} aria-controls={`${id}-a${i}`} onClick={() => setOpen(open === i ? null : i)}><span>{item.title}</span><span className="rise-pm" aria-hidden="true">{open === i ? "–" : "+"}</span></button></Hd>
+      <h4><button type="button" aria-expanded={open === i} aria-controls={`${id}-a${i}`} onClick={() => setOpen(open === i ? null : i)}><span>{item.title}</span><span className="rise-pm" aria-hidden="true">{open === i ? "–" : "+"}</span></button></h4>
       <div id={`${id}-a${i}`} className="rise-acc-body" hidden={open !== i}><p>{item.body}</p></div>
     </div>)}</div></div></section>;
 }
 
 function Tabs({ block, id }: { block: Extract<RiseBlock, { kind: "tabs" }>; id: string }) {
   const [on, setOn] = useState(0);
-  return <section className="rise-b"><div className="rise-col"><Hd>{block.heading}</Hd>{block.intro ? <p>{block.intro}</p> : null}
+  return <section className="rise-b"><div className="rise-col"><h3>{block.heading}</h3>{block.intro ? <p>{block.intro}</p> : null}
     <div className="rise-card"><div className="rise-tabs" role="tablist" aria-label={block.heading}>{block.items.map((t, i) => <button key={i} type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={on === i} tabIndex={on === i ? 0 : -1} onClick={() => setOn(i)}
       onKeyDown={e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = (on + (e.key === "ArrowRight" ? 1 : block.items.length - 1)) % block.items.length; setOn(n); document.getElementById(`${id}-t${n}`)?.focus(); } }}>{t.label}</button>)}</div>
       {block.items.map((t, i) => <div key={i} role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} hidden={on !== i} className="rise-tabpanel"><p>{t.body}</p></div>)}
@@ -236,7 +223,7 @@ function Tabs({ block, id }: { block: Extract<RiseBlock, { kind: "tabs" }>; id: 
 
 function Flashcards({ block }: { block: Extract<RiseBlock, { kind: "flashcards" }> }) {
   const [turned, setTurned] = useState<number[]>([]);
-  return <section className="rise-b rise-band"><div className="rise-col"><Hd>{block.heading}</Hd>{block.intro ? <p>{block.intro}</p> : null}
+  return <section className="rise-b rise-band"><div className="rise-col"><h3>{block.heading}</h3>{block.intro ? <p>{block.intro}</p> : null}
     <div className="rise-flash">{block.cards.map((c, i) => { const t = turned.includes(i); return <button key={i} type="button" className={`rise-fc${t ? " is-turned" : ""}`} aria-pressed={t} onClick={() => setTurned(t ? turned.filter(x => x !== i) : [...turned, i])}>
       <span className="rise-fc-in"><span className="rise-fc-front">{c.front}<small>Turn over</small></span><span className="rise-fc-back">{c.back}</span></span>
       <span className="sr-only">{t ? c.back : ""}</span>
@@ -248,8 +235,8 @@ function Process({ block }: { block: Extract<RiseBlock, { kind: "process" }> }) 
   const s = block.steps[step];
   return <section className="rise-b rise-band"><div className="rise-proc">
     <div className="rise-card rise-proc-card" aria-live="polite">
-      {step < 0 ? <><Hd>{block.title}</Hd><p>{block.intro}</p><button type="button" className="rise-pill" onClick={() => setStep(0)}>Start</button></>
-        : <><p className="rise-label">Step {step + 1} of {block.steps.length}</p><Hd>{s.title}</Hd><p>{s.body}</p>
+      {step < 0 ? <><h3>{block.title}</h3><p>{block.intro}</p><button type="button" className="rise-pill" onClick={() => setStep(0)}>Start</button></>
+        : <><p className="rise-label">Step {step + 1} of {block.steps.length}</p><h3>{s.title}</h3><p>{s.body}</p>
           <div className="rise-dots" aria-hidden="true">{block.steps.map((_, i) => <i key={i} className={i === step ? "is-on" : undefined} />)}</div>
           {step === block.steps.length - 1 ? <button type="button" className="rise-pill" onClick={() => setStep(-1)}>Start again</button> : null}</>}
     </div>
@@ -267,7 +254,7 @@ function Sorting({ block }: { block: Extract<RiseBlock, { kind: "sorting" }> }) 
     if (block.items[k].category === c) { const n = [...counts]; n[c]++; setCounts(n); setK(k + 1); setMsg("That fits."); }
     else setMsg(`Not quite. Think again about where “${block.items[k].text}” belongs.`);
   };
-  return <section className="rise-b rise-band"><div className="rise-col rise-sort"><Hd>{block.heading}</Hd><p>{block.intro}</p>
+  return <section className="rise-b rise-band"><div className="rise-col rise-sort"><h3>{block.heading}</h3><p>{block.intro}</p>
     <div className="rise-card rise-sort-card">{finished ? block.done : block.items[k].text}</div>
     <div className="rise-bins">{block.categories.map((c, i) => <button key={i} type="button" className="rise-bin" disabled={finished} onClick={() => place(i)}>{c}<small>{counts[i]} placed</small></button>)}</div>
     <p className="rise-sort-msg" aria-live="polite">{finished ? <button type="button" className="rise-pill" onClick={() => { setK(0); setCounts(block.categories.map(() => 0)); setMsg(""); }}>Sort again</button> : msg}</p>
@@ -281,9 +268,9 @@ function Scenario({ block }: { block: Extract<RiseBlock, { kind: "scenario" }> }
     <div className={`rise-card rise-scen-card${block.character ? " has-character" : ""}`}>
       {block.character ? <figure className="rise-scen-person"><Image src={block.character.src} alt={block.character.alt} width={600} height={1066} sizes="180px" /><figcaption>{block.character.role}</figcaption></figure> : null}
       <div className="rise-scen-text" aria-live="polite">
-      {stage === "setup" ? <><Hd>{block.title}</Hd><p>{block.setup}</p>{block.lines?.length ? <ol className="rise-lines">{block.lines.map((line, i) => <li key={i}><Image src={`/images/cast/C${line.cast}.webp`} alt="" width={600} height={1066} sizes="44px" className="rise-line-face" /><div><p className="rise-line-role">{line.role}</p><p className="rise-line-text">“{line.text}”</p>{line.audio ? <LineAudio src={line.audio} label={`Hear the ${line.role.toLowerCase()}`} /> : null}</div></li>)}</ol> : null}<button type="button" className="rise-pill" onClick={() => setStage("ask")}>Continue</button></>
-        : stage === "ask" ? <><Hd>{block.question}</Hd><div className="rise-opts">{block.options.map((o, i) => <button key={i} type="button" onClick={() => setStage(i)}>{o.text}</button>)}</div></>
-        : <><Hd>{block.options[stage].best ? "That’s the one" : "Think about it"}</Hd><p>{block.options[stage].feedback}</p><button type="button" className="rise-pill" onClick={() => setStage(block.options[stage].best ? "setup" : "ask")}>{block.options[stage].best ? "Play again" : "Try again"}</button></>}
+      {stage === "setup" ? <><h3>{block.title}</h3><p>{block.setup}</p>{block.lines?.length ? <ol className="rise-lines">{block.lines.map((line, i) => <li key={i}><Image src={`/images/cast/C${line.cast}.webp`} alt="" width={600} height={1066} sizes="44px" className="rise-line-face" /><div><p className="rise-line-role">{line.role}</p><p className="rise-line-text">“{line.text}”</p>{line.audio ? <LineAudio src={line.audio} label={`Hear the ${line.role.toLowerCase()}`} /> : null}</div></li>)}</ol> : null}<button type="button" className="rise-pill" onClick={() => setStage("ask")}>Continue</button></>
+        : stage === "ask" ? <><h3>{block.question}</h3><div className="rise-opts">{block.options.map((o, i) => <button key={i} type="button" onClick={() => setStage(i)}>{o.text}</button>)}</div></>
+        : <><h3>{block.options[stage].best ? "That’s the one" : "Think about it"}</h3><p>{block.options[stage].feedback}</p><button type="button" className="rise-pill" onClick={() => setStage(block.options[stage].best ? "setup" : "ask")}>{block.options[stage].best ? "Play again" : "Try again"}</button></>}
       </div>
     </div>
   </section>;
