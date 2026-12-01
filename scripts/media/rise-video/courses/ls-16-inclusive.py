@@ -1,6 +1,6 @@
 course(
  slug='inclusive', short='Inclusive leadership', title='Inclusive leadership and equity',
- cover='/images/covers/title-cards/ls-16-inclusive.png', cover_alt='Inclusive leadership and equity',
+ cover='/images/covers/generated/ls-16-inclusive.jpg', cover_alt='Five people talk around a table in a wood-paneled room whose window looks out on a grain elevator and snowy fields.',
  summary='How everyday habits decide who belongs and who has influence, why warmth alone is not enough, and what anyone can do in the next meeting.',
  place="On the curriculum's scale, this style most directly advances equity. It is how fairness is experienced day to day, and it needs fair structures beside it.",
  outcomes=['Describe inclusive leadership as daily practice.', 'Tell being invited apart from being able to take part and to influence the result.',
