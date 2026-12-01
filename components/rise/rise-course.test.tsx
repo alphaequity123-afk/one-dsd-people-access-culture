@@ -57,4 +57,19 @@ describe("Rise courses render", () => {
       expect(withWork.length).toBeGreaterThanOrEqual(5);
     });
   }
+  it("no lesson skips a heading level (MN accessible document guide)", () => {
+    const skips: string[] = [];
+    for (const id of ["dc-s3-equity-vs-equality", "dhs-equity-analysis-toolkit", "ls-02-laissez-faire"]) {
+      const course = riseCourse(id);
+      if (!course) continue;
+      for (const lesson of riseLessons(course)) {
+        const page = document.createElement("div");
+        page.innerHTML = renderToStaticMarkup(<RiseLessonView course={course} lessonId={lesson.id} />);
+        const levels = Array.from(page.querySelectorAll(".rise-main h1, .rise-main h2, .rise-main h3, .rise-main h4")).map(h => Number(h.tagName[1]));
+        levels.forEach((level, i) => { if (i && level > levels[i - 1] + 1) skips.push(`${lesson.id}: h${levels[i - 1]} to h${level}`); });
+      }
+    }
+    expect(skips).toEqual([]);
+  });
 });
+
