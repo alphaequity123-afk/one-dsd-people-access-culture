@@ -37,7 +37,7 @@ describe('accessible resource exports',()=>{
  it('gives Word a title, language, subject, and table header rows',async()=>{
   const bytes=await renderDocx(document);keep('sample.docx',bytes);const zip=await JSZip.loadAsync(bytes);
   const xml=await zip.file('word/document.xml')!.async('string'); const styles=await zip.file('word/styles.xml')!.async('string');const core=await zip.file('docProps/core.xml')!.async('string');
-  expect(xml).toContain('w:val="Title"'); expect(styles).toContain('en-US');expect(core).toContain('<dc:subject>');
+  expect(xml).toContain('w:val="Heading1"'); // MN Accessible Document Reference Guide: the title is Heading 1 expect(styles).toContain('en-US');expect(core).toContain('<dc:subject>');
   expect((xml.match(/<w:tbl>/g)||[]).length).toBe((xml.match(/<w:tblHeader/g)||[]).length);
  });
  it('gives Excel visible sheet titles and named tables with headers',async()=>{

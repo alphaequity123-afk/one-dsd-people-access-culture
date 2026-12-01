@@ -8,11 +8,13 @@ import type { Block, Lesson } from "@/lib/content/courses/source-types";
 import { lessonImageOverrides } from "@/lib/content/courses/lesson-image-overrides";
 import { duplicateLessonImageKeys } from "@/lib/content/courses/lesson-image-repeat-suppression";
 import { FocusedSections } from "./focused-sections";
+import { splitLongParagraphsHtml } from "@/lib/text/paragraphs";
 
 type State={schemaVersion:1;fields:Record<string,string>;submitted:Record<string,boolean>;completed:boolean};
 const blank=():State=>({schemaVersion:1,fields:{},submitted:{},completed:false});
 function validState(value:unknown):value is State { if(!value||typeof value!=="object"||Array.isArray(value))return false; const state=value as State;return state.schemaVersion===1&&typeof state.completed==="boolean"&&!!state.fields&&typeof state.fields==="object"&&!Array.isArray(state.fields)&&!!state.submitted&&typeof state.submitted==="object"&&!Array.isArray(state.submitted)&&Object.values(state.fields).every(item=>typeof item==="string")&&Object.values(state.submitted).every(item=>typeof item==="boolean"); }
-function Rich({text}:{text:string}) {return <div className="course-rich" dangerouslySetInnerHTML={{__html:text}}/>;}
+/** Lesson text as written; a paragraph of more than about 110 words is set as paragraphs of whole sentences. */
+function Rich({text}:{text:string}) {const long=!/<(?:p|ul|ol|h[1-6]|div|table|blockquote|figure|section|details)\b/i.test(text)&&text.replace(/<[^>]+>/g,"").length>700;return <div className="course-rich" dangerouslySetInnerHTML={{__html:splitLongParagraphsHtml(long?`<p>${text}</p>`:text)}}/>;}
 /** Authored blocks that close a lesson; they join the "Finish this lesson" tabs instead of standing as sections of their own. */
 const CLOSING_BLOCK_HEADINGS=/^(continue your learning|put this lesson into practice|put this lesson to work)$/i;
 export function CourseLesson({courseId,lesson,objectives,previous,next,companion,courseOverviewHref}:{courseId:string;lesson:Lesson;objectives:string[];previous?:string;next?:string;companion?:ReactNode;courseOverviewHref?:string}) {
