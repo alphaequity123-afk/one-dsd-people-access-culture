@@ -18,8 +18,8 @@ export const lsInclusive: RiseCourse = {
   "It is written for people who lead and for people who are led. It describes a style and the situations it creates. It does not ask you to label or diagnose anyone, and nothing here asks you to describe a personal experience."
  ],
  "cover": {
-  "src": "/images/covers/title-cards/ls-16-inclusive.png",
-  "alt": "Inclusive leadership and equity"
+  "src": "/images/covers/generated/ls-16-inclusive.jpg",
+  "alt": "Five people talk around a table in a wood-paneled room whose window looks out on a grain elevator and snowy fields."
  },
  "outcomes": [
   "Describe inclusive leadership as daily practice.",

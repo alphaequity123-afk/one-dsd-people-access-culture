@@ -38,10 +38,10 @@ describe("owner rule: photos match the course and are not repeated (December 1, 
     }
   });
 
-  it("leadership style courses that shared a photo now show their own title card", () => {
+  it("leadership style courses that shared a photo now show their own cover", () => {
     for (const id of ["ls-14-ethical", "ls-15-transformative", "ls-16-inclusive", "wsc-01-what-this-framework-is"]) {
       const course = riseCourse(id);
-      expect(course?.cover.src, id).toBe(`/images/covers/title-cards/${id}.png`);
+      expect([`/images/covers/title-cards/${id}.png`, `/images/covers/generated/${id}.jpg`], id).toContain(course?.cover.src);
       expect(existsSync(publicFile(course!.cover.src))).toBe(true);
     }
   });

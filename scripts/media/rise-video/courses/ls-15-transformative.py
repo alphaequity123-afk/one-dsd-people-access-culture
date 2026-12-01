@@ -1,6 +1,6 @@
 course(
  slug='transformative', short='Transformative leadership', title='Transformative leadership and equity',
- cover='/images/covers/title-cards/ls-15-transformative.png', cover_alt='Transformative leadership and equity',
+ cover='/images/covers/generated/ls-15-transformative.jpg', cover_alt='A young woman in a hijab stands to speak at a community meeting in a wood-paneled hall as seated older residents listen.',
  summary='How leaders change the rules and systems that produce unequal results, and how to do it so the people who must carry it out are equipped, not blamed.',
  place="On the curriculum's scale, this style most directly advances equity. It changes systems. It works when people are given the tools to carry the change.",
  outcomes=['Describe transformative leadership and how it differs from transformational leadership.', 'Explain the move from awareness to changing how a system works.',
