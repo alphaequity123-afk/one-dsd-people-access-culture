@@ -52,7 +52,11 @@ export function AnswerBody({ text, turn }: { text: string; turn: number }) {
 /** Plays an answer in Kelly's voice from the program's read-aloud service, one clip after another. */
 async function readAloud(text: string, signal: AbortSignal, onAudio: (audio: HTMLAudioElement) => void) {
   const spoken = text.replace(/\s*\[\d+(?:\s*[,;]\s*\d+)*\]/g, "").replace(/[*_#`>]/g, "").replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").trim().slice(0, 10_000);
-  const reply = await fetch("/api/ask/speak", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: spoken }), signal });
+  const request = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: spoken }), signal };
+  let reply = await fetch("/api/ask/speak", request);
+  // Where the front door has no voice key of its own (the Railway sites), this program's own voice route reads the
+  // answer in the same Kelly voice.
+  if (!reply.ok && !signal.aborted) reply = await fetch("/api/ask/voice", request);
   if (!reply.ok || !reply.body) throw new Error("voice unavailable");
   const reader = reply.body.getReader(), decoder = new TextDecoder();
   let pending = "";
@@ -61,10 +65,11 @@ async function readAloud(text: string, signal: AbortSignal, onAudio: (audio: HTM
     if (done || signal.aborted) break;
     pending += decoder.decode(value, { stream: true });
     let at: number;
-    while ((at = pending.indexOf("\n\n")) >= 0) {
-      const line = pending.slice(0, at).split("\n").find(l => l.startsWith("data:")); pending = pending.slice(at + 2);
-      if (!line) continue;
-      const packet = JSON.parse(line.slice(5));
+    // One packet per line: "data: {...}" from the front door's voice route, plain "{...}" from this program's.
+    while ((at = pending.indexOf("\n")) >= 0) {
+      const line = pending.slice(0, at).replace(/^data:\s*/, "").trim(); pending = pending.slice(at + 1);
+      if (!line.startsWith("{")) continue;
+      const packet = JSON.parse(line);
       if (packet.error) throw new Error("voice could not finish");
       if (!packet.audio) continue;
       const bytes = Uint8Array.from(atob(packet.audio), c => c.charCodeAt(0));
