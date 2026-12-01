@@ -1,0 +1,31 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const sameOrigin = vi.fn(() => true);
+const configured = vi.fn(() => ({ endpoint: "https://x.modal.run/speech", key: "k", secret: "s" }) as { endpoint: string; key: string; secret: string } | null);
+const speak = vi.fn(async () => new ReadableStream<Uint8Array>({ start(c) { c.enqueue(new TextEncoder().encode("{\"done\":true}\n")); c.close(); } }));
+vi.mock("@/lib/auth/mutation", () => ({ isSameOriginMutation: () => sameOrigin() }));
+vi.mock("@/lib/security/rate-limit", () => ({ consumeRequestLimit: async () => ({ allowed: true }) }));
+vi.mock("@/lib/intelligence/clone/voice", () => ({ reserveVoice: async () => true }));
+vi.mock("@/lib/intelligence/clone/hosted-voice", () => ({ hostedVoiceConfiguration: () => configured(), requestHostedVoice: () => speak() }));
+
+const post = async (body: unknown) => {
+  const { POST } = await import("./route");
+  return POST(new Request("https://culture.example/api/ask/read-aloud", { method: "POST", headers: { "content-type": "application/json", origin: "https://front.example" }, body: JSON.stringify(body) }) as never);
+};
+
+describe("read-aloud for front doors without a voice key", () => {
+  beforeEach(() => { sameOrigin.mockReturnValue(true); configured.mockReturnValue({ endpoint: "https://x.modal.run/speech", key: "k", secret: "s" }); });
+  it("streams the voice for an allowed page, without needing the clone agents", async () => {
+    const response = await post({ text: "Hello there." });
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe("{\"done\":true}\n");
+  });
+  it("refuses another site and an empty answer, and says so when no voice is set up", async () => {
+    sameOrigin.mockReturnValue(false);
+    expect((await post({ text: "Hi" })).status).toBe(403);
+    sameOrigin.mockReturnValue(true);
+    expect((await post({ text: "  " })).status).toBe(400);
+    configured.mockReturnValue(null);
+    expect((await post({ text: "Hi" })).status).toBe(503);
+  });
+});
