@@ -29,6 +29,7 @@
 .page-ask-sources summary { cursor: pointer; color: var(--calm-muted, #43566a); }
 .page-ask-sources ol { margin: .5rem 0 0; padding-left: 1.5rem; }
 .page-ask-sources li { margin: .25rem 0; }
+.page-ask-web { color: var(--calm-muted, #43566a); font-size: .875em; }
 .page-ask-sources li:target { background: var(--calm-accent-soft, #e5edf6); }
 @media (max-width: 640px) { .page-ask { padding: 1rem; } .page-ask-you { max-width: 100%; } }
 @media print { .page-ask { display: none; } }
