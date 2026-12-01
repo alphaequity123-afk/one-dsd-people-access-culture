@@ -1,6 +1,6 @@
 course(
  slug='ethical', short='Ethical leadership', title='Ethical leadership and equity',
- cover='/images/covers/title-cards/ls-14-ethical.png', cover_alt='Ethical leadership and equity',
+ cover='/images/covers/generated/ls-14-ethical.jpg', cover_alt='A man in a blazer listens as an older woman in the seated audience speaks into a microphone at a community meeting in a library.',
  summary='How clear values applied to everyone build trust, why treating everyone identically is not always fair, and how to hear hard feedback without taking it as an accusation.',
  place="On the curriculum's scale, this style is a strong foundation, used with care. It gives fairness a backbone, and it needs to look at results as well as intentions.",
  outcomes=['Describe ethical leadership in plain terms.', 'Explain why consistent accountability protects people with the least power.',

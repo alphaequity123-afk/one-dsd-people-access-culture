@@ -223,7 +223,7 @@ export function withoutRepeatedLessonPhotos(packs: CoursePack[]): CoursePack[] {
             if (block.type !== "image") return [block];
             if (block.src === originalCover) {
               if (!corrected) return [block];
-              if (corrected.src.startsWith("/images/covers/title-cards/")) return withheld(block);
+              if (corrected.src.startsWith("/images/covers/title-cards/") || corrected.src.startsWith("/images/covers/generated/")) return withheld(block);
               return [{ ...block, src: corrected.src, alt: corrected.alt }];
             }
             const belongsToRecoveredCourse = /^\/images\/course-[a-z0-9]+\//.test(block.src);

@@ -41,3 +41,4 @@ public/learning-media/rise/**/*.jpg !filter !diff !merge -text
 public/videos/introduction/* !filter !diff !merge -text
 public/images/cast/4k/*.webp !filter !diff !merge -text
 public/images/covers/title-cards/*.png !filter !diff !merge -text
+public/images/covers/generated/*.jpg !filter !diff !merge -text
