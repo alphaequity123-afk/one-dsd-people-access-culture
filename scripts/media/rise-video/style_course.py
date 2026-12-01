@@ -121,7 +121,7 @@ def build(course_id):
         'reviewed': '2026-11-28', 'intents': ['workplace_culture', 'access_barriers', 'next_actions'],
         'summary': c['summary'],
         'description': [c['place'], 'It is written for people who lead and for people who are led. It describes a style and the situations it creates. It does not ask you to label or diagnose anyone, and nothing here asks you to describe a personal experience.'],
-        'cover': {'src': f"/images/covers/{c['cover']}.webp", 'alt': c['cover_alt']},
+        'cover': {'src': c['cover'] if c['cover'].startswith('/') else f"/images/covers/{c['cover']}.webp", 'alt': c['cover_alt']},
         'outcomes': c['outcomes'],
         'sections': [{'title': 'The style', 'lessons': lessons[:2]}, {'title': 'Equity', 'lessons': lessons[2:3]},
                      {'title': 'Choosing well', 'lessons': lessons[3:]}],

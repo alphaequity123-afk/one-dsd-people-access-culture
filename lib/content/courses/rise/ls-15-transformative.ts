@@ -18,8 +18,8 @@ export const lsTransformative: RiseCourse = {
   "It is written for people who lead and for people who are led. It describes a style and the situations it creates. It does not ask you to label or diagnose anyone, and nothing here asks you to describe a personal experience."
  ],
  "cover": {
-  "src": "/images/covers/cq-cluster-frameworks-foundations.webp",
-  "alt": "Colleagues working together over notes at a shared table."
+  "src": "/images/covers/title-cards/ls-15-transformative.png",
+  "alt": "Transformative leadership and equity"
  },
  "outcomes": [
   "Describe transformative leadership and how it differs from transformational leadership.",

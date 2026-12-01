@@ -2,6 +2,14 @@
 // retain their teaching text and image caption as a text note. Published charts
 // remain available when the same evidence supports more than one course.
 export const duplicateLessonImageKeys = new Set<string>([
+  // Owner rule, December 1, 2026: photos withheld because they did not show the course's group (a desk with no
+  // people in the Somali brief) or were part of a pattern of Black people shown only in wheelchairs.
+  "somali-minnesota-brief|sm-structure|0",
+  "equity-inclusion-leadership-and-systems|ei-advanced|0",
+  "health-wellness-and-safety|hw-what-we-mean|0",
+  "employment-first-and-economic-inclusion|ef-what-first-means|0",
+  "accessibility-as-leadership-responsibility|a9-how-we-got-here|8",
+  "accessibility-as-leadership-responsibility|a9-four-doors|6",
   "job-design-and-the-posting|jd-lock|0",
   "employee-life-cycle-as-a-system|lc-min|0",
   "equity-inclusion-leadership-and-systems|ei-blend|0",

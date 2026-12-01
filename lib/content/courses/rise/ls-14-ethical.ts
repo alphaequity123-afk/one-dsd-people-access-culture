@@ -18,8 +18,8 @@ export const lsEthical: RiseCourse = {
   "It is written for people who lead and for people who are led. It describes a style and the situations it creates. It does not ask you to label or diagnose anyone, and nothing here asks you to describe a personal experience."
  ],
  "cover": {
-  "src": "/images/covers/cq-leading-multicultural-teams.webp",
-  "alt": "A team of colleagues working together around a table."
+  "src": "/images/covers/title-cards/ls-14-ethical.png",
+  "alt": "Ethical leadership and equity"
  },
  "outcomes": [
   "Describe ethical leadership in plain terms.",
