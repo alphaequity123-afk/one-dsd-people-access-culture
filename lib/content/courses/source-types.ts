@@ -99,7 +99,7 @@ export type SortItem = {
 };
 
 export type Block =
-  | { type: "image"; src: string; alt: string; caption?: string }
+  | { type: "image"; src: string; alt: string; caption?: string; withheld?: true }
   | {
       type: "video";
       src: string;

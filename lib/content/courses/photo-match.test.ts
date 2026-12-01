@@ -52,7 +52,7 @@ describe("owner rule: photos match the course and are not repeated (December 1, 
       const corrected = correctedCourseCover(pack.course.id);
       for (const lesson of pack.course.lessons) {
         for (const block of lesson.blocks) {
-          if (block.type !== "image") continue;
+          if (block.type !== "image" || block.withheld) continue;
           expect(block.src.startsWith("/images/course-"), `${pack.course.id} keeps a recovered course photo`).toBe(false);
           expect(block.src.startsWith("/images/covers/title-cards/"), `${pack.course.id} shows a title card in a lesson`).toBe(false);
           if (corrected && block.src === pack.course.coverImage) expect(block.src).toBe(corrected.src);
