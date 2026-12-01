@@ -9,6 +9,7 @@ import { hasReadyMedia, validCompleted, workbookText, type Curriculum, type Reso
 import './equity-decisions-curriculum.css';
 import { CourseMediaSlot } from './course-media-for-page';
 import { FeaturedMediaPanel, mediaLength } from './featured-media-panel';
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 const curriculum = data as unknown as Curriculum;
 const base = '/learn/equity-toolkit/curriculum';
@@ -130,7 +131,7 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
       </section>
       {lesson.resources && lesson.resources.length > 0 && <details className="course-more-item"><summary><h2>Resources for this part</h2></summary><ResourceList resources={lesson.resources}/></details>}
       <section aria-labelledby="transcript"><h2 id="transcript">Read the full lesson</h2>{lesson.sections.map(section => <section key={section.title}>
-        <h3>{section.title}</h3>{section.paragraphs.map((paragraph, number) => <p key={number}>{paragraph}</p>)}
+        <h3>{section.title}</h3>{section.paragraphs.flatMap(text=>sentenceGroups(String(text))).map((paragraph,number)=><p key={number}>{paragraph}</p>)}
       </section>)}</section>
       <details className="course-more-item"><summary><h2>Your next step</h2></summary>
         <button type="button" onClick={complete}>{completed.includes(lesson.id) ? 'Marked complete' : 'Mark this lesson complete'}</button>

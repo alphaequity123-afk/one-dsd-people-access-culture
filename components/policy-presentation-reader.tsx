@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import styles from "./policy-presentation-reader.module.css";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export type PolicySlide = { number: number; title: string; text: string[]; image: string };
 
@@ -26,6 +27,6 @@ export function PolicyPresentationReader({ slides }: { slides: PolicySlide[] }) 
       if (event.key === "Home") { event.preventDefault(); setIndex(0); }
       if (event.key === "End") { event.preventDefault(); setIndex(slides.length - 1); }
     }}><Image src={slide.image} alt={`Slide ${index + 1}: ${slide.title}. The slide text is available below.`} width={1600} height={900} unoptimized className={styles.image} /></div>
-    <details className={styles.transcript} key={slide.number}><summary>Read slide {index + 1} text</summary><div>{slide.text.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}</div></details>
+    <details className={styles.transcript} key={slide.number}><summary>Read slide {index + 1} text</summary><div>{slide.text.flatMap(text=>sentenceGroups(String(text))).map((paragraph,paragraphIndex)=><p key={paragraphIndex}>{paragraph}</p>)}</div></details>
   </section>;
 }
