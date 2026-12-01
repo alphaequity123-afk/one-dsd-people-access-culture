@@ -7,6 +7,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import InterculturalLessonVideo, { type LessonMedia } from './intercultural-lesson-video';
 import { CourseMediaSlot } from './course-media-for-page';
 import './intercultural-curriculum.css';
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 type Community = { id: string; title: string; href: string; standingTribalDeference: boolean; prompt: string; lesson: number };
 type Resource = { title: string; href: string; note?: string };
@@ -80,7 +81,7 @@ export default function InterculturalCurriculum({ lessonId, communities, resourc
       <InterculturalLessonVideo id={lesson.id} title={lesson.title} media={media} />
       <CourseMediaSlot />
       {downloads}
-      <section><h2>Read and reflect</h2>{lesson.sections.map((section, n) => <section key={`${n}-${section.title}`}><h3>{section.title}</h3>{section.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}</section>)}</section>
+      <section><h2>Read and reflect</h2>{lesson.sections.map((section, n) => <section key={`${n}-${section.title}`}><h3>{section.title}</h3>{section.paragraphs.flatMap(text=>sentenceGroups(String(text))).map((paragraph,i)=><p key={i}>{paragraph}</p>)}</section>)}</section>
       <section><h2>Try a decision</h2><fieldset><legend>{lesson.practice.question}</legend>{lesson.practice.options.map((option, n) => <label key={n}><input type="radio" name={`decision-${lesson.id}`} checked={answer === n} onChange={() => setAnswer(n)}/><span>{option.text}</span></label>)}</fieldset><div className="intercultural-feedback" aria-live="polite">{answer !== null && <><h3>Think it through</h3><p>{lesson.practice.options[answer].feedback}</p><p>You can choose another response and compare the reasoning.</p></>}</div></section>
       <section><h2>Bring it into your work</h2><p>{lesson.practice.reflection}</p><p>{lesson.practice.artifact}</p><label htmlFor="intercultural-note">Optional working note</label><textarea id="intercultural-note" rows={6} value={notes} onChange={e => setNotes(e.target.value)} aria-describedby="note-privacy"/><p id="note-privacy">This note is not sent or automatically saved. Download it if you want to keep a copy. Do not include names, case details or other private information.</p><button type="button" onClick={() => download(`Intercultural-part-${lesson.id}-notes.txt`, `${lesson.title}\n\n${lesson.practice.reflection}\n\n${notes}`)}>Download my note</button> <button type="button" onClick={() => download('Intercultural-working-notes.txt', companion(modules))}>Download working notes</button></section>
       <Communities items={communities.filter(item => item.lesson === Number(lesson.id))}/>

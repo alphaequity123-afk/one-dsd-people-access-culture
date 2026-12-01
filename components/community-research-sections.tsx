@@ -14,6 +14,7 @@ import type {
   ResearchSource,
 } from "@/lib/content/community-research-policy";
 import "./community-research-sections.css";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 function slug(value: string) {
   return value.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -34,7 +35,7 @@ function Story({ item }: { item: Pick<ResearchPerson, "body" | "keyFacts" | "con
   return <div className={item.photo ? "community-research-story" : undefined}>
     {item.photo ? <Photo photo={item.photo} /> : null}
     <div>
-      {item.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+      {item.body.flatMap(text=>sentenceGroups(String(text))).map((paragraph,index)=><p key={index}>{paragraph}</p>)}
       {item.keyFacts?.length ? <><p className="community-research-label">Key dates and facts</p><ul>{item.keyFacts.map((fact, index) => <li key={index}>{fact}</li>)}</ul></> : null}
       <div className="community-research-connect"><p className="community-research-label">Connect this to your work</p><p>{item.connectToWork}</p></div>
       <Sources sources={item.sources} />
@@ -78,7 +79,7 @@ function Routes({ routes }: { routes: ResearchRoute[] }) {
 
 function ContextBlock({ context }: { context: ResearchContext }) {
   return <Disclosure level={3} title={context.heading}>
-    {context.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+    {context.body.flatMap(text=>sentenceGroups(String(text))).map((paragraph,index)=><p key={index}>{paragraph}</p>)}
     <Sources sources={context.sources} />
   </Disclosure>;
 }
