@@ -6,6 +6,7 @@ import Link from "@/components/app-link";
 import { LearningAudio } from "@/components/learning-audio";
 import { CourseMediaSlot } from "@/components/course-media-for-page";
 import type { RiseBlock, RiseCourse, RiseLesson } from "@/lib/content/courses/rise/types";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 /* Progress stays in this browser only (owner rule: no one's learning activity is recorded). */
 const storageKey = (courseId: string) => `rise-progress:${courseId}`;
@@ -46,7 +47,7 @@ export function RiseCourseOverview({ course }: { course: RiseCourse }) {
     <video controls preload="metadata" poster={course.introVideo.poster} src={course.introVideo.src}>{course.introVideo.captions ? <track kind="captions" src={course.introVideo.captions} srcLang="en" label="English" default /> : null}</video>
   </figure> : null;
   const courseDetails = <>
-    {course.description.map((p, i) => <p key={i}>{p}</p>)}
+    {course.description.flatMap(text=>sentenceGroups(String(text))).map((p,i)=><p key={i}>{p}</p>)}
     <h2 className="rise-ov-h">By the end, you’ll be able to</h2>
     <ul className="rise-ov-outcomes">{course.outcomes.map((o, i) => <li key={i}>{o}</li>)}</ul>
   </>;
@@ -134,7 +135,7 @@ export function RiseLessonView({ course, lessonId }: { course: RiseCourse; lesso
       </div>
       {isVideoCourse ? null : <div className="rise-rule" />}
       {lesson.video ? <LessonVideo key={`video-${lesson.id}`} video={lesson.video} title={lesson.title} /> : null}
-      {!lesson.video && lesson.narration?.src ? <section className="rise-b"><div className="rise-col rise-audio"><p className="rise-label">Listen to this lesson</p><LearningAudio src={lesson.narration.src} title={`Listen to the lesson: ${lesson.title}`} /><details><summary>Read the narration</summary>{lesson.narration.script.split(/\n\n/).map((t, k) => <p key={k}>{t}</p>)}</details></div></section> : null}
+      {!lesson.video && lesson.narration?.src ? <section className="rise-b"><div className="rise-col rise-audio"><p className="rise-label">Listen to this lesson</p><LearningAudio src={lesson.narration.src} title={`Listen to the lesson: ${lesson.title}`} /><details><summary>Read the narration</summary>{lesson.narration.script.split(/\n\n/).flatMap(text=>sentenceGroups(String(text))).map((t,k)=><p key={k}>{t}</p>)}</details></div></section> : null}
       <LessonBlocks key={lesson.id} lesson={lesson.video ? afterVideo(lesson) : lesson} />
       {next
         ? <Link className="rise-next" href={lessonHref(course.id, next.id)} onClick={() => mark(lesson.id)}>{isVideoCourse ? "Next:" : `Lesson ${index + 2} –`} {next.title}<span className="rise-chev" aria-hidden="true" /></Link>
@@ -159,7 +160,7 @@ function LessonVideo({ video, title }: { video: NonNullable<RiseLesson["video"]>
       <track kind="captions" src={video.captions} srcLang="en" label="English" default />
       Your browser cannot play this video. The transcript below has every word.
     </video>
-    <details><summary>Read the transcript</summary>{video.transcript.map((line, i) => <p key={i}>{line}</p>)}</details>
+    <details><summary>Read the transcript</summary>{video.transcript.flatMap(text=>sentenceGroups(String(text))).map((line,i)=><p key={i}>{line}</p>)}</details>
   </figure></section>;
 }
 
@@ -193,8 +194,8 @@ function Hd({ sub, children }: { sub?: boolean; children: ReactNode }) {
 /* ---------- Blocks ---------- */
 function Block({ block, id }: { block: RiseBlock; id: string }) {
   switch (block.kind) {
-    case "audio": return <section className="rise-b"><div className="rise-col rise-audio"><p className="rise-label">{block.title}</p><LearningAudio src={block.src} title={block.title} />{block.transcript ? <details><summary>Read the words</summary>{block.transcript.split(/\n\n/).map((t, i) => <p key={i}>{t}</p>)}</details> : null}</div></section>;
-    case "text": return <section className="rise-b"><div className="rise-col">{block.heading ? <h2>{block.heading}</h2> : null}{block.paragraphs.map((p, i) => <p key={i}>{p}</p>)}</div></section>;
+    case "audio": return <section className="rise-b"><div className="rise-col rise-audio"><p className="rise-label">{block.title}</p><LearningAudio src={block.src} title={block.title} />{block.transcript ? <details><summary>Read the words</summary>{block.transcript.split(/\n\n/).flatMap(text=>sentenceGroups(String(text))).map((t,i)=><p key={i}>{t}</p>)}</details> : null}</div></section>;
+    case "text": return <section className="rise-b"><div className="rise-col">{block.heading ? <h2>{block.heading}</h2> : null}{block.paragraphs.flatMap(text=>sentenceGroups(String(text))).map((p,i)=><p key={i}>{p}</p>)}</div></section>;
     case "twoColumn": return <section className="rise-b"><div className="rise-col rise-two">{block.columns.map((c, i) => <div key={i}><Hd>{c.heading}</Hd><p>{c.text}</p></div>)}</div></section>;
     case "image": return <figure className="rise-b rise-img"><Image src={block.image.src} alt={block.image.alt} width={1536} height={1024} sizes="(max-width: 1100px) 100vw, 1100px" />{block.caption ? <figcaption>{block.caption}</figcaption> : null}</figure>;
     case "statement": return <section className="rise-b"><div className="rise-col rise-statement"><span /><p>{block.text}</p></div></section>;

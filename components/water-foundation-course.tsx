@@ -5,6 +5,7 @@ import Link, { SourceLink } from "@/components/app-link";
 import course from "@/lib/content/water-foundation-course.json";
 import { chapterAtTime, courseTime, WATER_FOUNDATION } from "@/lib/learning/water-foundation";
 import styles from "./water-foundation-course.module.css";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 const tabs = ["Overview", "Transcript", "Sources", "Continue learning"] as const;
 
@@ -71,7 +72,7 @@ export function WaterFoundationCourse() {
         <div className={styles.resources}>{course.learning_destinations.filter(item => ["/minnesota-communities/american", "/minnesota-communities/minnesota", "/minnesota-communities"].includes(item.url)).map(item => <Link key={item.url} href={item.url}>{item.title}</Link>)}</div>
         <p className={styles.note}>{course.case_note}</p>
       </>}
-      {index === 1 && <><h2>Course transcript</h2>{course.scenes.map(scene => <section className={styles.transcript} key={scene.id}><h3><button type="button" onClick={() => seek(scene.start)} aria-label={`Go to ${scene.title}`}>{courseTime(scene.start)} · {scene.title}</button></h3>{scene.narration.split("\n\n").map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}</section>)}</>}
+      {index === 1 && <><h2>Course transcript</h2>{course.scenes.map(scene => <section className={styles.transcript} key={scene.id}><h3><button type="button" onClick={() => seek(scene.start)} aria-label={`Go to ${scene.title}`}>{courseTime(scene.start)} · {scene.title}</button></h3>{scene.narration.split("\n\n").flatMap(text=>sentenceGroups(String(text))).map((paragraph,paragraphIndex)=><p key={paragraphIndex}>{paragraph}</p>)}</section>)}</>}
       {index === 2 && <><h2>Sources and context</h2><p>Dates and scope matter. Historical findings provide context; they are not presented as current DHS statistics.</p><ul className={styles.sourceList}>{course.sources.map(source => <li key={source.url}><h3><SourceLink original href={source.url}>{source.title}</SourceLink></h3><p className={styles.meta}>{source.date}</p><p>{source.scope}</p>{source.reading_note && <p>{source.reading_note}</p>}</li>)}</ul></>}
       {index === 3 && <><h2>Continue learning and put it into practice</h2><p>Use the briefs to prepare questions, then explore the tools and courses that match your responsibilities.</p>{[...new Set(course.learning_destinations.map(item => item.group))].map(group => <section key={group}><h3>{group}</h3><ul className={styles.sourceList}>{course.learning_destinations.filter(item => item.group === group).map(item => <li key={item.url}><Link href={item.url}>{item.title}</Link><p>{item.scope}</p></li>)}</ul></section>)}</>}
     </section>)}

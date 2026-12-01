@@ -19,6 +19,7 @@ import { ClTabs } from './cl-tabs';
 import { CourseMediaSlot } from './course-media-for-page';
 import { FeaturedMediaPanel, MediaQuickLinks, mediaLength } from './featured-media-panel';
 import './clas-curriculum.css';
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 const base = '/learn/clas/curriculum';
 const progressKey = 'one-dsd-clas-curriculum-progress-v1';
@@ -111,7 +112,7 @@ export default function ClasCurriculum({ lessonId, data, front, downloads }: Pro
       <section><h2>Your next step</h2><button type="button" onClick={complete}>{completed.includes(lesson.id) ? 'Marked complete' : 'Mark this lesson complete'}</button><p role="status">{storageMessage}</p><nav aria-label="Lesson sequence">{index > 0 && <SourceLink href={`${base}/${curriculum.modules[index - 1].id}`}>Previous: {curriculum.modules[index - 1].title}</SourceLink>}{index < curriculum.modules.length - 1 ? <SourceLink href={`${base}/${curriculum.modules[index + 1].id}`}>Next: {curriculum.modules[index + 1].title}</SourceLink> : <SourceLink href={base}>Return to the curriculum overview</SourceLink>}</nav></section>
       </> },
         { id: 'tab-full-lesson', label: 'Full lesson text', content: <>
-      <section aria-labelledby="transcript"><h2 id="transcript">Read the full lesson</h2>{lesson.sections.map(s => <section key={s.title}><h3>{s.title}</h3>{s.paragraphs.map((p, n) => <p key={n}>{p}</p>)}</section>)}</section>
+      <section aria-labelledby="transcript"><h2 id="transcript">Read the full lesson</h2>{lesson.sections.map(s => <section key={s.title}><h3>{s.title}</h3>{s.paragraphs.flatMap(text=>sentenceGroups(String(text))).map((p,n)=><p key={n}>{p}</p>)}</section>)}</section>
       </> },
         { id: 'tab-sources', label: 'Sources', content: <>
       <section><h2>Sources and further guidance</h2><ul><li><SourceLink href="https://thinkculturalhealth.hhs.gov/clas/standards" target="_blank" rel="noreferrer">HHS Office of Minority Health: National Culturally and Linguistically Appropriate Services Standards</SourceLink></li><li><SourceLink href="https://thinkculturalhealth.hhs.gov/assets/pdfs/EnhancedNationalCLASStandards_Revised_June2025.pdf" target="_blank" rel="noreferrer">HHS National Culturally and Linguistically Appropriate Services Standards (June 2025 PDF)</SourceLink></li><li><SourceLink href="https://mn.gov/dhs/assets/language-disability-assistance_tcm1053-646948.pdf" target="_blank" rel="noreferrer">Minnesota DHS language and disability assistance — published policy reference</SourceLink></li></ul><p>Use the current procedures applicable to your role and program when taking action.</p></section>
