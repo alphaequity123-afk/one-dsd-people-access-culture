@@ -4,6 +4,7 @@ import catalog from "./catalog.json";
 import { AVAILABLE_CATALOG_COURSE_IDS } from "./available-courses";
 import { REVIEWED_CATALOG_IMAGE_ALTS } from "./reviewed-image-alts";
 import { catalogDisplayLabel } from "./display-labels";
+import { PHOTO_MATCH_CORRECTIONS, correctedCourseCover } from "../../cover-overrides";
 
 /** One lesson as authored in a DEIA catalog spec file. Every catalog topic is a six-lesson course. */
 export type CatalogLesson = {
@@ -189,4 +190,49 @@ function lookupAlt(src: string): string {
   const alt = REVIEWED_CATALOG_IMAGE_ALTS[src] ?? IMAGE_ALTS[src];
   if (!alt) throw new Error(`DEIA catalog image ${src} is not in the image pool`);
   return alt;
+}
+
+/**
+ * Owner rule, December 1, 2026: a photo matches its course and the same photograph is not repeated across courses.
+ * A lesson that shows its course's cover follows any correction to that cover; when the cover became a title card,
+ * the lesson shows no photo. Other lesson photos come from a shared pool, so each is shown only at its first use in
+ * catalog order, and photos that belong to a recovered course (its own course folder) stay with that course. Where a
+ * photo is withheld, its caption stays in the lesson as a short statement so the teaching point is not lost.
+ */
+// Withheld everywhere in the catalog: part of a pattern of Black people shown only in wheelchairs.
+const WITHHELD_LESSON_PHOTOS = new Set(["/images/covers/catalog/other-P667.webp"]);
+
+export function withoutRepeatedLessonPhotos(packs: CoursePack[]): CoursePack[] {
+  // A photo that is some course's cover belongs to that course alone.
+  const coverOwner = new Map<string, string>();
+  for (const pack of packs) coverOwner.set(correctedCourseCover(pack.course.id)?.src ?? pack.course.coverImage, pack.course.id);
+  for (const [id, cover] of Object.entries(PHOTO_MATCH_CORRECTIONS)) coverOwner.set(cover.src, id);
+  const shown = new Set<string>();
+  return packs.map(pack => {
+    const originalCover = pack.course.coverImage;
+    const corrected = correctedCourseCover(pack.course.id);
+    const withheld = (block: Extract<Block, { type: "image" }>): Block[] => block.caption?.trim() ? [{ type: "statement", body: block.caption }] : [];
+    return {
+      ...pack,
+      course: {
+        ...pack.course,
+        lessons: pack.course.lessons.map(lesson => ({
+          ...lesson,
+          blocks: lesson.blocks.flatMap((block): Block[] => {
+            if (block.type !== "image") return [block];
+            if (block.src === originalCover) {
+              if (!corrected) return [block];
+              if (corrected.src.startsWith("/images/covers/title-cards/")) return withheld(block);
+              return [{ ...block, src: corrected.src, alt: corrected.alt }];
+            }
+            const belongsToRecoveredCourse = /^\/images\/course-[a-z0-9]+\//.test(block.src);
+            const coverOfAnotherCourse = (coverOwner.get(block.src) ?? pack.course.id) !== pack.course.id;
+            if (WITHHELD_LESSON_PHOTOS.has(block.src)) return withheld(block);
+            if (!belongsToRecoveredCourse && !coverOfAnotherCourse && !shown.has(block.src)) { shown.add(block.src); return [block]; }
+            return withheld(block);
+          }),
+        })),
+      },
+    };
+  });
 }

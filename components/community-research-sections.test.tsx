@@ -67,7 +67,8 @@ describe("CommunityResearchSections", () => {
     expect((html.match(/<details/g) ?? []).length).toBeGreaterThan(research.people.length + research.institutions.length);
     expect(html.match(/<summary>/g)?.length).toBe(html.match(/<details/g)?.length);
     const images = [...html.matchAll(/<img [^>]*>/g)].map(match => match[0]);
-    expect(images.length).toBe(research.people.filter(person => person.photo).length + 1);
+    // The pilot has no community lead photo: its street-march photo did not show the community (owner, Dec 1, 2026).
+    expect(images.length).toBe(research.people.filter(person => person.photo).length + (research.communityImage ? 1 : 0));
     for (const image of images) expect(image).toMatch(/alt="[^"]{10,}"/);
     expect(html.match(/<figcaption>/g)?.length).toBe(images.length);
     expect(html).toContain("Image source");

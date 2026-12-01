@@ -18,8 +18,8 @@ export const LEARNING_TILE_DEFAULTS = {
     summary: "Plan accessible sessions that give participants time to practice and apply what they learn.",
   },
   "lm-interpreter": {
-    imageSrc: "/images/covers/catalog/other-P801.webp",
-    imageAlt: "A county worker talks with a Karen man through an in-person interpreter seated beside him.",
+    imageSrc: "/images/courses/equity-vs-equality/l3-a.webp",
+    imageAlt: "A woman speaks while a man beside her listens and a staff member takes notes.",
     summary: "Prepare for conversations with a qualified interpreter and support clear, respectful communication.",
   },
 } as const satisfies Record<string, LearningTilePresentation>;
