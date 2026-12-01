@@ -9,7 +9,7 @@ const strings = z.array(text).max(500);
 const sourceLink = text.refine(value => value === "" || value === "#" || /^(?:\/(?!\/)|#[a-zA-Z0-9_-]|https:\/\/)/.test(value), "Use a local path or secure source address.");
 const list = <T extends z.ZodType>(item: T) => z.array(item).max(500);
 const block = z.discriminatedUnion("type", [
-  z.object({type:z.literal("image"),src:sourceLink,alt:text,caption:text.optional()}).strict(),
+  z.object({type:z.literal("image"),src:sourceLink,alt:text,caption:text.optional(),withheld:z.literal(true).optional()}).strict(),
   z.object({type:z.literal("text"),heading:text.optional(),body:text}).strict(),
   z.object({type:z.literal("statement"),body:text}).strict(),
   z.object({type:z.literal("quote"),text,cite:text.optional()}).strict(),
