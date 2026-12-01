@@ -63,6 +63,8 @@ describe("Ask about this page", () => {
     const library = screen.getByRole("link", { name: /Rondo history/ });
     expect(library.getAttribute("href")).toBe("https://front.example/r/rondo-history");
     const web = screen.getByRole("link", { name: /Rondo neighborhood/ });
+    expect(web.textContent).toBe("mnhs.org › Rondo neighborhood");
+    expect(web.parentElement?.textContent).toBe("mnhs.org › Rondo neighborhood (web)");
     expect(web.getAttribute("href")).toBe("https://www.mnhs.org/rondo");
     expect(web.getAttribute("target")).toBe("_blank");
     expect(screen.getByRole("button", { name: "What happened to Rondo's businesses?" })).toBeTruthy();

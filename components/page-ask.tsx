@@ -202,7 +202,7 @@ export function PageAsk() {
             {turn.followUps.map(f => <button type="button" key={f} onClick={() => { setQuestion(f); void submit(undefined, f); }}>{f}</button>)}
           </div> : null}
           {turn.citations.length ? <details className="page-ask-sources"><summary>Sources ({turn.citations.length})</summary><ol>
-            {turn.citations.map(c => <li key={c.n} id={`page-ask-source-${i}-${c.n}`} value={c.n}><a href={sourceHref(c)} {...(isWebSource(c) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</a></li>)}
+            {turn.citations.map(c => <li key={c.n} id={`page-ask-source-${i}-${c.n}`} value={c.n}><a href={sourceHref(c)} {...(isWebSource(c) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title.replace(/^Web:\s*/, "")}</a>{isWebSource(c) ? <span className="page-ask-web"> (web)</span> : null}</li>)}
           </ol></details> : null}
         </div>
       </article>)}
