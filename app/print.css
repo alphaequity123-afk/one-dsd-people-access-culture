@@ -40,12 +40,6 @@
   .print-only { display: block !important; }
 }
 @media screen { .print-only { display: none !important; } }
-/* "Save this page" (owner rule, 2026-12-01): a quiet row under the page's own content. */
-@media screen {
-  .page-copy { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin-top: 1.5rem; margin-bottom: .5rem; }
-  .page-copy .downloads-label { font-size: .9rem; font-weight: 600; }
-}
-
 /* Bold words in reading text are DHS navy (owner standard, 2026-12-01). Dark panels and buttons keep their own colors. */
 @media screen {
   main :is(p, li, dd, dt, td, th, blockquote, figcaption, label, summary) > :is(strong, b):not(:is(.pac-band, [class*="hero"], [class*="banner"], .button, .btn, button, footer, [class*="dark"], [class*="navy"]) *) { color: #003865; }
