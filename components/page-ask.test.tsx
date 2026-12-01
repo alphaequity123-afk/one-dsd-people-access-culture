@@ -113,13 +113,13 @@ describe("Ask about this page", () => {
 
   it("falls back to this program's voice route when the front door has no voice of its own", async () => {
     const fetchMock = vi.fn(async (url: string) => url === "/api/ask/speak" ? new Response(null, { status: 502 })
-      : url === "/api/ask/voice" ? new Response("{\"done\":true}\n") : stream([DONE]));
+      : url === "/api/ask/read-aloud" ? new Response("{\"done\":true}\n") : stream([DONE]));
     vi.stubGlobal("fetch", fetchMock);
     mount();
     fireEvent.change(screen.getByLabelText("Ask about this page", { selector: "textarea" }), { target: { value: "Why?" } });
     fireEvent.click(screen.getByRole("button", { name: "Send" }));
     fireEvent.click(await screen.findByRole("button", { name: "Read aloud" }));
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/ask/voice", expect.anything()));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/ask/read-aloud", expect.anything()));
     expect(screen.queryByText(/couldn.t be read aloud/i)).toBeNull();
   });
 

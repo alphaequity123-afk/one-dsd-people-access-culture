@@ -56,7 +56,7 @@ async function readAloud(text: string, signal: AbortSignal, onAudio: (audio: HTM
   let reply = await fetch("/api/ask/speak", request);
   // Where the front door has no voice key of its own (the Railway sites), this program's own voice route reads the
   // answer in the same Kelly voice.
-  if (!reply.ok && !signal.aborted) reply = await fetch("/api/ask/voice", request);
+  if (!reply.ok && !signal.aborted) reply = await fetch("/api/ask/read-aloud", request);
   if (!reply.ok || !reply.body) throw new Error("voice unavailable");
   const reader = reply.body.getReader(), decoder = new TextDecoder();
   let pending = "";
