@@ -86,6 +86,10 @@ html body main .rise.rise-toolkit-overview .rise-ov{padding-top:0!important}
 .rise-col{max-width:760px;margin:0 auto;padding:0 40px}
 .rise-b h2{font-size:1.75rem;font-weight:700;line-height:1.25;margin:0 0 .5em}
 .rise-b h3{font-size:1.3rem;font-weight:700;line-height:1.3;margin:0 0 .4em}
+/* A block heading promoted to Heading 2 (no section above it) keeps the Heading 3 look. */
+.rise-b h2.rise-h3{font-size:1.3rem;font-weight:700;line-height:1.3;margin:0 0 .4em}
+html body main .rise .rise-work h2.rise-h3{margin:0 0 8px}
+.rise-acc h3.rise-h4{margin:0}
 .rise-label{font-size:.6875rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rz-muted);margin:0 0 .6em}
 .rise-two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .rise-img img{display:block;width:100%;height:auto;max-height:620px;object-fit:cover}
