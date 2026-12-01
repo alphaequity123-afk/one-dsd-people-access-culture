@@ -64,17 +64,18 @@ async function fallbackFile(document: ResourceDocument, prefer: "html" | "txt" =
 type DownloadContext = { params: Promise<{ kind: string; id: string }> };
 
 /** HEAD and GET resolve exactly the same public, published document. */
-async function downloadRequest(request: NextRequest, { params }: DownloadContext): Promise<Response | { document: ResourceDocument; kind: string; format: AnyDownloadFormat }> {
+async function downloadRequest(request: NextRequest, { params }: DownloadContext): Promise<Response | { document: ResourceDocument; kind: string; format: AnyDownloadFormat | "json" }> {
   const { kind, id } = await params;
   if (REFERRAL_ONLY_COURSE_IDS.has(id) || RETIRED_RESOURCE_IDS.has(id)) return problem(410, "This material is no longer offered here. Use the staff support directory for referral guidance.");
   const format = request.nextUrl.searchParams.get("format") ?? "";
-  if (!isAnyDownloadFormat(format)) return problem(400, "Choose Word, Excel, PowerPoint, PDF, a web page, or plain text.");
+  // "json" is the laid-out document itself, so the agency front doors can print it with their own name.
+  if (format !== "json" && !isAnyDownloadFormat(format)) return problem(400, "Choose Word, Excel, PowerPoint, PDF, a web page, or plain text.");
   if (!isDownloadKind(kind)) return problem(404, "This resource is not available to download.");
 
   let document;
   try {
     const { resolveDownloadDocument } = await import("@/lib/downloads/resolve");
-    document = await resolveDownloadDocument(kind, id, await requestedContentScope());
+    document = await resolveDownloadDocument(kind, id, await requestedContentScope(request.nextUrl.searchParams.get("view") ?? undefined));
   } catch (error) {
     console.error("download_resolve_failed", { kind, format, ...renderErrorDetail(error) });
     return problem(503, "This resource could not be prepared for download.");
@@ -88,6 +89,7 @@ async function downloadRequest(request: NextRequest, { params }: DownloadContext
 export async function HEAD(request: NextRequest, context: DownloadContext) {
   const ready = await downloadRequest(request, context);
   if (ready instanceof Response) return new Response(null, { status: ready.status, headers: ready.headers });
+  if (ready.format === "json") return new Response(null, { status: 200, headers: { "content-type": "application/json", "cache-control": "no-store" } });
   const fileName = downloadFileName(ready.document.title, ready.format);
   return new Response(null, { status: 200, headers: {
     "content-type": downloadFormatDetails(ready.format).contentType,
@@ -102,6 +104,7 @@ export async function GET(request: NextRequest, context: DownloadContext) {
   const ready = await downloadRequest(request, context);
   if (ready instanceof Response) return ready;
   const { document, kind, format } = ready;
+  if (format === "json") return Response.json(document, { headers: { "cache-control": "no-store", "x-content-type-options": "nosniff" } });
 
   if (format === "html" || format === "txt") {
     try {

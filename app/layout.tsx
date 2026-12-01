@@ -16,9 +16,11 @@ import "./hybrid-reading.css";
 import "./unified-borrowed.css";
 import "./recovered-theme.css";
 import "./page-ask.css";
+import "./print.css";
 import { ArticleLayoutMarker, ArticleLayoutScript } from "@/components/article-layout-marker";
 import { InternalPage } from "@/components/internal-page";
 import { PageAsk } from "@/components/page-ask";
+import { PageCopy } from "@/components/save-this-page";
 import { OpenDetailsForHash } from "@/components/open-details-for-hash";
 import { CourseMediaForPage } from "@/components/course-media-for-page";
 import { PROGRAM } from "@/lib/constants";
@@ -134,6 +136,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <ChromeGate hideOnPrefixes={STANDALONE_PREFIXES} hideOnExact={["/"]}><DsdResourceActions canCreate={owner} /></ChromeGate>
             
             <InternalPage>{children}</InternalPage>
+            <ChromeGate hideOnPrefixes={STANDALONE_PREFIXES} hideOnExact={["/"]}><PageCopy /></ChromeGate>
             <ChromeGate hideOnPrefixes={STANDALONE_PREFIXES} hideOnExact={["/"]}><PageAsk /></ChromeGate>
             <ChromeGate hideOnPrefixes={STANDALONE_PREFIXES} hideOnExact={["/"]}><CourseMediaForPage /></ChromeGate>
             <OpenDetailsForHash />
