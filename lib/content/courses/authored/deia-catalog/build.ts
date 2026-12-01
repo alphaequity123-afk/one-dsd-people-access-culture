@@ -197,7 +197,7 @@ function lookupAlt(src: string): string {
  * A lesson that shows its course's cover follows any correction to that cover; when the cover became a title card,
  * the lesson shows no photo. Other lesson photos come from a shared pool, so each is shown only at its first use in
  * catalog order, and photos that belong to a recovered course (its own course folder) stay with that course. Where a
- * photo is withheld, its caption stays in the lesson as a short statement so the teaching point is not lost.
+ * photo is withheld, the lesson shows its caption as a short note so the teaching point is not lost.
  */
 // Withheld everywhere in the catalog: part of a pattern of Black people shown only in wheelchairs.
 const WITHHELD_LESSON_PHOTOS = new Set(["/images/covers/catalog/other-P667.webp"]);
@@ -211,7 +211,8 @@ export function withoutRepeatedLessonPhotos(packs: CoursePack[]): CoursePack[] {
   return packs.map(pack => {
     const originalCover = pack.course.coverImage;
     const corrected = correctedCourseCover(pack.course.id);
-    const withheld = (block: Extract<Block, { type: "image" }>): Block[] => block.caption?.trim() ? [{ type: "statement", body: block.caption }] : [];
+    // The block stays in place (reviewed wording and lesson positions depend on it); the lesson shows its caption only.
+    const withheld = (block: Extract<Block, { type: "image" }>): Block[] => [{ ...block, withheld: true }];
     return {
       ...pack,
       course: {
@@ -222,7 +223,7 @@ export function withoutRepeatedLessonPhotos(packs: CoursePack[]): CoursePack[] {
             if (block.type !== "image") return [block];
             if (block.src === originalCover) {
               if (!corrected) return [block];
-              if (corrected.src.startsWith("/images/covers/title-cards/")) return withheld(block);
+              if (corrected.src.startsWith("/images/covers/title-cards/") || corrected.src.startsWith("/images/covers/generated/")) return withheld(block);
               return [{ ...block, src: corrected.src, alt: corrected.alt }];
             }
             const belongsToRecoveredCourse = /^\/images\/course-[a-z0-9]+\//.test(block.src);

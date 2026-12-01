@@ -42,7 +42,7 @@ export const wscWhatThisFrameworkIs: RiseCourse = {
     "Some workplace routines feel so normal that nobody discusses their purpose any more. This series examines those routines, using the framework Tema Okun and Kenneth Jones developed from antiracism organizing, which names habits that can become ordinary in institutions shaped by racial hierarchy.",
     "This first course settles how the framework is used, because used carelessly it does harm. It is a source of questions about a process: who was invited, whose knowledge entered the record, who could question the result. It is not a test that reveals what a colleague believes. You will follow one ADSA and DSD team moving county visit requests from the phone to an online form, and finish with one question you can take to your own work.",
   ],
-  cover: { src: "/images/covers/title-cards/wsc-01-what-this-framework-is.png", alt: "What this framework is, and what it is not" },
+  cover: { src: "/images/covers/generated/wsc-01-what-this-framework-is.jpg", alt: "What this framework is, and what it is not" },
   outcomes: [
     "Say what the framework examines, and what it cannot establish on its own.",
     "Tell the difference between an observation about a process and an accusation about a person.",
