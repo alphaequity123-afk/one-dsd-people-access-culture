@@ -188,7 +188,9 @@ function Hd({ sub, children }: { sub?: boolean; children: ReactNode }) {
   const base = useContext(RiseLevel);
   const level = base + (sub ? 1 : 0);
   const Tag = `h${level}` as "h2" | "h3" | "h4";
-  return <Tag className={level !== (sub ? 4 : 3) ? (sub ? "rise-h4" : "rise-h3") : undefined}>{children}</Tag>;
+  const promoted = level !== (sub ? 4 : 3);
+  // Inline size and spacing so the promoted heading keeps exactly the look it had.
+  return <Tag className={promoted ? (sub ? "rise-h4" : "rise-h3") : undefined} style={promoted && !sub ? { fontSize: "1.3rem", lineHeight: 1.3, marginBottom: ".4em" } : undefined}>{children}</Tag>;
 }
 
 /* ---------- Blocks ---------- */
