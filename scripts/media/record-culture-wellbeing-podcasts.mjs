@@ -237,13 +237,43 @@ export function transcriptText(title, turns) {
   return [title, ...turns.map((turn) => `${VOICES[turn.speaker]}: ${clean(turn.text)}`)].join("\n\n") + "\n";
 }
 
+const FADE_IN_SECONDS = 0.015;
+const FADE_OUT_SECONDS = 0.025;
+const ONSET_LEVEL = 328; // about 0.01 of full scale in 16-bit samples
+const ONSET_SEARCH_SECONDS = 0.05;
+
+/**
+ * Soften a clip's edges so it doesn't click against the silent pauses. Voice clips can start at full
+ * level from nothing, which sounds like a tick at each change of speaker. The fade-in starts 1 ms
+ * before the clip's first sound (anything quieter before it is set to silence); the fade-out covers
+ * the clip's last 25 ms. Returns a new buffer of the same length.
+ */
+export function fadeClip(pcm) {
+  const out = Buffer.from(pcm);
+  const frames = Math.floor(out.length / BYTES_PER_FRAME);
+  const sample = (i) => out.readInt16LE(i * BYTES_PER_FRAME);
+  const set = (i, gain) => out.writeInt16LE(Math.round(sample(i) * gain), i * BYTES_PER_FRAME);
+  const raised = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
+  const search = Math.min(frames, Math.round(ONSET_SEARCH_SECONDS * SAMPLE_RATE));
+  let onset = 0;
+  while (onset < search && Math.abs(sample(onset)) <= ONSET_LEVEL) onset++;
+  if (onset === search) onset = 0;
+  onset = Math.max(0, onset - Math.round(0.001 * SAMPLE_RATE));
+  for (let i = 0; i < onset; i++) set(i, 0);
+  const fadeIn = Math.round(FADE_IN_SECONDS * SAMPLE_RATE);
+  for (let k = 0; k < fadeIn && onset + k < frames; k++) set(onset + k, raised(k / fadeIn));
+  const fadeOut = Math.min(frames, Math.round(FADE_OUT_SECONDS * SAMPLE_RATE));
+  for (let k = 0; k < fadeOut; k++) set(frames - fadeOut + k, raised((fadeOut - 1 - k) / fadeOut));
+  return out;
+}
+
 /** Lay the clips end to end with short pauses and return the episode PCM and each turn's times. */
 export function assemble(clips) {
   const silence = (seconds) => Buffer.alloc(Math.round(seconds * SAMPLE_RATE) * BYTES_PER_FRAME);
   const parts = [silence(LEAD_SECONDS)];
   const timings = [];
   let frames = Math.round(LEAD_SECONDS * SAMPLE_RATE);
-  clips.forEach((pcm, i) => {
+  clips.map(fadeClip).forEach((pcm, i) => {
     if (i) { parts.push(silence(PAUSE_SECONDS)); frames += Math.round(PAUSE_SECONDS * SAMPLE_RATE); }
     const start = frames / SAMPLE_RATE;
     parts.push(pcm);

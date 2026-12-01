@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import {
   COURSES, captions, checkService, loadScript, readSpeech, readWav, recordLine, register, requestParts,
-  voiceConfiguration, wavFile, writeEpisode,
+  voiceConfiguration, wavFile, writeEpisode, fadeClip, assemble,
 } from "./record-culture-wellbeing-podcasts.mjs";
 
 const repo = process.cwd();
@@ -22,6 +22,24 @@ try {
   for (const id of COURSES) {
     const { script } = loadScript(root, id);
     for (const turn of script.turns) assert.ok(requestParts(turn.text).length >= 1);
+  }
+
+  // Clip edges: a clip that starts at full level fades in from silence and fades out at its end,
+  // so no speaker change clicks. Length is unchanged.
+  {
+    const frames = 24_000;
+    const loud = Buffer.alloc(frames * 2);
+    for (let i = 0; i < frames; i++) loud.writeInt16LE(Math.round(9000 * Math.sin(i / 3)), i * 2);
+    const faded = fadeClip(loud);
+    assert.equal(faded.length, loud.length);
+    assert.equal(faded.readInt16LE(0), 0);
+    assert.equal(faded.readInt16LE((frames - 1) * 2), 0);
+    let jump = 0;
+    for (let i = 1; i < 120; i++) jump = Math.max(jump, Math.abs(faded.readInt16LE(i * 2) - faded.readInt16LE((i - 1) * 2)));
+    assert.ok(jump < 2000, `fade-in still jumps by ${jump}`);
+    assert.equal(faded.readInt16LE(12_000 * 2), loud.readInt16LE(12_000 * 2));
+    const { timings } = assemble([loud, loud]);
+    assert.ok(Math.abs(timings[1].start - timings[0].end - 0.45) < 1e-9);
   }
 
   // Credentials: missing values and wrong addresses are refused before any request.
