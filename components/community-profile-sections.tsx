@@ -4,6 +4,7 @@ import Link from "@/components/app-link";
 import type { CommunityBusiness, CommunityProfile } from "@/lib/content/community-profile";
 import { Disclosure } from "./community-research-sections";
 import { ResearchMarkdown } from "./research-markdown";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 const BUSINESS_STATUS: Record<string, string> = {
   "could not confirm open": "We could not confirm this is still open.",
@@ -17,7 +18,7 @@ function Businesses({ businesses }: { businesses: CommunityBusiness[] }) {
     <ul className="research-business-list">{businesses.map(business => <li key={`${business.name}-${business.place}`}>
       {business.href ? <SourceLink href={business.href}>{business.name}</SourceLink> : <strong>{business.name}</strong>}
       <p className="research-business-meta">{[business.type, business.place].filter(Boolean).join(" · ")}</p>
-      <p>{business.about}</p>
+      {sentenceGroups(business.about).map((t,n)=><p key={n}>{t}</p>)}
       {BUSINESS_STATUS[business.status] ? <p className="research-business-meta">{BUSINESS_STATUS[business.status]}</p> : null}
     </li>)}</ul>
   </>;

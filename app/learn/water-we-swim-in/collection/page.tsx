@@ -24,6 +24,7 @@ import { WATER_COURSE_HREF, WATER_ESSAY, WATER_MODULES, WATER_SUPPORT } from "@/
 import { WATER_RESOURCE_COLLECTION_SOURCES } from "@/lib/learning/water-resource-collection";
 import { requestedContentScope } from "@/lib/product/request-context";
 import styles from "./collection.module.css";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export const metadata: Metadata = {
   title: WATER_COLLECTION_TITLE,
@@ -102,7 +103,7 @@ export default async function WaterCollectionPage({ searchParams }: { searchPara
 
     <section className={styles.case} aria-labelledby="collection-case">
       <h2 id="collection-case">The North Crossing appointment notice</h2>
-      <p>{WATER_COLLECTION_CASE}</p>
+      <>{sentenceGroups(WATER_COLLECTION_CASE).map((part, n) => <p key={n}>{part}</p>)}</>
       <GeffenReadAloud text={notice.text} recordingSrc={recordings.get(notice.id)} label="North Crossing appointment notice" />
     </section>
 
@@ -142,7 +143,7 @@ export default async function WaterCollectionPage({ searchParams }: { searchPara
         <CourseMediaSlot itemId={`water-collection-bridge-0${number}`} />
         <details className={styles.disclosure} open={focusedStep === number}>
           <summary>Read and practice</summary>
-          <p className={styles.stepIdea}>{step.idea}</p>
+          <>{sentenceGroups(step.idea).map((part, n) => <p key={n} className={styles.stepIdea}>{part}</p>)}</>
           <div className={styles.stepBody}>
             <section aria-labelledby={`readings-${number} step-title-${number}`}>
               <SectionHeading className={styles.sectionHeading} id={`readings-${number}`}>Read and connect</SectionHeading>
@@ -152,7 +153,7 @@ export default async function WaterCollectionPage({ searchParams }: { searchPara
             </section>
             <section aria-labelledby={`apply-${number} step-title-${number}`}>
               <SectionHeading className={styles.sectionHeading} id={`apply-${number}`}>Try it at North Crossing</SectionHeading>
-              <p>{step.caseUpdate}</p>
+              <>{sentenceGroups(step.caseUpdate).map((part, n) => <p key={n}>{part}</p>)}</>
               {number === 1 && <PracticeVideo clip="north-crossing" />}
               <GeffenReadAloud text={passage.text} recordingSrc={recordings.get(passage.id)} label={step.title} />
               <ol>{step.activities.map(activity => <li key={activity}>{activity}</li>)}</ol>
@@ -190,7 +191,7 @@ export default async function WaterCollectionPage({ searchParams }: { searchPara
       </details> : null}
       <p><Link href="/minnesota-communities">Search the Minnesota Communities directory</Link></p>
     </section> : null}
-    <p className={styles.support}>{WATER_SUPPORT}</p>
+    <>{sentenceGroups(WATER_SUPPORT).map((part, n) => <p key={n} className={styles.support}>{part}</p>)}</>
     </> : null}
   </article>;
 }

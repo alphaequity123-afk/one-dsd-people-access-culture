@@ -10,6 +10,7 @@ import { PODCASTS } from "@/lib/content/podcasts";
 import { stringValue } from "@/lib/content/staff-surface-registry";
 import { culturalIntelligenceHubAvailable } from "@/lib/content/cultural-intelligence-publication";
 import { ToolDecisionQuestions } from "@/components/tool-decision-questions";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export const metadata = { title: "Equity analysis for your work" };
 
@@ -72,7 +73,7 @@ export default async function Page() {
           <p>Use these resources alongside an analysis. Begin with the question you are working on; you can return to the others as needed.</p>
           <ul className={styles.resources}>{resources.map(resource => <li key={resource.href}>
             <h3><Link href={resource.href}>{resource.title}</Link></h3>
-            <p>{resource.description}</p>
+            <>{sentenceGroups(resource.description).map((part, n) => <p key={n}>{part}</p>)}</>
           </li>)}</ul>
         </section>
         <EngagementResourceLinks />

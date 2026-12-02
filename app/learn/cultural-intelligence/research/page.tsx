@@ -1,6 +1,7 @@
 import Link from "@/components/app-link";
 import { cqResearchThemes, CQ_LIBRARY } from "@/lib/content/cq-research";
 import styles from "../../learning-family.module.css";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export const metadata = { title: "Cultural intelligence research and articles" };
 
@@ -26,11 +27,11 @@ export default function CulturalIntelligenceResearchPage() {
       <nav aria-label="Research topics"><ul className="flex flex-wrap gap-x-5 gap-y-2">{cqResearchThemes.map(theme => <li key={theme.id}><a className="underline" href={`#${theme.id}`}>{theme.title}</a></li>)}</ul></nav>
       {cqResearchThemes.map(theme => <section key={theme.id} id={theme.id} aria-labelledby={`${theme.id}-title`} className="max-w-3xl">
         <h2 id={`${theme.id}-title`} className="text-2xl font-semibold">{theme.title}</h2>
-        <p className="mt-2 leading-7">{theme.intro}</p>
+        <>{sentenceGroups(theme.intro).map((part, n) => <p key={n} className="mt-2 leading-7">{part}</p>)}</>
         <ul className="mt-5 space-y-6">{theme.studies.map(study => <li key={study.title} className="border-t border-line pt-4">
           <h3 className="text-lg font-semibold">{study.title}</h3>
           <p className="mt-1 text-sm">{study.authors} ({study.year}). <em>{study.venue}</em>{study.details ? `, ${study.details}` : ""}.</p>
-          <p className="mt-2 leading-7">{study.about}</p>
+          <>{sentenceGroups(study.about).map((part, n) => <p key={n} className="mt-2 leading-7">{part}</p>)}</>
           <p className="mt-2 leading-7"><strong>A question for your work:</strong> {study.question}</p>
           <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
             {study.doi ? <a className="font-semibold underline" href={`https://doi.org/${study.doi}`} rel="noreferrer" target="_blank">Read at the publisher</a> : null}

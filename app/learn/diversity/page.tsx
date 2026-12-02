@@ -9,6 +9,7 @@ import { courseContentItem, courseHref, courseSummary, publishedCourses } from "
 import { requestedContentScope } from "@/lib/product/request-context";
 import { TRAINING_CREDIT_NOTICE } from "@/lib/program/learning-credit";
 import styles from "../learning-family.module.css";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export const metadata: Metadata = { title: "Diversity: understanding and practice" };
 export const dynamic = "force-dynamic";
@@ -30,7 +31,7 @@ export default async function DiversityCoursesPage() {
             <h2 className={styles.courseGroupTitle}>{group.title}</h2>
             <span>{group.courses.length} courses</span>
           </summary>
-          <p>{group.description}</p>
+          <>{sentenceGroups(group.description).map((part, n) => <p key={n}>{part}</p>)}</>
           {group.courses.length ? <ul className={styles.courseGrid}>
             {group.courses.map(pack => <li key={pack.course.id}><LearningTile
               item={courseContentItem(pack)} href={courseHref(pack.course.id)} owner={owner}

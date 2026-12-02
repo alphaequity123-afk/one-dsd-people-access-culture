@@ -28,3 +28,15 @@ describe("no wall of text", () => {
     expect(readableParagraphs("Title\r\n\r\nCo-host: Welcome.")).toEqual(["Title", "Co-host: Welcome."]);
   });
 });
+
+describe("sentenceGroupsKeepingLinks", () => {
+  it("never splits inside a Markdown link and keeps every word", async () => {
+    const { sentenceGroupsKeepingLinks } = await import("./paragraphs");
+    const sentence = "Families gather at [St. Paul. Events](https://example.org/a) for the festival every summer. ";
+    const text = sentence.repeat(12).trim();
+    const groups = sentenceGroupsKeepingLinks(text);
+    expect(groups.length).toBeGreaterThan(1);
+    for (const group of groups) expect((group.match(/\[/g) ?? []).length).toBe((group.match(/\]\(/g) ?? []).length);
+    expect(groups.join(" ")).toBe(text);
+  });
+});

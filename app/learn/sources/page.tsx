@@ -16,6 +16,7 @@ import { catHref, catMatches, catPaginate, catParam, catWords } from "@/lib/cat-
 import { CatList, CatPager, CatResultStatus, CatRow } from "@/components/cat-list";
 import { CatHashLocator } from "@/components/cat-hash-locator";
 import { unavailableExternalUrl } from "@/lib/content/external-readings";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export const metadata: Metadata = { title: "Research and sources" };
 export const dynamic = "force-dynamic";
@@ -62,7 +63,7 @@ export default async function SourcesPage({ searchParams }: { searchParams: Prom
         {!theme ? <details className="course-more-item"><summary>Explore by theme</summary><ResourceThemeNav basePath="/learn/sources" className={styles.themes} gridClassName={styles.themeGrid} /></details> : null}
         <section className={styles.selection} aria-labelledby="source-selection-title">
           <h2 id="source-selection-title">{selectedTheme?.title ?? (theme ? "Choose a subject" : "All reading and references")}</h2>
-          {selectedTheme ? <p>{selectedTheme.description}</p> : null}
+          {selectedTheme ? <>{sentenceGroups(selectedTheme.description).map((part, n) => <p key={n}>{part}</p>)}</> : null}
           <form action={BASE} method="get" className={styles.filters} role="search" aria-label="Find a source">
             <label htmlFor="source-q">Search
               <input id="source-q" type="search" name="q" defaultValue={q} placeholder="Title or website" className={styles.search} />

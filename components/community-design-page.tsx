@@ -5,6 +5,7 @@ import { SourceLink } from "@/components/app-link";
 import Link from "@/components/app-link";
 import { notFound } from "next/navigation";
 import { Fragment, type ReactNode } from "react";
+import { sentenceGroups, sentenceGroupsKeepingLinks } from "@/lib/text/paragraphs";
 import { Notice } from "./ui";
 import { getBrief } from "@/lib/content/briefs";
 import { getPath } from "@/lib/content/paths";
@@ -74,7 +75,7 @@ function Reading({ body }: { body: string }) {
     const lines = part.split("\n");
     if (lines.every(line => /^\s*[-*]\s+/.test(line))) return <ul key={index}>{lines.map((line, n) => <li key={n}>{inlineText(line.replace(/^\s*[-*]\s+/, ""))}</li>)}</ul>;
     if (lines.every(line => /^\s*\d+[.)]\s+/.test(line))) return <ol key={index}>{lines.map((line, n) => <li key={n}>{inlineText(line.replace(/^\s*\d+[.)]\s+/, ""))}</li>)}</ol>;
-    return <p key={index}>{inlineText(part)}</p>;
+    return <Fragment key={index}>{sentenceGroupsKeepingLinks(part).map((group, n) => <p key={n}>{inlineText(group)}</p>)}</Fragment>;
   })}</>;
 }
 
@@ -90,7 +91,7 @@ function chapterTitle(raw: string) {
 function RichReading({ blocks }: { blocks: EditableRichBlock[] }) {
   return <>{blocks.map((block, i) => {
     if (block.type === "heading") return <h3 key={i}>{block.text}</h3>;
-    if (block.type === "paragraph") return <p key={i}>{block.text}</p>;
+    if (block.type === "paragraph") return <Fragment key={i}>{sentenceGroups(block.text).map((group, n) => <p key={n}>{group}</p>)}</Fragment>;
     if (block.type === "link-list") return <ul key={i}>{block.items.map((link, n) => <li key={n}><SourceLink href={link.href}>{link.label}</SourceLink></li>)}</ul>;
     const List = block.type === "numbered-list" ? "ol" : "ul";
     return <List key={i}>{block.items.map((item, n) => <li key={n}>{item}</li>)}</List>;
@@ -152,7 +153,7 @@ export async function CommunityDesignPage({ id, part }: { id: string; part?: str
     {culturalIntelligenceAvailable ? <p><Link href="/learn/cultural-intelligence">Explore the Cultural Intelligence collection</Link></p> : null}
     {suggestedReadingFor(id).length ? <><h3>Suggested reading</h3><p>Two books chosen to deepen your understanding of this community, with reading notes, key ideas and questions to discuss with your team.</p><ul className="community-link-list">{suggestedReadingFor(id).map(book => <li key={book.id}><Link href={`/learn/readings/${book.id}`}>{book.title}</Link> <span>· {book.authors}</span></li>)}</ul></> : null}
   </section>;
-  const communityOverview = b ? <section id="community-overview"><h2>Community overview</h2><p>{b.level0.withinGroupDiversity}</p><h3>Names and terms</h3><p>{b.names.preferred.join("; ")}</p>{b.names.alsoUsed.length ? <p>Also used: {b.names.alsoUsed.join("; ")}</p> : null}<p>{b.names.note}</p>{b.names.uncertainty ? <p>{b.names.uncertainty}</p> : null}</section> : null;
+  const communityOverview = b ? <section id="community-overview"><h2>Community overview</h2>{sentenceGroups(b.level0.withinGroupDiversity).map((group, n) => <p key={n}>{group}</p>)}<h3>Names and terms</h3><p>{b.names.preferred.join("; ")}</p>{b.names.alsoUsed.length ? <p>Also used: {b.names.alsoUsed.join("; ")}</p> : null}<p>{b.names.note}</p>{b.names.uncertainty ? <p>{b.names.uncertainty}</p> : null}</section> : null;
   const history = readingGroups.some(group => group.chapters.length) ? <section id="community-history"><h2>History, culture, and life today</h2>{readingGroups.filter(group => group.chapters.length).map(group => <details className="community-reading-theme" key={group.title}><summary>{group.title}</summary><div><Chapters chapters={group.chapters} /></div></details>)}</section> : null;
   const context = b?.level2?.length && recovered ? <section id="community-context"><h2>More context for your work</h2><Chapters chapters={b.level2} /></section> : null;
   const observances = b?.observances?.length ? <section id="community-observances"><h2>Observances at work</h2><div className="community-table" role="region" aria-label="Observances at work" tabIndex={0}><table><thead><tr><th scope="col">Observance</th><th scope="col">When</th><th scope="col">At work</th></tr></thead><tbody>{b.observances.map((o, i) => <tr key={i}><th scope="row">{o.title}</th><td>{o.when}</td><td>{o.atWork}</td></tr>)}</tbody></table></div></section> : null;

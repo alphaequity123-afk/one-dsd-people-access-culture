@@ -5,6 +5,7 @@ import { developmentModel, journeyHref } from "@/lib/program/development";
 import { readingPathways } from "@/lib/content/reading-pathways";
 import { PROGRESSION_LEVELS, type ProgressionLevelId } from "@/lib/program/progression-levels";
 import { ExplainerVideo } from "@/components/explainer-video";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export const metadata = { title: "Learning paths" };
 
@@ -33,7 +34,7 @@ export default function LearningPathsPage() {
     <header>
       <p className="development-eyebrow">Understanding. Relationships. Action.</p>
       <h1>Learning paths</h1>
-      <p>{developmentModel.direction}</p>
+      <>{sentenceGroups(developmentModel.direction).map((part, n) => <p key={n}>{part}</p>)}</>
       <p>Begin with a question from your work. The five guided pathways connect that question with other perspectives and a change to consider in practice. The nine reading paths help you apply a book or article to a familiar situation. The groups suggest different starting points for development; they are not prerequisites. Choose the path that addresses your question and the level of analysis you need.</p>
     </header>
     <ExplainerVideo id="learning-journey" />
@@ -47,9 +48,9 @@ export default function LearningPathsPage() {
     })}
     <p>New to DSD? The best first step is <Link href="/start#new-to-dsd">getting to know the program</Link>, and the <Link href="/learn#start-here">Core 15</Link> courses make a strong foundation for every path here.</p>
     <section><h2>Learning with other people</h2><p>A willing colleague can help you examine an assumption, rehearse a conversation, or reflect on an experience. Leaders can make time for practice, respond constructively to questions, and change routines that prevent people from using what they learn.</p><ul className="development-step-links"><li><Link href="/employee-resource-groups">Employee resource groups</Link></li><li><Link href="/one-dsd/team">One DSD Team</Link></li><li><Link href="/support">Find support</Link></li></ul><p>Within the <Link href="/administrations/adsa">Aging and Disability Services Administration</Link>, DSD offers <Link href="/one-dsd/amplify">Amplify Equity</Link> and the <Link href="/one-dsd/team">One DSD Team</Link> for shared learning and contribution in the division.</p></section>
-    <details className="development-related"><summary>How learning becomes practice</summary><ol className="development-grid">{developmentModel.stages.map(stage => <li key={stage.id}><h3>{stage.title}</h3><p>{stage.purpose}</p><p><strong>Consider:</strong> {stage.prompt}</p></li>)}</ol></details>
+    <details className="development-related"><summary>How learning becomes practice</summary><ol className="development-grid">{developmentModel.stages.map(stage => <li key={stage.id}><h3>{stage.title}</h3><>{sentenceGroups(stage.purpose).map((part, n) => <p key={n}>{part}</p>)}</><p><strong>Consider:</strong> {stage.prompt}</p></li>)}</ol></details>
     <details className="development-related"><summary>How the program contributes to change</summary><div className="development-logic"><ol>{developmentModel.logicModel.map(item => <li key={item.title}><strong>{item.title}:</strong> {item.text}</li>)}</ol><p>A resource delivered, an approach used, and an improvement observed are different kinds of evidence. Time, access, support, decision-making authority, and people’s willingness to participate all affect what becomes possible.</p></div></details>
-    <details className="development-related"><summary>Research informing this approach</summary><ul>{developmentModel.sources.map(source => <li key={source.href}><SourceLink href={source.href}>{source.title}</SourceLink><p>{source.application}</p></li>)}</ul><p>{developmentModel.evidenceNote}</p></details>
+    <details className="development-related"><summary>Research informing this approach</summary><ul>{developmentModel.sources.map(source => <li key={source.href}><SourceLink href={source.href}>{source.title}</SourceLink><>{sentenceGroups(source.application).map((part, n) => <p key={n}>{part}</p>)}</></li>)}</ul><>{sentenceGroups(developmentModel.evidenceNote).map((part, n) => <p key={n}>{part}</p>)}</></details>
     <p><Link href="/learn">Learn</Link> · <Link href="/library?browse=all">Explore all learning and resources</Link></p>
   </div>;
 }

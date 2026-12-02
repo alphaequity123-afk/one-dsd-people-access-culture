@@ -7,8 +7,8 @@ const TARGET = 650;
 const LIMIT = 700;
 
 /** Splits plain text into paragraphs of whole sentences of about 650 characters; short text is returned whole. */
-export function sentenceGroups(text: string, target = TARGET): string[] {
-  if (text.length <= LIMIT) return [text];
+export function sentenceGroups(text: string, target = TARGET, size: (value: string) => number = value => value.length): string[] {
+  if (size(text) <= LIMIT) return [text];
   const sentences: string[] = [];
   let start = 0;
   const boundary = /([.!?][”"’)\]]?)\s+(?=[“"‘(]?[A-Z0-9])/g;
@@ -22,7 +22,7 @@ export function sentenceGroups(text: string, target = TARGET): string[] {
   const groups: string[] = [];
   let current = "";
   for (const sentence of sentences.filter(Boolean)) {
-    if (current && current.length + sentence.length + 1 > target) { groups.push(current); current = sentence; }
+    if (current && size(current) + size(sentence) + 1 > target) { groups.push(current); current = sentence; }
     else current = current ? `${current} ${sentence}` : sentence;
   }
   if (current) groups.push(current);
@@ -66,4 +66,13 @@ export function splitLongParagraphsHtml(html: string): string {
 /** Plain text that may hold blank-line paragraphs: each paragraph, with long ones split. */
 export function readableParagraphs(text: string): string[] {
   return text.replace(/\r\n?/g, "\n").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).flatMap(p => sentenceGroups(p));
+}
+
+/** Like sentenceGroups, but never splits inside a Markdown link such as [label](https://…). */
+export function sentenceGroupsKeepingLinks(text: string, target = TARGET): string[] {
+  const links: string[] = [];
+  const masked = text.replace(/\[[^\]]+\]\([^\s)]+\)/g, (link) => `\u0000${links.push(link) - 1}\u0000`);
+  if (!links.length) return sentenceGroups(text, target);
+  const restore = (value: string) => value.replace(/\u0000(\d+)\u0000/g, (_, n) => links[Number(n)]);
+  return sentenceGroups(masked, target, value => restore(value).length).map(restore);
 }

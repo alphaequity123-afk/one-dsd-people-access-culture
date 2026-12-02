@@ -56,13 +56,13 @@ export default function ClasCurriculum({ lessonId, data, front, downloads }: Pro
   return <div className="clas-study">
     {/* On a lesson the collection links follow the media, so the video starts in the first screen. */}
     {!lesson && clasNav}
-    <header><p className="clas-study-eyebrow">SELF-DIRECTED LEARNING</p><h1>{lesson ? lesson.title : curriculum.title}</h1>{practice?.outcome && <p className="clas-study-outcome">{practice.outcome}</p>}<p className="clas-study-lede">{lesson ? lesson.deliverable : 'Follow one work example from understanding a barrier to planning and reviewing an improvement.'}</p></header>
+    <header><p className="clas-study-eyebrow">SELF-DIRECTED LEARNING</p><h1>{lesson ? lesson.title : curriculum.title}</h1>{practice?.outcome && <>{sentenceGroups(practice.outcome).map((part, n) => <p key={n} className="clas-study-outcome">{part}</p>)}</>}<p className="clas-study-lede">{lesson ? lesson.deliverable : 'Follow one work example from understanding a barrier to planning and reviewing an improvement.'}</p></header>
     {!lesson ? <>
       {frontPage.walkthroughs.length > 0 && <FeaturedMediaPanel kind="podcast"><section aria-labelledby="listen"><h2 id="listen">Listen to the full walkthrough</h2><p>Two voices discuss the whole curriculum, one chapter per part. Listen here from start to finish, or open any part to hear its chapter with a synced transcript. The lessons stand on their own; this is a second, deeper pass.</p><WalkthroughPlaylist items={frontPage.walkthroughs} /></section></FeaturedMediaPanel>}
       <CourseMediaSlot />
       <ShareClasCollection />
       <section aria-labelledby="start"><h2 id="start">A connected path you can use at your own pace</h2><p>Begin with the person’s experience, then explore communication, responsibility, participation and improvement. Every part includes recorded guidance, a synced transcript, decisions to practice, a working note that builds into your own plan and, where available, a one-page job aid.</p><p>You do not need a group. You can pause, revisit a lesson or use the sample service notice. Reflection is optional and does not need to be shared. Leave names, case details and other private information out of learning notes.</p><SourceLink className="clas-study-primary text-white" href={`${base}/01`}>Start the curriculum</SourceLink> <button type="button" onClick={workbook}>Download the companion working notes</button></section>
-      <ol className="clas-study-path">{curriculum.modules.map(m => <li key={m.id}><SourceLink href={`${base}/${m.id}`}><span>Part {Number(m.id)}</span><h2>{m.title}</h2></SourceLink><p>{m.deliverable}</p>{m.durationSeconds > 0 && <p>Video: about {minutes(m.durationSeconds)} minutes, plus time for your own practice.</p>}<p>CLAS standards: {m.standards.join(', ')}{completed.includes(m.id) ? ' · Marked complete' : ''}</p>{frontPage.jobAidIds.includes(m.id) && <p><SourceLink href={`${base}/${m.id}/job-aid`}>One-page job aid for Part {Number(m.id)}</SourceLink></p>}</li>)}</ol>
+      <ol className="clas-study-path">{curriculum.modules.map(m => <li key={m.id}><SourceLink href={`${base}/${m.id}`}><span>Part {Number(m.id)}</span><h2>{m.title}</h2></SourceLink><>{sentenceGroups(m.deliverable).map((part, n) => <p key={n}>{part}</p>)}</>{m.durationSeconds > 0 && <p>Video: about {minutes(m.durationSeconds)} minutes, plus time for your own practice.</p>}<p>CLAS standards: {m.standards.join(', ')}{completed.includes(m.id) ? ' · Marked complete' : ''}</p>{frontPage.jobAidIds.includes(m.id) && <p><SourceLink href={`${base}/${m.id}/job-aid`}>One-page job aid for Part {Number(m.id)}</SourceLink></p>}</li>)}</ol>
       <section><h2>Where the standards fit</h2><p>These brief descriptions help you find the relevant lesson. Read the original standards for their complete wording.</p><ol>{curriculum.standards.map(s => <li key={s.number}><SourceLink href={`${base}/${s.lesson}`}>{s.focus}</SourceLink></li>)}</ol></section>
       <section><h2>Use the standards alongside current guidance</h2><p>This curriculum connects the National Culturally and Linguistically Appropriate Services Standards to individual work. It does not replace agency requirements, specialist guidance or approval processes. Identify what you can change and where coordination is needed.</p><SourceLink href="https://thinkculturalhealth.hhs.gov/clas/standards" target="_blank" rel="noreferrer">Read the current National Culturally and Linguistically Appropriate Services Standards</SourceLink></section>
     </> : <>
@@ -92,7 +92,7 @@ export default function ClasCurriculum({ lessonId, data, front, downloads }: Pro
       {hasKeyPoints && <KeyPointsPanel keyPoints={practice!.keyPoints} chapters={chapters} headingLevel={2} />}
       </> }] : []),
         { id: 'tab-discuss', label: 'Example', content: <>
-      <section><h2>{lesson.example.title}</h2><p>{lesson.example.situation}</p><details><summary>Work through the example</summary><p>{lesson.example.response}</p><p>{lesson.example.reason}</p></details></section>
+      <section><h2>{lesson.example.title}</h2><>{sentenceGroups(lesson.example.situation).map((part, n) => <p key={n}>{part}</p>)}</><details><summary>Work through the example</summary><>{sentenceGroups(lesson.example.response).map((part, n) => <p key={n}>{part}</p>)}</><>{sentenceGroups(lesson.example.reason).map((part, n) => <p key={n}>{part}</p>)}</></details></section>
       </> },
         { id: 'tab-practice', label: 'Practice', content: <>
       <section aria-labelledby="practice"><h2 id="practice">Practice with guidance</h2>
@@ -104,7 +104,7 @@ export default function ClasCurriculum({ lessonId, data, front, downloads }: Pro
       </section>
       </> },
         { id: 'tab-use-at-work', label: 'Use it at work', content: <>
-      <section aria-labelledby="apply"><h2 id="apply">Bring it into your work</h2><p>{lesson.practice.reflection}</p>
+      <section aria-labelledby="apply"><h2 id="apply">Bring it into your work</h2><>{sentenceGroups(lesson.practice.reflection).map((part, n) => <p key={n}>{part}</p>)}</>
         <WorkingNote moduleId={lesson.id} title={lesson.title} prompt={lesson.practice.reflection} allModuleIds={moduleIds} onChange={() => setNoteVersion(v => v + 1)} />
         <button type="button" onClick={workbook}>Download the full working-notes companion</button><p><Link prefetch={false} href="/practice/clas">Open the existing CLAS planning worksheet</Link></p>
         {lastPart && <ImprovementPlan curriculumTitle={curriculum.title} modules={curriculum.modules} version={noteVersion} />}

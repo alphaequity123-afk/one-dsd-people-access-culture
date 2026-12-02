@@ -10,6 +10,7 @@ import { LEADERSHIP_SCENARIO_LESSON_ID } from "@/lib/tutor/leadership-items";
 import styles from "../leadership-styles.module.css";
 import "@/components/clas-curriculum.css";
 import { ResourceDownloads } from "@/components/resource-downloads";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 const page = LEADERSHIP_PATHWAY_PAGES.scenarios;
 
@@ -30,18 +31,18 @@ export default function LeadershipScenariosPage() {
     {LEADERSHIP_SCENARIO_FAMILIES.map(family => <section key={family.id} id={`scenario-${family.id}`} aria-labelledby={`scenario-${family.id}-title`} className={styles.scenario}>
       <p className={styles.family}>{family.family}</p>
       <h2 id={`scenario-${family.id}-title`}>{family.title}</h2>
-      <div className={styles.prose}>{family.situation.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+      <div className={styles.prose}>{family.situation.flatMap(item => sentenceGroups(item)).map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
       <h3>Separate matters the leader must address</h3>
       <Bullets items={family.matters} />
       <h3>What goes through an authorized process</h3>
-      <p className={styles.prose}>{family.formal}</p>
+      <>{sentenceGroups(family.formal).map((part, n) => <p key={n} className={styles.prose}>{part}</p>)}</>
       <h3>How different approaches might respond</h3>
       <ul className={styles.responses}>{family.responses.map(response => {
         const lesson = leadershipStyle(response.slug)!;
         return <li key={`${response.slug}-${response.kind}`} className={`${styles.quote} ${response.kind === "stronger" ? styles.stronger : styles.harmful}`}>
           <p className={styles.quoteLabel}>{response.kind === "stronger" ? "A stronger response" : "A harmful response"}: <Link href={leadershipStyleHref(lesson.slug)}>{lesson.name}</Link></p>
-          <p>{response.quote}</p>
-          <p>{response.analysis}</p>
+          <>{sentenceGroups(response.quote).map((part, n) => <p key={n}>{part}</p>)}</>
+          <>{sentenceGroups(response.analysis).map((part, n) => <p key={n}>{part}</p>)}</>
         </li>;
       })}</ul>
       <h3>A combined response</h3>

@@ -7,6 +7,7 @@ import { LEADERSHIP_CAPSTONE_LESSON_ID } from "@/lib/tutor/leadership-items";
 import styles from "../leadership-styles.module.css";
 import "@/components/clas-curriculum.css";
 import { ResourceDownloads } from "@/components/resource-downloads";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 const page = LEADERSHIP_PATHWAY_PAGES.capstone;
 
@@ -44,11 +45,11 @@ export default function LeadershipCapstonePage() {
       </details>
     </Block>
     <Block id="stronger-response" title="A stronger response">
-      <p className={styles.callout}>{CAPSTONE.stronger}</p>
+      <>{sentenceGroups(CAPSTONE.stronger).map((part, n) => <p key={n} className={styles.callout}>{part}</p>)}</>
       <p className={styles.prose}>It uses ethical behavior (a fair response and protected reporting), inclusive behavior (naming both concerns and access), directive behavior (the supervisor commits to act), and participative behavior (clarifying requirements and support together). {CAPSTONE.outcome}</p>
     </Block>
     <Block id="rubric" title="The eight-point practice rubric">
-      <p className={styles.prose}>{RUBRIC.intro}</p>
+      <>{sentenceGroups(RUBRIC.intro).map((part, n) => <p key={n} className={styles.prose}>{part}</p>)}</>
       <div className={styles.tableWrap}><table className={styles.table}>
         <caption>Does the response do each of these things?</caption>
         <thead><tr><th scope="col">The response</th><th scope="col">Ask</th><th scope="col">Stronger sign</th><th scope="col">Weaker sign</th></tr></thead>

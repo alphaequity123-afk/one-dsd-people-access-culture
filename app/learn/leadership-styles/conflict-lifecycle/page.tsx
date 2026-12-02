@@ -6,6 +6,7 @@ import { Block, BoundaryNote, PathwayEyebrow, PathwayShell } from "@/components/
 import { COMMON_SCENARIO, LEADERSHIP_PATHWAY_PAGES, LEADERSHIP_PATHWAY_TITLE, LIFECYCLE, leadershipStyle, leadershipStyleHref } from "@/lib/content/leadership-styles-pathway";
 import styles from "../leadership-styles.module.css";
 import { ResourceDownloads } from "@/components/resource-downloads";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 const page = LEADERSHIP_PATHWAY_PAGES.lifecycle;
 
@@ -18,7 +19,7 @@ export default function ConflictLifecyclePage() {
   return <PathwayShell
     eyebrow={<PathwayEyebrow>conflict lifecycle</PathwayEyebrow>}
     title={page.title}
-    intro={<p>{LIFECYCLE.intro}</p>}
+    intro={<>{sentenceGroups(LIFECYCLE.intro).map((part, n) => <p key={n}>{part}</p>)}</>}
   >
     <details className="border-b border-line pb-3 print:hidden"><summary className="min-h-11 cursor-pointer py-2 font-semibold text-[#183247]">Download or share this lesson</summary><ResourceDownloads kind="leadership-styles" id="conflict-lifecycle" noun="lesson" /></details>
     <Block id="lifecycle-table" title="The eight stages">
@@ -31,7 +32,7 @@ export default function ConflictLifecyclePage() {
     <Block id="worked-example" title={`Worked example: “${COMMON_SCENARIO.title}”`}>
       <details className={styles.callout}>
         <summary className="cursor-pointer font-semibold">Read the fictional scenario</summary>
-        {COMMON_SCENARIO.situation.map(paragraph => <p key={paragraph} className="mt-3">{paragraph}</p>)}
+        {COMMON_SCENARIO.situation.flatMap(item => sentenceGroups(item)).map(paragraph => <p key={paragraph} className="mt-3">{paragraph}</p>)}
       </details>
       <ol className="space-y-6">{LIFECYCLE.stages.map((stage, index) => <li key={stage.id} id={`stage-${stage.id}`} className={styles.scenario}>
         <p className={styles.family}>Stage {index + 1}</p>

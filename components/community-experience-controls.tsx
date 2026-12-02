@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type ReactNode } from "react";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export function CommunityExperience({ brief, learning, title }: { brief: ReactNode; learning: ReactNode; title: string }) {
   const [mode, setMode] = useState<"brief" | "learning">("brief");
@@ -26,6 +27,6 @@ export function CommunityPractice({ question, response }: { question: string; re
     <h3>Consider this situation</h3>
     <p>{question}</p>
     <button type="button" aria-expanded={open} aria-controls={key} onClick={() => setOpen(value => !value)}>{open ? "Close the reflection" : "Explore the reasoning"}</button>
-    <div id={key} hidden={!open}><p>{response}</p></div>
+    <div id={key} hidden={!open}>{sentenceGroups(response).map((t,n)=><p key={n}>{t}</p>)}</div>
   </div>;
 }

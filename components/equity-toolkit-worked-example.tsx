@@ -6,6 +6,7 @@ import SequenceVideo from "@/app/learn/equity-in-practice/sequence-video";
 import example from "@/lib/program/equity-toolkit-example.json";
 import media from "@/lib/program/equity-toolkit-tutorial-media.json";
 import styles from "./equity-toolkit-worked-example.module.css";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export function EquityToolkitWorkedExample() {
   return <section id="worked-example" className={styles.section} aria-labelledby="worked-example-title">
@@ -14,7 +15,7 @@ export function EquityToolkitWorkedExample() {
     <p className={styles.intro}>See how a team could review a Community First Services and Supports (CFSS) notice, then try the approach with a different decision.</p>
     {media.src ? <FeaturedMediaPanel kind="video"><div className={styles.video}>
       <h3>{example.title}</h3>
-      <p className={styles.runtime}>{media.runtime}</p>
+      <>{sentenceGroups(media.runtime).map((part, n) => <p key={n} className={styles.runtime}>{part}</p>)}</>
       <SequenceVideo className={styles.player} src={media.src} poster={media.poster} title={example.title} captions={media.captions} transcript={media.transcript} />
       {media.transcript ? <p className={styles.runtime}><SourceLink href={media.transcript}>Read the video transcript</SourceLink></p> : null}
     </div></FeaturedMediaPanel> : null}
