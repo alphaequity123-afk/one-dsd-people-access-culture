@@ -151,7 +151,7 @@
 .atlasNav a:active { background: #fff; color: #183247; }
 .areaSection { scroll-margin-top: 2rem; }
 .areaSection:target { border-top: 3px solid #183247; }
-.areaSection h2 { color: #183247; font-weight: 600; }
+.areaSection h2 { color:#003865; font-weight: 600; }
 
 /* White reading space and restrained emphasis across support and work tools. */
 .space { background: #fff; }
@@ -167,7 +167,7 @@
 /* Shared work, support, practice, and personal-work surfaces retain their different layouts. */
 .space { background: #f4f7f9; }
 .space :global(.page-intro) { background: #eef4f8; border-color: #c6cbd0; }
-.space :global(.page-intro) h1, .space :is(h2,h3) { color: #183247; }
+.space :global(.page-intro) h1, .space :is(h2,h3) { color:#003865; }
 .supportDirectory > li:first-child, .recommendation, .workInvitation { background: #eef4f8; border-radius: .75rem; }
 .supportDirectory > li:first-child::before, .recommendation::before { background: #008eaa; }
 .supportDirectory > li:first-child strong { font-size: clamp(1.6rem,3vw,2.5rem); }
@@ -218,4 +218,4 @@
 .supportDirectory > li:first-child { border: 1px solid #c6cfd3; border-radius: .65rem; }
 .supportDirectory > li:first-child strong { font-size: clamp(1.5rem,2.5vw,2rem); font-weight: 600; }
 .atlasNav a[aria-current] { background: #fff; color: #183247; border-left: 3px solid #183247; font-weight: 600; text-decoration: underline; }
-.space .atlasNav h2 { color: #183247; }
+.space .atlasNav h2 { color:#003865; }

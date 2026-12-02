@@ -1,6 +1,6 @@
 /* Local leadership comparison: blue and gold, with open white reading space. */
 main .leadership-palette-preview { color:#263b49; }
-main .leadership-palette-preview :is(h1,h2,h3,h4) { color:#103f62; }
+main .leadership-palette-preview :is(h1,h2,h3,h4) { color:#003865; }
 main .leadership-palette-preview > header { background:var(--pac-white, #ffffff)!important; border:0!important; box-shadow:none!important; }
 main .leadership-palette-preview > header::before { background:var(--pac-gold, #008eaa)!important; width:5rem; }
 main .leadership-palette-preview > header a[href="#starting-points"] { background:var(--pac-action, #005ea8)!important; color:#fff!important; border-radius:.5rem; }

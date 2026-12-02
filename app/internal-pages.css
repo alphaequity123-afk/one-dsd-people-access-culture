@@ -9,7 +9,7 @@
 .internal-section-nav a[aria-current="page"] { text-decoration-thickness: 3px; text-decoration-color: var(--page-accent); }
 body.dsd-calm main .internal-section-nav a[aria-current="page"] { background: #fff; color: #183247; border-color: transparent; }
 body.dsd-calm main .internal-page :is(h1,h2,h3) { font-weight: 600; }
-.internal-page :is(h1,h2,h3) { color: #183247; font-weight: 600; line-height: 1.22; overflow-wrap: break-word; }
+.internal-page :is(h1,h2,h3) { color:#003865; font-weight: 600; line-height: 1.22; overflow-wrap: break-word; }
 .internal-page h1 { letter-spacing: -.025em; }
 .internal-page :is(p,li) { line-height: 1.7; }
 .internal-page :is(h2,h3,section)[id] { scroll-margin-top: 2rem; }

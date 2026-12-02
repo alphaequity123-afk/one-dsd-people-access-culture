@@ -2,7 +2,7 @@
 .page :is(a,button,input,summary,textarea,select):focus-visible { outline: 3px solid #003865; outline-offset: 4px; }
 .breadcrumb { display: inline-block; margin-bottom: 1.8rem; color: #183247; font-size: .9rem; font-weight: 600; text-underline-offset: .25em; }
 .hero { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: clamp(2rem,4vw,3.5rem); align-items: center; padding-block: .5rem 2.5rem; border-bottom: 1px solid var(--pac-border, #adb9c4); }
-.page .hero h1 { margin: .65rem 0 1.15rem; color: #183247; font-size: clamp(2rem,3.5vw,3.3rem); line-height: 1.13; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
+.page .hero h1 { margin: .65rem 0 1.15rem; color:#003865; font-size: clamp(2rem,3.5vw,3.3rem); line-height: 1.13; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
 .eyebrow { color: #607581; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .description { max-width: 65ch; color: #415766; font-size: 1.08rem; line-height: 1.75; }
 .duration { margin-block: 1.2rem; font-size: .85rem; color: var(--pac-secondary, #45576a); }
@@ -10,8 +10,8 @@
 .sectionNav { display: flex; gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1rem; border-bottom: 1px solid var(--pac-border, #adb9c4); font-size: .9rem; font-weight: 650; }
 .sectionNav a { color: #183247; text-underline-offset: .3em; }
 .page section { margin-top: 2.5rem; scroll-margin-top: 1.5rem; }
-.page:global(.course-page) h2 { color: #183247; font-size: clamp(1.55rem,2.6vw,2rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.25; }
-.page:global(.course-page) h3 { color: #183c56; font-weight: 600; line-height: 1.35; }
+.page:global(.course-page) h2 { color:#003865; font-size: clamp(1.55rem,2.6vw,2rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.25; }
+.page:global(.course-page) h3 { color:#003865; font-weight: 600; line-height: 1.35; }
 .outcomes { border-top: 2px solid #93a9ba; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2.5rem; padding: 1.75rem; border-radius: .75rem; background: var(--pac-white, #ffffff); }
 .outcomes h2, .outcomes > p { grid-column: 1/-1; margin: 0; }
 .outcomes h3 { margin-top: 0; font-size: 1rem; }
@@ -42,7 +42,7 @@
 .outline a:hover { text-decoration: underline; }
 .outline a[aria-current] { font-weight: 750; color: #183247; text-decoration: underline; text-underline-offset: .2em; }
 .lessonMain :global(.course-lesson) > header { padding: 1.5rem 0 2rem; border-bottom: 1px solid var(--pac-border, #adb9c4); }
-.lessonMain :global(.course-lesson) h1 { color: #183247; font-size: clamp(2rem,3.5vw,3rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.16; }
+.lessonMain :global(.course-lesson) h1 { color:#003865; font-size: clamp(2rem,3.5vw,3rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.16; }
 .lessonMain :global(.course-lesson) > section { max-width: 78ch; }
 .lessonMain :global(.course-lesson) p { line-height: 1.8; }
 .lessonMain :global(.course-lesson) :is(button,.btn) { border-radius: .4rem; }

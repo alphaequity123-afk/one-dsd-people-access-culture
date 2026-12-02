@@ -8,7 +8,7 @@ body.dsd-calm {
   line-height: 1.6;
 }
 
-.dsd-calm main :is(h1, h2, h3) { color: #172b3c; font-weight: 600; }
+.dsd-calm main :is(h1, h2, h3) { color:#003865; font-weight: 600; }
 .dsd-calm main p { max-width: 68ch; }
 .dsd-calm .card, .dsd-calm .panel, .dsd-calm .reading-panel {
   border-color: #cdd7e2;

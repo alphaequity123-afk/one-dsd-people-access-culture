@@ -8,7 +8,7 @@
 
 .heroInner { padding-block: clamp(2.25rem,5vw,4rem); }
 
-.hero h1 { max-width: 25ch; margin: .75rem 0 1rem; color: #183247; font-size: clamp(2.1rem,4vw,3.5rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.12; text-wrap: balance; }
+.hero h1 { max-width: 25ch; margin: .75rem 0 1rem; color:#003865; font-size: clamp(2.1rem,4vw,3.5rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.12; text-wrap: balance; }
 
 .eyebrow { color: var(--pac-secondary, #45576a); font-size: .75rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
 
@@ -36,7 +36,7 @@
 
 .collection { padding-top: 2.25rem; }
 
-.collection > h2 { color: #183247; font-size: 1.8rem; font-weight: 600; letter-spacing: -.025em; }
+.collection > h2 { color:#003865; font-size: 1.8rem; font-weight: 600; letter-spacing: -.025em; }
 
 .directory { list-style: none; margin: 1.25rem 0 0; padding: 0; }
 
@@ -60,7 +60,7 @@
 
 .context > aside { margin-top: 0; padding: 0 0 1.5rem; border: 0; border-radius: 0; }
 
-.context h2 { font-size: 1.25rem; color: #183247; }
+.context h2 { font-size: 1.25rem; color:#003865; }
 
 .authority { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 0 0 1.5rem; }
 
@@ -74,7 +74,7 @@
 
 .next { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 2.5rem; border-top: 1px solid var(--pac-border, #adb9c4); margin-top: 2.5rem; padding-top: 2rem; }
 
-.next h2,.next h3 { color: #183247; font-weight: 600; }
+.next h2,.next h3 { color:#003865; font-weight: 600; }
 
 .next > div:last-child { padding-left: 1.5rem; border-left: 1px solid var(--pac-border, #adb9c4); color: var(--pac-secondary, #45576a); }
 
@@ -84,7 +84,7 @@
 
 .hero h1::after { content: ""; display: block; width: 3.5rem; height: 3px; margin-top: 1.15rem; background: var(--pac-gold, #008eaa); }
 
-.page .reading :is(h2,h3) { color: #183247; line-height: 1.35; margin-top: 2rem; }
+.page .reading :is(h2,h3) { color:#003865; line-height: 1.35; margin-top: 2rem; }
 
 .page .directory > li:hover { background: var(--pac-white, #ffffff); }
 
@@ -96,7 +96,7 @@
 
 .reading { max-width: 85ch; padding: clamp(1.25rem,3vw,2.5rem); border: 1px solid var(--pac-border, #adb9c4); border-radius: .75rem; background: #fff; scroll-margin-top: 2rem; }
 
-.reading > h2 { margin: 0 0 1.5rem; font-size: 1.6rem; color: #183247; }
+.reading > h2 { margin: 0 0 1.5rem; font-size: 1.6rem; color:#003865; }
 .followUp { max-width: 85ch; margin-block: 2rem; padding: 0 20px; border: 1px solid #cdd7e2; border-radius: 20px; background: #fff; }
 .followUp > summary { min-height: 44px; padding-block: 10px; color: #005793; font-weight: 600; cursor: pointer; }
 .page .followUp .next { display: block; margin: 0; padding-block: 12px 20px; border: 0; }
@@ -258,7 +258,7 @@
 
 .directoryPage .collectionHeading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .5rem 1.5rem; padding-bottom: .3rem; }
 
-.directoryPage .collectionHeading h2 { margin: .25rem 0 0; color: #183247; font-size: clamp(1.45rem,2.5vw,1.85rem); font-weight: 600; line-height: 1.35; letter-spacing: -.02em; }
+.directoryPage .collectionHeading h2 { margin: .25rem 0 0; color:#003865; font-size: clamp(1.45rem,2.5vw,1.85rem); font-weight: 600; line-height: 1.35; letter-spacing: -.02em; }
 
 .directoryPage .resultContext { margin: 0; color: var(--pac-secondary, #45576a); font-size: .9rem; line-height: 1.6; }
 
@@ -312,7 +312,7 @@
 
 .startingPoints { margin-block: 2rem; padding: clamp(1.25rem,3vw,2rem); border: 1px solid #ccd6de; border-top: 4px solid #008eaa; border-radius: .65rem; background: #fff; }
 
-.startingPoints h2 { color:#183247; font-size:clamp(1.4rem,2.6vw,1.9rem); line-height:1.35; margin:0 0 .7rem; }
+.startingPoints h2 { color:#003865; font-size:clamp(1.4rem,2.6vw,1.9rem); line-height:1.35; margin:0 0 .7rem; }
 
 .startingPoints > p { max-width:75ch; color:var(--pac-secondary, #45576a); line-height:1.7; }
 
@@ -340,7 +340,7 @@
 
 .themeSection { margin-block:2rem; }
 
-.themeSection > h2 { color:#183247; font-size:1.8rem; }
+.themeSection > h2 { color:#003865; font-size:1.8rem; }
 
 .themeSection > p { max-width:75ch; line-height:1.7; color:var(--pac-secondary, #45576a); }
 
