@@ -949,6 +949,13 @@
       "required_when": "Railway canonical HTTPS application origin."
     },
     {
+      "name": "PAC_FORWARD_ORIGIN",
+      "class": "runtime_configuration",
+      "surface": "hosting",
+      "example": true,
+      "required_when": "Optional. One DSD's own HTTPS address; page visits on any other address of this application move to the same page there."
+    },
+    {
       "name": "PAC_TRUSTED_PROXY",
       "class": "runtime_configuration",
       "surface": "hosting",

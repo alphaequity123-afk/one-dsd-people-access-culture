@@ -2,9 +2,20 @@ import { NextResponse, type NextRequest } from "next/server";
 import { applyRequestedView } from "@/lib/product/view-proxy";
 import { retiredFeatureDestination } from "@/lib/program/retired-features";
 import { upgradedImagePath } from "@/lib/content/image-4k";
+import { forwardDestination } from "@/lib/program/forward-address";
 
 /** Retires excluded staff features and applies an explicitly requested program view. */
 export function proxy(request: NextRequest) {
+  // One DSD's own address (PAC_FORWARD_ORIGIN): page visits on any other address move to the same page there.
+  const forward = forwardDestination({
+    method: request.method,
+    host: request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? request.nextUrl.host,
+    pathname: request.nextUrl.pathname,
+    search: request.nextUrl.search,
+    header: name => request.headers.get(name),
+    hasCookie: name => request.cookies.has(name),
+  });
+  if (forward) return NextResponse.redirect(forward, 308);
   // 4K image upgrade: a listed image is answered with its "<name>.4k.webp" sibling; the original stays for old links.
   const upgraded = upgradedImagePath(request.nextUrl.pathname);
   if (upgraded) {
@@ -58,6 +69,11 @@ export const config = {
     // Public images that may have a 4K sibling (see lib/content/image-4k.ts).
     "/learning/self-directed/covers/index.json",
     "/((?:images|learning|library|documents|videos|toolkit-work)/.+\\.(?:png|jpe?g|webp))",
+    {
+      // Page visits on any address, for forwarding to One DSD's own address (lib/program/forward-address.ts).
+      source: "/((?!api/|_next/|.*\\.(?:ico|png|jpe?g|webp|avif|gif|svg|mp3|m4a|wav|mp4|webm|vtt|pdf|txt|xml|json|js|css|map|woff2?|ttf)$).*)",
+      has: [{ type: "header", key: "sec-fetch-dest", value: "document" }],
+    },
     {
       // Pages only: never API routes, Next.js assets, or public files such as images and audio.
       // Only real file extensions are excluded, so a page id that contains a dot still matches.
