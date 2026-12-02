@@ -88,7 +88,7 @@ body.program-design .program-navigation .primary-nav-link:focus-visible{backgrou
 
 /* Inner-page continuity: neutral reading surfaces and navy navigation. */
 .program-design .page-intro{background:#eef4f8;border-bottom-color:#c6cbd0}
-.program-design .page-intro h1{color:#183247;font-weight:550}
+.program-design .page-intro h1{color:#003865;font-weight:550}
 .program-design .page-intro .kicker{color:#183247;font-weight:550}
 body.program-design .program-navigation{background:#183247}
 body.program-design .program-navigation .primary-nav-link--current{background:#2b4960;border-bottom-color:#008eaa;font-weight:600}

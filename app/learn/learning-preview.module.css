@@ -6,7 +6,7 @@
 .hero h1::after { content: ""; display: block; width: 3.5rem; height: 3px; margin-top: 1.25rem; background: #008eaa; }
 .hero > div > p:first-child { display: inline-block; color: #183247; font-size: .94rem; font-weight: 550; letter-spacing: .025em; text-transform: none; background: #fff; border: 1px solid #9ba8b0; border-left: 3px solid #183247; border-radius: .25rem; padding: .65rem 1rem; margin-bottom: 1.5rem; }
 .startHere { margin: 0 0 3.5rem; padding: clamp(1.4rem,3vw,2.5rem); background: #eef2f5; border-radius: 1rem; scroll-margin-top: 2rem; }
-.startHere h2 { margin: 0; color: #183247; font-size: clamp(1.7rem,3vw,2.3rem); font-weight: 600; letter-spacing: -.025em; }
+.startHere h2 { margin: 0; color:#003865; font-size: clamp(1.7rem,3vw,2.3rem); font-weight: 600; letter-spacing: -.025em; }
 .startHere > p { max-width: 70ch; line-height: 1.75; }
 .startGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; margin-block: 2rem; }
 .startGrid article { border-top: 1px solid #aebdca; padding-top: 1.25rem; min-width: 0; }
@@ -42,7 +42,7 @@
 
 /* Purpose-based entry links reuse the existing resources and practice pages. */
 .startingPoints { margin-block: 2rem; padding: clamp(1.25rem,3vw,2rem); border: 1px solid #ccd6de; border-top: 4px solid #008eaa; border-radius: .65rem; background: #fff; }
-.startingPoints h2 { color:#183247; font-size:clamp(1.4rem,2.6vw,1.9rem); line-height:1.35; margin:0 0 .7rem; }
+.startingPoints h2 { color:#003865; font-size:clamp(1.4rem,2.6vw,1.9rem); line-height:1.35; margin:0 0 .7rem; }
 .startingPoints > p { max-width:75ch; color:#415966; line-height:1.7; }
 .startingPoints :global(.resource-entry-grid) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; margin-top:1.5rem; }
 .startingPoints article { min-width:0; padding-top:1rem; border-top:1px solid #ccd6de; }
@@ -56,7 +56,7 @@
 @media(max-width:850px) { .startingPoints :global(.resource-entry-grid) { grid-template-columns:1fr; } }
 
 .themeSection { margin-block: 2rem; }
-.themeSection > h2 { color: #172b3c; font-size: 1.8rem; font-weight: 600; }
+.themeSection > h2 { color:#003865; font-size: 1.8rem; font-weight: 600; }
 .themeSection > h2::after { content: ""; display: block; width: 36px; height: 2px; margin-top: 9px; border-radius: 1px; background: #005793; }
 .themeSection > p { max-width: 75ch; line-height: 1.7; color: #43566a; }
 .themeGrid { list-style: none; padding: 0; margin-block: 1.5rem; border: 1px solid #cdd7e2; border-radius: 20px; background: #fff; }

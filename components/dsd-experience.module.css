@@ -158,13 +158,13 @@
 .sectionNav a { background: #fff; border: 1px solid #8799a3; border-radius: .4rem; color: #183247; }
 .sectionNav a:hover { background: var(--pac-white, #ffffff); }
 .sectionNav a[aria-current="page"] { background: #183247; color: #fff; }
-.page .hero h1 { color: #183247; font-weight: 550; }
+.page .hero h1 { color:#003865; font-weight: 550; }
 .page:where(:not(.amplifyPage):not(.teamPage):not(.orientationPage)):not(:global(.leadership-palette-preview)):not(:has(:global(#mentoring-tool))) .hero { background: var(--pac-white, #ffffff); }
 
 .page:where(:not(.amplifyPage):not(.teamPage):not(.orientationPage)):not(:global(.leadership-palette-preview)):not(:has(:global(#mentoring-tool))),
 .page:where(:not(.amplifyPage):not(.teamPage):not(.orientationPage)):not(:global(.leadership-palette-preview)):not(:has(:global(#mentoring-tool))) :is(.hero,.welcomeNote,.statewide,.communityDoor),
 .page:where(:not(.amplifyPage):not(.teamPage):not(.orientationPage)):not(:global(.leadership-palette-preview)):not(:has(:global(#mentoring-tool))) .scenarioStory > section:first-child { background: #fff; }
-.page:where(:not(.amplifyPage):not(.teamPage):not(.orientationPage)):not(:global(.leadership-palette-preview)):not(:has(:global(#mentoring-tool))) :is(h2,h3) { color: #183247; font-weight: 600; }
+.page:where(:not(.amplifyPage):not(.teamPage):not(.orientationPage)):not(:global(.leadership-palette-preview)):not(:has(:global(#mentoring-tool))) :is(h2,h3) { color:#003865; font-weight: 600; }
 
 .page:where(:not(.amplifyPage):not(.teamPage):not(.orientationPage)):not(:global(.leadership-palette-preview)):not(:has(:global(#mentoring-tool))) :is(.leadershipInvitation,.supportBand,.connections) { background: #fff; }
 
@@ -172,7 +172,7 @@
 .page.orientationPage, .page.programPage { background: #fff; }
 .page.orientationPage .hero { background: var(--pac-white, #ffffff); border: 1px solid var(--pac-border, #adb9c4); border-radius: .75rem; box-shadow: inset 0 1px 0 #ffffffd9, 0 2px 5px #18324708; }
 .page.orientationPage .hero::before { width: 4.5rem; background: var(--pac-gold, #008eaa); }
-.page.orientationPage :is(h1,h2,h3) { color: #183247; font-weight: 600; }
+.page.orientationPage :is(h1,h2,h3) { color:#003865; font-weight: 600; }
 .page.orientationPage .eyebrow { letter-spacing: .06em; }
 .page.orientationPage .orientationItem { background: #fff; border-top: 2px solid var(--pac-gold, #008eaa); }
 .page.orientationPage .orientationItem:nth-child(even) { border-top-color: #9db4c4; }
@@ -199,7 +199,7 @@
 .page.amplifyPage.amplifyPractical { --amplify-hero: #f3f5f8; --amplify-edge: #cdd7e2; --amplify-accent: #003865; }
 .page.amplifyPage .hero { background: var(--amplify-hero); border: 1px solid var(--amplify-edge); border-radius: .75rem; }
 .page.amplifyPage .hero::before { width: 4.5rem; background: var(--amplify-accent); }
-.page.amplifyPage .hero h1, .page.amplifyPage :is(h2,h3) { color: #183247; font-weight: 600; }
+.page.amplifyPage .hero h1, .page.amplifyPage :is(h2,h3) { color:#003865; font-weight: 600; }
 .page.amplifyPage .eyebrow { color: #183247; letter-spacing: .06em; }
 .page.amplifyPage .hero a[class*="text-white"] { background: var(--pac-action, #005ea8); color: #fff; border-radius: .4rem; }
 .page.amplifyPage .hero a[class*="text-white"]:hover { background: var(--pac-action-hover, #004578); }
@@ -220,7 +220,7 @@
 /* Team collaboration uses restrained gray and warm reference surfaces. */
 .page.teamPage .hero { background: var(--pac-white, #ffffff); border: 1px solid var(--pac-border, #adb9c4); border-radius: .65rem; }
 .page.teamPage .hero::before { width: 4.5rem; background: var(--pac-action, #005ea8); }
-.page.teamPage :is(h1,h2,h3) { color: #183247; font-weight: 600; }
+.page.teamPage :is(h1,h2,h3) { color:#003865; font-weight: 600; }
 .page.teamPage .eyebrow { letter-spacing: .06em; }
 .page.teamPage .hero a[class*="text-white"] { border-radius: .4rem; }
 .page.teamPage .entryCards > article { background: var(--pac-white, #ffffff); border: 1px solid var(--pac-border, #adb9c4); border-top: 3px solid #003865; border-radius: .5rem; }

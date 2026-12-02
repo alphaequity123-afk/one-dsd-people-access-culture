@@ -1,7 +1,7 @@
 .page { color: #183247; background: #fff; }
 .content { max-width: 72rem; padding-block: 1.75rem 5rem; }
 .page :is(section, article)[id] { scroll-margin-top: 7rem; }
-.page :is(h2,h3,h4) { color: #183247; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.page :is(h2,h3,h4) { color:#003865; font-weight: 600; line-height: 1.3; text-wrap: balance; }
 .page h2 { font-size: clamp(1.65rem,3vw,2rem); margin: 0 0 1rem; }
 .page h3 { font-size: 1.3rem; margin: 0 0 .75rem; }
 .page h4 { font-size: 1.15rem; margin: 0 0 .85rem; }

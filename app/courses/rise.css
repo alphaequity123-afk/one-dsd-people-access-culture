@@ -2,7 +2,7 @@
    Google Sans Flex, navy accent, square surfaces. Reference: rise-course-redesign/HOW-RISE-COURSES-ARE-BUILT.md */
 .rise{--rz-accent:var(--r-navy,#003865);--rz-accent-2:var(--r-blue,#005a8b);--rz-green:var(--r-green,#78be20);--rz-ok:var(--r-green-text,#436e12);--rz-ink:var(--r-ink,#183247);--rz-muted:var(--r-muted,#52697b);--rz-line:#e3e8ec;--rz-band:#f3f5f7;--rz-side:#fafbfc;
   font-family:var(--r-font,system-ui,sans-serif);color:var(--rz-ink);font-size:1.0625rem;line-height:1.75}
-.rise h1,.rise h2,.rise h3,.rise h4{font-family:inherit;color:var(--rz-ink);letter-spacing:0}
+.rise h1,.rise h2,.rise h3,.rise h4{font-family:inherit;color:#003865;letter-spacing:0}
 .rise p{margin:0 0 1em}
 .rise .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .rise-cover-img{object-fit:cover}
@@ -202,7 +202,7 @@ html body main .rise .rise-lh{background:none!important;border:0!important;box-s
 html body main .rise .rise-side a.rise-side-head{display:block;padding:0 0 20px;border-left:0;background:#f3f5f8}
 html body main .rise .rise-side a.is-on,html body main .rise .rise-side a[aria-current=page]{background:#eceff2!important;color:var(--rz-ink)!important;border-left-color:var(--rz-accent)!important}
 html body main .rise .rise-statement p{font-size:1.5rem!important;font-weight:300!important;line-height:1.5!important;color:var(--rz-ink)!important}
-html body main .rise h1{color:var(--rz-ink)}
+html body main .rise h1{color:#003865}
 .rise-list-btn{display:none}
 @media (max-width:900px){
   html body main .rise .rise-menu-btn{display:none}

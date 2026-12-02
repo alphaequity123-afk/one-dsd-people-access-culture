@@ -705,7 +705,7 @@ details > summary {
 .learning-theme-links a { padding: .45rem 0; text-underline-offset: .3rem; color: #25485e; }
 .learning-theme-links a[aria-current] { font-weight: 700; text-decoration-thickness: 2px; }
 .learning-theme-note { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 1.5rem 0; margin-bottom: 1.5rem; border-bottom: 1px solid #d8dde1; }
-.learning-theme-note h2, .learning-theme-note h3, .learning-hub-reading h2 { color: #343a40; font-size: 1.3rem; font-weight: 600; }
+.learning-theme-note h2, .learning-theme-note h3, .learning-hub-reading h2 { color:#003865; font-size: 1.3rem; font-weight: 600; }
 .learning-theme-note p { margin: .65rem 0 0; line-height: 1.7; }
 .learning-theme-note > div + div { border-left: 2px solid #bec8d0; padding-left: 1.5rem; }
 .learning-hub-reading { padding: 1.25rem 1.5rem; background: #f6f7f8; margin-bottom: 1.5rem; }
