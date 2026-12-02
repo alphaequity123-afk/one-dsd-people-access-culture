@@ -4,7 +4,8 @@ const sameOrigin = vi.fn(() => true);
 const configured = vi.fn(() => ({ endpoint: "https://x.modal.run/speech", key: "k", secret: "s" }) as { endpoint: string; key: string; secret: string } | null);
 const speak = vi.fn(async () => new ReadableStream<Uint8Array>({ start(c) { c.enqueue(new TextEncoder().encode("{\"done\":true}\n")); c.close(); } }));
 vi.mock("@/lib/auth/mutation", () => ({ isSameOriginMutation: () => sameOrigin() }));
-vi.mock("@/lib/security/rate-limit", () => ({ consumeRequestLimit: async () => ({ allowed: true }) }));
+const limit = vi.fn(async () => ({ allowed: true }));
+vi.mock("@/lib/security/rate-limit", () => ({ consumeRequestLimit: () => limit() }));
 vi.mock("@/lib/intelligence/clone/voice", () => ({ reserveVoice: async () => true }));
 vi.mock("@/lib/intelligence/clone/hosted-voice", () => ({ hostedVoiceConfiguration: () => configured(), requestHostedVoice: () => speak() }));
 
@@ -27,5 +28,11 @@ describe("read-aloud for front doors without a voice key", () => {
     expect((await post({ text: "  " })).status).toBe(400);
     configured.mockReturnValue(null);
     expect((await post({ text: "Hi" })).status).toBe(503);
+  });
+  it("still reads aloud when the shared limit store can't be reached", async () => {
+    limit.mockRejectedValueOnce(new Error("store down"));
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect((await post({ text: "Hello." })).status).toBe(200);
+    quiet.mockRestore();
   });
 });
