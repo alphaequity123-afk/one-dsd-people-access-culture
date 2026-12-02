@@ -15,6 +15,7 @@ import "./source-readings.css";
 import "./hybrid-reading.css";
 import "./unified-borrowed.css";
 import "./recovered-theme.css";
+import "./text-standard.css";
 import "./page-ask.css";
 import "./print.css";
 import { ArticleLayoutMarker, ArticleLayoutScript } from "@/components/article-layout-marker";
