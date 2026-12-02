@@ -1,0 +1,30 @@
+/* Calm and quiet: plain text links, one recording, two tabs, folded sections. No icons. */
+.release{padding:8px 0 32px;border-bottom:1px solid #dce3e6}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.jump{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0 0 26px;font-size:16px}
+.jump a{padding:6px 0}
+.listen{margin:8px 0 34px;padding:20px 22px;background:#f5f8f9;border-radius:6px}
+.listenLabel{margin:0 0 10px !important;font-size:15px;color:#426174}
+.audio{width:100%;max-width:640px;display:block}
+.transcript{margin-top:10px;border-bottom:0 !important;padding:6px 0 0 !important}
+.transcript p{font-size:16px;line-height:1.75}
+.tabs{margin-top:8px}
+.tabList{display:flex;gap:4px;border-bottom:2px solid #ccd9df}
+.tab{font:inherit;font-size:17px;font-weight:600;color:#426174;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 16px;min-height:44px;cursor:pointer}
+.tab:hover{color:#173951}
+.tab[aria-selected="true"]{color:#173951;border-bottom-color:#78be21}
+.panel{padding-top:10px}
+.section summary{font-size:20px}
+.section h4{font-size:18px;line-height:1.4;font-weight:600;color:#254b63;margin:26px 0 12px}
+.practice{background:#faf6ef;border:1px solid #ece2d0;border-radius:6px;padding:4px 22px 6px;margin:22px 0}
+.practice h4{margin-top:16px !important}
+.person{border-top:1px solid #dce3e6;padding-top:6px;margin-top:22px}
+.steps{margin:6px 0 10px}
+.stepList{list-style:none;padding:0 !important;margin:0 !important}
+.step{border-left:3px solid #ccd9df;padding:2px 0 2px 16px !important;margin:0 0 14px}
+.step:last-child{border-left-color:#78be21}
+.step p{margin:0 0 6px !important}
+.stepLabel{font-weight:600;color:#254b63}
+.next{font:inherit;font-size:15px;font-weight:600;color:#245d7b;background:#fff;border:1px solid #9fb6c3;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+.next:hover{background:#f3f6f8;color:#102f44}
+.companion{margin-top:28px !important;font-size:16px}
