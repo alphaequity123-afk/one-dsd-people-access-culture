@@ -7,6 +7,7 @@ import { TRAINING_CREDIT_NOTICE } from "@/lib/program/learning-credit";
 import { COLLABORATION_FOCUSES, COLLABORATION_LEVELS, collaborationCourses, collaborationHref, normalizeCollaborationFilters } from "@/lib/learning/collaboration-collection";
 import styles from "./collaboration.module.css";
 import { Hub2More } from "@/components/hub2-choices";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export const metadata: Metadata = {
   title: "Teams and Cross-Collaboration",
@@ -62,7 +63,7 @@ export default async function CollaborationLearningPage({ searchParams }: { sear
 
       <section id="courses" className={styles.results} aria-labelledby="courses-title">
         <h2 id="courses-title">{selectedFocus?.title ?? "Explore the courses"}</h2>
-        {selectedFocus ? <p className={styles.example}>{selectedFocus.example}</p> : <p>Open a topic to explore its courses, or choose a path above to focus on a particular kind of work.</p>}
+        {selectedFocus ? <>{sentenceGroups(selectedFocus.example).map((part, n) => <p key={n} className={styles.example}>{part}</p>)}</> : <p>Open a topic to explore its courses, or choose a path above to focus on a particular kind of work.</p>}
         <p role="status" className={styles.count}>{visible.length} {visible.length === 1 ? "course" : "courses"}{selectedLevel ? ` · ${selectedLevel.title}` : " · All levels"}{selectedFocus ? ` · ${selectedFocus.title}` : " · All three paths"}</p>
         {!visible.length ? <div className={styles.empty}><h3>No courses are available in this selection.</h3><p>Choose another level or return to <Link href={collaborationHref()}>all collaboration learning</Link>.</p></div> : null}
         {COLLABORATION_FOCUSES.filter(focus => !filters.focus || focus.id === filters.focus).map(focus => {
@@ -70,7 +71,7 @@ export default async function CollaborationLearningPage({ searchParams }: { sear
           if (!rows.length) return null;
           const categories = [...new Set(rows.map(course => course.category))];
           return <section key={focus.id} className={styles.focusGroup} aria-label={`${focus.title}: course group`}>
-            {!selectedFocus ? <><h3>{focus.title}</h3><p>{focus.description}</p></> : null}
+            {!selectedFocus ? <><h3>{focus.title}</h3><>{sentenceGroups(focus.description).map((part, n) => <p key={n}>{part}</p>)}</></> : null}
             {categories.map(category => {
               const courses = rows.filter(course => course.category === category);
               // T84 is excluded; the public group describes the learning actually offered here.

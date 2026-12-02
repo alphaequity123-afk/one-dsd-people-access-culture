@@ -27,7 +27,7 @@ function download(name: string, text: string) {
 function ResourceList({ resources }: { resources: Resource[] }) {
   if (!resources.length) return null;
   return <ul>{resources.map(resource => <li key={`${resource.href}-${resource.title}`}>
-    <SourceLink href={resource.href}>{resource.title}</SourceLink>{resource.description && <p>{resource.description}</p>}
+    <SourceLink href={resource.href}>{resource.title}</SourceLink>{resource.description && <>{sentenceGroups(resource.description).map((part, n) => <p key={n}>{part}</p>)}</>}
   </li>)}</ul>;
 }
 
@@ -85,7 +85,7 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
       </section>
       <ol className="equity-decisions-path">{curriculum.modules.map(module => <li key={module.id}>
         <SourceLink href={`${base}/${module.id}`}><span>Part {Number(module.id)}</span><h2>{module.title}</h2></SourceLink>
-        <p>{module.deliverable}</p>
+        <>{sentenceGroups(module.deliverable).map((part, n) => <p key={n}>{part}</p>)}</>
         {hasReadyMedia(module) && <p>Video: about {Math.ceil(module.durationSeconds! / 60)} minutes, plus time for your own practice.</p>}
         {completed.includes(module.id) && <p>Marked complete on this browser.</p>}
       </li>)}</ol>
@@ -109,8 +109,8 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
       </section></FeaturedMediaPanel>}
       <CourseMediaSlot />
       {downloads}
-      <section><h2>{lesson.example.title}</h2><p>{lesson.example.situation}</p>
-        <details><summary>Work through the example</summary><p>{lesson.example.response}</p><p>{lesson.example.reason}</p></details>
+      <section><h2>{lesson.example.title}</h2><>{sentenceGroups(lesson.example.situation).map((part, n) => <p key={n}>{part}</p>)}</>
+        <details><summary>Work through the example</summary><>{sentenceGroups(lesson.example.response).map((part, n) => <p key={n}>{part}</p>)}</><>{sentenceGroups(lesson.example.reason).map((part, n) => <p key={n}>{part}</p>)}</></details>
       </section>
       <section aria-labelledby="practice"><h2 id="practice">Try a decision</h2>
         <fieldset><legend>{lesson.practice.question}</legend>{lesson.practice.options.map((option, number) => <label key={number}>
@@ -122,7 +122,7 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
       </section>
       <section aria-labelledby="apply"><h2 id="apply">Bring it into your work</h2>
         {lesson.practice.artifact && <p><strong>Take forward:</strong> {lesson.practice.artifact}</p>}
-        <p>{lesson.practice.reflection}</p>
+        <>{sentenceGroups(lesson.practice.reflection).map((part, n) => <p key={n}>{part}</p>)}</>
         <label htmlFor="reflection">Optional working note</label>
         <textarea id="reflection" rows={6} value={notes} onChange={event => setNotes(event.target.value)} aria-describedby="note-privacy"/>
         <p id="note-privacy">This note is not sent or automatically saved. Download it if you want to keep a copy. Do not include names, case details, health or personnel information, or other confidential information.</p>

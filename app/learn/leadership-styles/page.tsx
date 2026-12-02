@@ -9,6 +9,7 @@ import {
 } from "@/lib/content/leadership-styles-pathway";
 import styles from "./leadership-styles.module.css";
 import { ResourceDownloads } from "@/components/resource-downloads";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export const metadata: Metadata = {
   title: LEADERSHIP_PATHWAY_TITLE,
@@ -37,30 +38,30 @@ export default function LeadershipStylesPathwayPage() {
       <div className={styles.prose}>{PATHWAY_INTRO.slice(1).map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
       <p className={styles.prose}>Each lesson gives a working definition and its limits, a stronger and a harmful response to the same scenario, a second conflict example, an analysis of how the approach can promote or undermine equity and inclusion, including racial equity, strengths, weaknesses, opportunities and threats, when to use it and when not to, approaches that complement it, a practice exercise and review questions.</p>
       <h3>When a formal process applies</h3>
-      <p className={styles.prose}>{PATHWAY_PROCESSES}</p>
+      <>{sentenceGroups(PATHWAY_PROCESSES).map((part, n) => <p key={n} className={styles.prose}>{part}</p>)}</>
       <BoundaryNote />
     </Block>
 
     <Block id="foundations" title="Foundations: what leadership development must distinguish">
       <h3>{FOUNDATIONS.styleVsConflict.title}</h3>
-      <div className={styles.prose}>{FOUNDATIONS.styleVsConflict.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+      <div className={styles.prose}>{FOUNDATIONS.styleVsConflict.body.flatMap(item => sentenceGroups(item)).map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
       <p className={styles.prose}>So each lesson asks two questions:</p>
       <ol className={styles.ordered}>{FOUNDATIONS.styleVsConflict.questions.map(question => <li key={question}>{question}</li>)}</ol>
       <h3 id="situations">{FOUNDATIONS.situations.title}</h3>
-      <p className={styles.prose}>{FOUNDATIONS.situations.intro}</p>
+      <>{sentenceGroups(FOUNDATIONS.situations.intro).map((part, n) => <p key={n} className={styles.prose}>{part}</p>)}</>
       <div className={styles.tableWrap}><table className={styles.table}>
         <caption>Kinds of situations and the leader&apos;s main responsibility in each</caption>
         <thead><tr><th scope="col">Situation</th><th scope="col">Main leadership responsibility</th></tr></thead>
         <tbody>{FOUNDATIONS.situations.rows.map(row => <tr key={row.situation}><th scope="row">{row.situation}</th><td>{row.responsibility}</td></tr>)}</tbody>
       </table></div>
-      <p className={styles.prose}>{FOUNDATIONS.situations.closing}</p>
+      <>{sentenceGroups(FOUNDATIONS.situations.closing).map((part, n) => <p key={n} className={styles.prose}>{part}</p>)}</>
       <h3 id="equity-and-inclusion">{FOUNDATIONS.equityInclusion.title}</h3>
-      <div className={styles.prose}>{FOUNDATIONS.equityInclusion.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+      <div className={styles.prose}>{FOUNDATIONS.equityInclusion.body.flatMap(item => sentenceGroups(item)).map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
     </Block>
 
     <Block id="common-scenario" title={`The common scenario: “${COMMON_SCENARIO.title}”`}>
       <p className={styles.prose}>{COMMON_SCENARIO.intro} This situation is fictional.</p>
-      <div className={styles.callout}>{COMMON_SCENARIO.situation.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+      <div className={styles.callout}>{COMMON_SCENARIO.situation.flatMap(item => sentenceGroups(item)).map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
       <h3>What the leader must address</h3>
       <Bullets items={COMMON_SCENARIO.matters} />
       <p className={`${styles.prose} mt-4`}>{COMMON_SCENARIO.note}</p>
@@ -71,13 +72,13 @@ export default function LeadershipStylesPathwayPage() {
       <p className={styles.prose}>The approaches are grouped by a curriculum judgment about equity. The groups describe patterns of behavior, not people. Anyone can use several approaches, and the same person may lead differently in different situations.</p>
       {CONDUCIVE_GROUPS.map(group => <div key={group.id} id={`group-${group.id}`}>
         <h3>{group.title}</h3>
-        <p className={styles.prose}>{group.body}</p>
+        <>{sentenceGroups(group.body).map((part, n) => <p key={n} className={styles.prose}>{part}</p>)}</>
         <StyleCards group={group.id} />
       </div>)}
     </Block>
 
     <Block id="conducive" title="Which approaches are most conducive to equity?">
-      <div className={styles.prose}>{CONDUCIVE_SUMMARY.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+      <div className={styles.prose}>{CONDUCIVE_SUMMARY.flatMap(item => sentenceGroups(item)).map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
       <ul className={styles.list}>{CONDUCIVE_GROUPS.map(group => <li key={group.id}><strong>{group.title}:</strong> {group.body}</li>)}</ul>
       <p className={`${styles.prose} mt-4`}>See how these combine in practice in <Link className="underline" href={LEADERSHIP_PATHWAY_PAGES.lifecycle.href}>{LEADERSHIP_PATHWAY_PAGES.lifecycle.title.toLowerCase()}</Link>.</p>
     </Block>

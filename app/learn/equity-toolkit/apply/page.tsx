@@ -2,6 +2,7 @@ import Link from "@/components/app-link";
 import styles from "../../learning-family.module.css";
 import { requestedContentScope } from "@/lib/product/request-context";
 import { redirect } from "next/navigation";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export const metadata = { title: "Apply the toolkit to your DSD work" };
 
@@ -40,7 +41,7 @@ function ChoiceGroup({ title, description, items }: {
 }) {
   return <details className="rounded-xl border border-line bg-white p-5 open:pb-6">
     <summary className="cursor-pointer text-xl font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">{title}</summary>
-    <p className="mt-3 text-[#405766]">{description}</p>
+    <>{sentenceGroups(description).map((part, n) => <p key={n} className="mt-3 text-[#405766]">{part}</p>)}</>
     <ul className="mt-4 grid gap-x-8 gap-y-0 md:grid-cols-2">
       {items.map(([label, file]) => <li key={file} className="border-t border-line py-3">
         <Link className="font-medium underline underline-offset-4" href={`/toolkit-work/${file}`}>{label}</Link>

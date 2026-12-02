@@ -8,6 +8,7 @@ import type { StaffProgramScope } from "@/lib/content/staff-publications";
 import { additionsNotInResearch, type CommunityResearch } from "@/lib/content/community-research-policy";
 import { communityPagePublished } from "@/lib/content/cultural-intelligence-publication";
 import { NATIVE_DEFERENCE_COMMUNITY_IDS } from "@/lib/content/community-presentation";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 // Exact JSON.stringify pin for the independently reviewed 39-entry selection.
 // Future data changes require renewed factual, rights and publication review.
@@ -29,7 +30,7 @@ function Photo({ photo }: { photo: CommunityPhoto }) {
 
 function ClaimContent({ item }: { item: CommunityClaim }) {
   return <>
-    <p>{item.text}</p>
+    {sentenceGroups(item.text).map((t,n)=><p key={n}>{t}</p>)}
     {item.photo && <Photo photo={item.photo} />}
     <p>Sources: {item.citations.map((source, index) => <span key={`${source.href}-${index}`}>{index > 0 ? "; " : ""}<SourceLink href={source.href}>{source.label}</SourceLink></span>)}</p>
   </>;

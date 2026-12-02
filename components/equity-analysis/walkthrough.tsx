@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore, type ChangeEvent, type ReactNode } from "react";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 import Link from "@/components/app-link";
 import { useRouter } from "next/navigation";
 import { useProgramContext } from "@/components/program-context";
@@ -286,7 +287,7 @@ function KindCard({ title, meta, body, onClick }: { title: string; meta: string;
   return (
     <button type="button" onClick={onClick} className="card block w-full cursor-pointer text-left transition-colors hover:border-navy">
       <h3 className="m-0 text-xl font-bold">{title}</h3>
-      <p className="m-0 mt-1 text-xs font-semibold uppercase tracking-wide text-muted">{meta}</p>
+      <>{sentenceGroups(meta).map((part, n) => <p key={n} className="m-0 mt-1 text-xs font-semibold uppercase tracking-wide text-muted">{part}</p>)}</>
       <p className="mt-3 text-sm">{body}</p>
       <span className="font-semibold text-navy-mid">Start</span>
     </button>
@@ -303,13 +304,13 @@ function StepScreen({ step, index, count, kind, answers, showErrors, onChange, o
       <aside className="lg:order-1 lg:col-span-2">
         <div className="card">
           <p className="kicker m-0">{step.number === 0 ? "Before you write" : step.number === 9 ? "The decision" : `Toolkit step ${step.number}`}</p>
-          <p className="mt-3 text-lg leading-relaxed">{step.teach.lead}</p>
+          <>{sentenceGroups(step.teach.lead).map((part, n) => <p key={n} className="mt-3 text-lg leading-relaxed">{part}</p>)}</>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">
             {step.teach.points.map((p) => <li key={p}>{p}</li>)}
           </ul>
           <div className="notice notice--warn mt-5 text-sm">
             <p className="m-0 font-semibold">Watch for</p>
-            <p className="m-0 mt-1">{step.teach.watchFor}</p>
+            <>{sentenceGroups(step.teach.watchFor).map((part, n) => <p key={n} className="m-0 mt-1">{part}</p>)}</>
           </div>
         </div>
       </aside>

@@ -4,6 +4,7 @@ import Link from "@/components/app-link";
 
 import { culturalLeadershipLessons } from "@/lib/content/cultural-leadership-learning";
 import { LEADERSHIP_PATHWAY_HREF } from "@/lib/content/leadership-styles-pathway";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 /** A self-directed practice sequence; no responses, scores or personal records are collected. */
 export function CulturalLeadershipCurriculum() {
@@ -16,8 +17,8 @@ export function CulturalLeadershipCurriculum() {
       <div className="mt-4 max-w-4xl space-y-4 leading-7">
         <p className="font-semibold">{lesson.question}</p>
         <div><h4 className="font-semibold">What you can practice</h4><ul className="mt-2 list-disc space-y-1 pl-6">{lesson.outcomes.map(item => <li key={item}>{item}</li>)}</ul></div>
-        {lesson.reading.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-        <div className="rounded-lg bg-slate-50 p-4"><h4 className="font-semibold">A situation to work through</h4><p className="mt-2">{lesson.scenario}</p></div>
+        {lesson.reading.flatMap(item => sentenceGroups(item)).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        <div className="rounded-lg bg-slate-50 p-4"><h4 className="font-semibold">A situation to work through</h4><>{sentenceGroups(lesson.scenario).map((part, n) => <p key={n} className="mt-2">{part}</p>)}</></div>
         <div><h4 className="font-semibold">Try it</h4><ol className="mt-2 list-decimal space-y-2 pl-6">{lesson.practice.map(item => <li key={item}>{item}</li>)}</ol></div>
         <p><strong>Reflect:</strong> {lesson.check}</p>
       </div>

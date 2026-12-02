@@ -88,7 +88,7 @@ function Disability({ research, access }: { research: CommunityResearch; access:
   const { disability } = research;
   return <section id="research-disability" aria-labelledby="research-disability-title">
     <h2 id="research-disability-title">Disability and access</h2>
-    <p>{disability.intro}</p>
+    {sentenceGroups(disability.intro).map((t,n)=><p key={n}>{t}</p>)}
     <h3>Questions to ask the person</h3>
     <ul>{disability.questions.map((question, index) => <li key={index}>{question}</li>)}</ul>
     {access ? <><ContextBlock context={access.whoDefines} /><ContextBlock context={access.whatTheLabelUnlocks} /></> : null}
@@ -107,7 +107,7 @@ function DirectoryGroup({ title, entries, pointers, open }: { title: string; ent
       <SourceLink href={entry.href}>{entry.linkLabel ?? entry.name}</SourceLink>
       {entry.linkLabel ? <p className="community-research-entry-name">{entry.name}</p> : null}
       <p className="community-research-meta">{entry.type} · {entry.location}</p>
-      <p>{entry.purpose}</p>
+      {sentenceGroups(entry.purpose).map((t,n)=><p key={n}>{t}</p>)}
     </li>)}</ul>
     {pointers.length ? <p>Also see {pointers.map((item, index) => <span key={item.name}>{index > 0 ? ", " : ""}<SourceLink href={`#research-institution-${slug(item.name)}`}>{item.name}</SourceLink></span>)} under Institutions and history.</p> : null}
   </Disclosure>;
@@ -123,7 +123,7 @@ function Directory({ research }: { research: CommunityResearch }) {
   ] as const;
   return <section id="research-organizations" aria-labelledby="research-organizations-title">
     <h2 id="research-organizations-title">Organizations and media</h2>
-    <p>{intro}</p>
+    {sentenceGroups(intro).map((t,n)=><p key={n}>{t}</p>)}
     <p>These are starting points for learning. Check current services and eligibility with the organization before making a connection.</p>
     <Sources sources={sources} />
     {groups.map((group, index) => {

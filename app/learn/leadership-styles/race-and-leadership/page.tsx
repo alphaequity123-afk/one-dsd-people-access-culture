@@ -4,6 +4,7 @@ import { Block, BoundaryNote, Bullets, PathwayEyebrow, PathwayShell, SectionNav 
 import { LEADERSHIP_PATHWAY_PAGES, LEADERSHIP_PATHWAY_TITLE, RACE_SECTION } from "@/lib/content/leadership-styles-pathway";
 import styles from "../leadership-styles.module.css";
 import { ResourceDownloads } from "@/components/resource-downloads";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 const page = LEADERSHIP_PATHWAY_PAGES.race;
 
@@ -25,9 +26,9 @@ export default function RaceAndLeadershipPage() {
       <p className={`${styles.prose} font-semibold`}>{part.question}</p>
       <Bullets items={part.checks} />
       <h3>What it can look like</h3>
-      <p className={styles.callout}>{part.example}</p>
+      <>{sentenceGroups(part.example).map((part, n) => <p key={n} className={styles.callout}>{part}</p>)}</>
       <h3>What an institution can do</h3>
-      <p className={styles.prose}>{part.institution}</p>
+      <>{sentenceGroups(part.institution).map((part, n) => <p key={n} className={styles.prose}>{part}</p>)}</>
     </Block>)}
     <BoundaryNote />
     <nav className={styles.pager} aria-label="Pathway pages">

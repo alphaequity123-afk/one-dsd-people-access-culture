@@ -18,6 +18,7 @@ import { loadPublishedEditableSurfaces } from "@/lib/content/editable-surfaces";
 import { requestedContentScope } from "@/lib/product/request-context";
 import { culturalIntelligenceHubAvailable } from "@/lib/content/cultural-intelligence-publication";
 import { TRAINING_CREDIT_NOTICE } from "@/lib/program/learning-credit";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export const dynamic="force-dynamic";
 export const metadata:Metadata={title:"Intercultural learning in everyday work"};
@@ -71,12 +72,12 @@ export default async function InterculturalLearningPage({searchParams}:{searchPa
         return <section key={stop.id} id={stop.id} className={`${styles.journeyFocus} border-t border-line`} aria-labelledby={stop.id+"-title"}>
           <p className="kicker">A focus for your learning</p>
           <h2 id={stop.id+"-title"} className="mt-2 text-3xl font-semibold">{stop.title}</h2>
-          <p className="mt-4 max-w-4xl text-lg leading-8">{stop.purpose}</p>
+          <>{sentenceGroups(stop.purpose).map((part, n) => <p key={n} className="mt-4 max-w-4xl text-lg leading-8">{part}</p>)}</>
           <div className="mt-6 grid gap-8 lg:grid-cols-2">
             <div className="space-y-6">
               <details className="rounded-xl border border-slate-300 p-5"><summary className="cursor-pointer font-semibold">What you can practice</summary><ul className="mt-4 list-disc space-y-3 pl-5">{stop.objectives.map(objective=><li key={objective}>{objective}</li>)}</ul></details>
-              <div className="rounded-xl bg-[#f4f6f8] p-6"><h3 className="text-xl font-semibold">An everyday example</h3><p className="mt-3 leading-7">{stop.example}</p></div>
-              <EngagementLearningScene focus={stop.id} /><div><h3 className="text-xl font-semibold">Try it in your work</h3><p className="mt-3 leading-7">{stop.practice}</p><p className="mt-4 font-medium">{stop.reflection}</p><p className="mt-3 text-sm leading-6"><strong>Something to carry forward:</strong> {stop.evidence}</p></div>
+              <div className="rounded-xl bg-[#f4f6f8] p-6"><h3 className="text-xl font-semibold">An everyday example</h3><>{sentenceGroups(stop.example).map((part, n) => <p key={n} className="mt-3 leading-7">{part}</p>)}</></div>
+              <EngagementLearningScene focus={stop.id} /><div><h3 className="text-xl font-semibold">Try it in your work</h3><>{sentenceGroups(stop.practice).map((part, n) => <p key={n} className="mt-3 leading-7">{part}</p>)}</><>{sentenceGroups(stop.reflection).map((part, n) => <p key={n} className="mt-4 font-medium">{part}</p>)}</><p className="mt-3 text-sm leading-6"><strong>Something to carry forward:</strong> {stop.evidence}</p></div>
               <div className="flex flex-wrap gap-4"><Link className="font-semibold underline" href={LEARNING_JOURNEY_HREF+"#practice-notebook"}>See the published practice prompts</Link><Link className="underline" href="/ask">Browse published ASK topics</Link></div>
             </div>
             <div className="rounded-xl border border-line p-6">

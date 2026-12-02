@@ -12,6 +12,7 @@ import { WaterFigure, WaterLessonOpening, WaterLessonPodcast, WaterLessonPractic
 import { CourseMediaSlot } from "@/components/course-media-for-page";
 import { waterLesson, waterModuleId, waterPractice, waterRecall } from "@/lib/content/water-curriculum";
 import { WaterLearningAssistant } from "@/components/water-learning-assistant";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export async function generateMetadata({ params }: { params: Promise<{ module: string }> }): Promise<Metadata> {
   const { module: slug } = await params;
@@ -35,13 +36,13 @@ export default async function WaterModulePage({ params }: { params: Promise<{ mo
     <h1 id="top">{current.title}</h1>
     {/* With a podcast, it sits right under the title and goal; the photograph follows it. */}
     {lesson?.podcast ? <>
-      <p className="community-opening">{current.goal}</p>
+      <>{sentenceGroups(current.goal).map((part, n) => <p key={n} className="community-opening">{part}</p>)}</>
       <WaterLessonPodcast lesson={lesson} moduleTitle={current.title} />
       <CourseMediaSlot />
       {hero && <WaterFigure image={hero} priority />}
     </> : <>
       {hero && <WaterFigure image={hero} priority />}
-      <p className="community-opening">{current.goal}</p>
+      <>{sentenceGroups(current.goal).map((part, n) => <p key={n} className="community-opening">{part}</p>)}</>
       <CourseMediaSlot />
     </>}
     <WaterLessonOpening practice={practice} recall={waterRecall(id)} previousTitle={previous?.title} previousNumber={previous?.number} />
@@ -50,7 +51,7 @@ export default async function WaterModulePage({ params }: { params: Promise<{ mo
     <WaterModuleBody markdown={current.body} notesKey={`water-we-swim-in-notes-${current.number}`} images={chapterImages(lesson)} />
     <WaterLessonPractice practice={practice} moduleTitle={current.title} moduleNumber={current.number} />
     <WaterLearningAssistant unit={current.slug} />
-    <p>{WATER_SUPPORT}</p>
+    <>{sentenceGroups(WATER_SUPPORT).map((part, n) => <p key={n}>{part}</p>)}</>
     <nav className="course-next" aria-label="Course modules">
       {previous ? <Link href={`${WATER_COURSE_HREF}/${previous.slug}`}>Previous: {previous.title}</Link> : <Link href={WATER_COURSE_HREF}>Course overview</Link>}
       {next ? <Link href={`${WATER_COURSE_HREF}/${next.slug}`}>Next: {next.title}</Link> : <Link href={`${WATER_COURSE_HREF}/essay`}>Read the full essay</Link>}

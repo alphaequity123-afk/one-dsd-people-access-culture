@@ -6,6 +6,7 @@ import { readingPathways } from '@/lib/content/reading-pathways';
 import { readingSections } from '@/lib/content/reading-collection';
 import styles from '../reading.module.css';
 import { ResourceDownloads } from "@/components/resource-downloads";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 export const metadata={title:'Put a reading to work'};
 export default function ReadingPathwaysPage(){
  return <div className={styles.page}><div className={styles.body}><Link className={styles.back} href="/learn/readings">Books and ideas for your work</Link></div>
@@ -15,7 +16,7 @@ export default function ReadingPathwaysPage(){
  <nav aria-label="Reading questions"><ul>{readingPathways.map(path=><li key={path.section}><SourceLink href={`#collection-${path.section}`}>{path.title}</SourceLink></li>)}</ul></nav>
  {readingPathways.map(path=><section id={`collection-${path.section}`} key={path.section} className={styles.path}>
  <p className={styles.label}>{readingSections[path.section-1]}</p><h2>{path.title}</h2><p><strong>{path.question}</strong></p>
- <p>{path.tryIt}</p><h3>Check your thinking</h3><p>{path.check}</p>
+ <>{sentenceGroups(path.tryIt).map((part, n) => <p key={n}>{part}</p>)}</><h3>Check your thinking</h3><>{sentenceGroups(path.check).map((part, n) => <p key={n}>{part}</p>)}</>
  <p><Link href={`/learn/readings?section=${path.section}`}>Choose readings from this collection</Link></p>
  <ul><li><Link href={`/courses/${path.course}`}>{path.courseTitle}</Link></li><li><Link href={path.tool}>{path.toolTitle}</Link></li></ul>
  </section>)}

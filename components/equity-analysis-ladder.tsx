@@ -1,5 +1,6 @@
 import Link from "@/components/app-link";
 import { ExplainerVideo } from "@/components/explainer-video";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 /** One way to analyze a decision, scaled by depth. Shared by Practice, the toolkit and equity reviews. */
 const RUNGS = [
@@ -30,10 +31,10 @@ export function EquityAnalysisLadder({ headingLevel = 2 }: { headingLevel?: 2 | 
     <p className="max-w-3xl">Equity analysis scales with the stakes. Most decisions need a short, honest check; a few need sustained attention from several people. Each level below points to the next, so you can start small and go deeper only when the work calls for it. When DHS policy requires a full equity analysis, a quick check does not satisfy it: see <Link href="/equity-policy">the DHS equity analysis policy</Link>.</p>
     <ol className="grid gap-4 md:grid-cols-3">
       {RUNGS.map(rung => <li key={rung.level} className="space-y-2 rounded-lg border border-line p-4">
-        <p className="kicker">{rung.time}</p>
+        <>{sentenceGroups(rung.time).map((part, n) => <p key={n} className="kicker">{part}</p>)}</>
         <RungHeading className="text-xl font-extrabold">{rung.level}</RungHeading>
-        <p>{rung.who}</p>
-        <p className="text-muted">{rung.next}</p>
+        <>{sentenceGroups(rung.who).map((part, n) => <p key={n}>{part}</p>)}</>
+        <>{sentenceGroups(rung.next).map((part, n) => <p key={n} className="text-muted">{part}</p>)}</>
         <p className="flex flex-col gap-1"><Link className="font-semibold" href={rung.href}>{rung.label}</Link>{"extra" in rung ? <Link href={rung.extra.href}>{rung.extra.label}</Link> : null}</p>
       </li>)}
     </ol>

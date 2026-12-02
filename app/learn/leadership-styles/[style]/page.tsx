@@ -10,6 +10,7 @@ import {
 } from "@/lib/content/leadership-styles-pathway";
 import styles from "../leadership-styles.module.css";
 import { ResourceDownloads } from "@/components/resource-downloads";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export const dynamicParams = false;
 
@@ -44,7 +45,7 @@ export default async function LeadershipStylePage({ params }: { params: Promise<
     <SectionNav label="Lesson sections" items={STYLE_SECTIONS.map(section => ({ href: `#${section.id}`, title: section.title }))} />
 
     <Block id="how-it-works" title="Working definition and boundaries">
-      <div className={styles.prose}>{lesson.definition.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+      <div className={styles.prose}>{lesson.definition.flatMap(item => sentenceGroups(item)).map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
       <h3>What it is not</h3>
       <Bullets items={lesson.isNot} />
     </Block>
@@ -52,7 +53,7 @@ export default async function LeadershipStylePage({ params }: { params: Promise<
     <Block id="common-scenario" title={`The common scenario: “${COMMON_SCENARIO.title}”`}>
       <details className={styles.callout}>
         <summary className="cursor-pointer font-semibold">Read the fictional scenario</summary>
-        {COMMON_SCENARIO.situation.map(paragraph => <p key={paragraph} className="mt-3">{paragraph}</p>)}
+        {COMMON_SCENARIO.situation.flatMap(item => sentenceGroups(item)).map(paragraph => <p key={paragraph} className="mt-3">{paragraph}</p>)}
       </details>
       <p className={styles.prose}>Here is how this approach might respond. These responses illustrate tendencies and choices, not scripts that predict how anyone would act.</p>
       <div className={styles.quotes}>
@@ -62,11 +63,11 @@ export default async function LeadershipStylePage({ params }: { params: Promise<
     </Block>
 
     <Block id="conflict" title={`How it resolves another conflict: ${lesson.conflict.title}`}>
-      <p className={styles.callout}>{lesson.conflict.situation}</p>
+      <>{sentenceGroups(lesson.conflict.situation).map((part, n) => <p key={n} className={styles.callout}>{part}</p>)}</>
       <h3>How this approach tends to handle it</h3>
-      <p className={styles.prose}>{lesson.conflict.tendency}</p>
+      <>{sentenceGroups(lesson.conflict.tendency).map((part, n) => <p key={n} className={styles.prose}>{part}</p>)}</>
       <h3>A stronger resolution</h3>
-      <p className={styles.prose}>{lesson.conflict.stronger}</p>
+      <>{sentenceGroups(lesson.conflict.stronger).map((part, n) => <p key={n} className={styles.prose}>{part}</p>)}</>
     </Block>
 
     <Block id="equity" title="How it can promote or undermine equity and inclusion">
@@ -107,7 +108,7 @@ export default async function LeadershipStylePage({ params }: { params: Promise<
     </Block>
 
     <Block id="practice" title="Practice exercise and review">
-      <p className={styles.callout}>{lesson.practice.situation}</p>
+      <>{sentenceGroups(lesson.practice.situation).map((part, n) => <p key={n} className={styles.callout}>{part}</p>)}</>
       <Steps items={lesson.practice.steps} />
       <h3>Review prompts</h3>
       <Bullets items={lesson.review} />

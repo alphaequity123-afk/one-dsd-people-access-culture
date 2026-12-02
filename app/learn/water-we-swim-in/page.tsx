@@ -11,6 +11,7 @@ import { heroOf, WaterCompanionPodcast, WaterCoursePath, WaterFigure } from "@/c
 import { waterCompanion, waterLesson, waterModuleId } from "@/lib/content/water-curriculum";
 import { WaterLearningAssistant } from "@/components/water-learning-assistant";
 import "@/components/water-curriculum.css";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export const metadata: Metadata = { title: WATER_COURSE_TITLE };
 
@@ -38,7 +39,7 @@ export default async function WaterCoursePage() {
         {hero && <img src={hero.src} alt="" width={hero.width} height={hero.height} loading="lazy" decoding="async" />}
         <div className="water-card-body">
           <h3><Link href={`${WATER_COURSE_HREF}/${module.slug}`}>Module {module.number}: {module.title}</Link></h3>
-          <p>{module.goal}</p>
+          <>{sentenceGroups(module.goal).map((part, n) => <p key={n}>{part}</p>)}</>
           <p>About {module.minutes} minutes{lesson?.podcast ? `, with a ${Math.max(1, Math.round(lesson.podcast.durationSeconds / 60))}-minute podcast` : ""}.</p>
         </div>
       </li>;
@@ -46,6 +47,6 @@ export default async function WaterCoursePage() {
     {closingPhoto && <WaterFigure image={closingPhoto} />}
     <h2>Go further</h2>
     <p><Link href={`${WATER_COURSE_HREF}/essay`}>Read the full essay</Link>, with every source the course draws on.</p>
-    <p>{WATER_SUPPORT}</p>
+    <>{sentenceGroups(WATER_SUPPORT).map((part, n) => <p key={n}>{part}</p>)}</>
   </div></div>;
 }

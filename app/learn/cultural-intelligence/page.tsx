@@ -19,6 +19,7 @@ import { LEADERSHIP_PATHWAY_HREF } from "@/lib/content/leadership-styles-pathway
 import { EditableSurfaceRegion, prepareEditableSurface } from "@/components/editable-surface";
 import { Hub2Choices, Hub2More } from "@/components/hub2-choices";
 import styles from "../learning-family.module.css";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -70,7 +71,7 @@ export default async function CulturalIntelligencePage() {
             <p className="mt-4"><Link className="font-semibold underline" href="/learn/intercultural/curriculum">Start the intercultural learning path</Link></p>
           </>}
           {orderedCourseGroups.map(group => <details key={group.id} className="mt-6 rounded-xl border border-line p-5"><summary className="cursor-pointer font-semibold">{group.title}</summary>
-            <p className="mt-4 leading-7">{group.intro}</p>
+            <>{sentenceGroups(group.intro).map((part, n) => <p key={n} className="mt-4 leading-7">{part}</p>)}</>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">{group.courses.map(course => <li key={course.href}><Link className="underline" href={course.href}>{course.title}</Link></li>)}</ul>
           </details>)}
           {courseGroups.length === 0 && <p className="mt-4">No courses are available here right now.</p>}
@@ -101,7 +102,7 @@ export default async function CulturalIntelligencePage() {
           <p className="mt-3 max-w-4xl leading-7">{text("applyRoutine")}</p>
           {interculturalAvailable && <p className="mt-4"><Link className="font-semibold underline" href="/learn/intercultural/curriculum">Practice a decision in the learning path</Link></p>}
           {resources.length > 0 && <><h3 className="mt-6 text-xl font-semibold">Related tools</h3><ul className="mt-3 space-y-2">{resources.map(resource => <li key={resource.href}><Link className="underline" href={resource.href}>{resource.title}</Link></li>)}</ul></>}
-          {facilitation.length > 0 && <><h3 className="mt-6 text-xl font-semibold">Practice with other people</h3><p className="mt-2 max-w-4xl leading-7">Use these resources to connect a group discussion with a decision in your work, including the evidence, perspectives and responsibilities that need consideration.</p><ul className="mt-3 space-y-3">{facilitation.map(route => <li key={route.href}><Link className="underline" href={route.href}>{route.title}</Link><p className="mt-1">{route.use}</p></li>)}</ul></>}
+          {facilitation.length > 0 && <><h3 className="mt-6 text-xl font-semibold">Practice with other people</h3><p className="mt-2 max-w-4xl leading-7">Use these resources to connect a group discussion with a decision in your work, including the evidence, perspectives and responsibilities that need consideration.</p><ul className="mt-3 space-y-3">{facilitation.map(route => <li key={route.href}><Link className="underline" href={route.href}>{route.title}</Link><>{sentenceGroups(route.use).map((part, n) => <p key={n} className="mt-1">{part}</p>)}</></li>)}</ul></>}
         </Hub2More>
         <Hub2More id="leaders" headingId="leaders-title" title="For leaders">
           <p className="mt-4 max-w-4xl leading-7"><Link className="font-semibold underline" href={LEADERSHIP_PATHWAY_HREF}>Explore the leadership styles pathway</Link>: sixteen approaches, how each one handles conflict and affects equity and inclusion, scenarios, a practice rubric and a capstone.</p>
@@ -129,9 +130,9 @@ export default async function CulturalIntelligencePage() {
             {culturalMultidisciplinary.progression.map(paragraph => <p className="leading-7" key={paragraph}>{paragraph}</p>)}
             <h3 className="text-xl font-semibold">{culturalMultidisciplinary.lensesTitle}</h3>
             <ul className="grid gap-4 md:grid-cols-2">
-              {culturalMultidisciplinary.lenses.map(lens => <li className="rounded-xl border border-line p-4" key={lens.title}><h4 className="font-semibold">{lens.title}</h4><p>{lens.body}</p></li>)}
+              {culturalMultidisciplinary.lenses.map(lens => <li className="rounded-xl border border-line p-4" key={lens.title}><h4 className="font-semibold">{lens.title}</h4><>{sentenceGroups(lens.body).map((part, n) => <p key={n}>{part}</p>)}</></li>)}
             </ul>
-            <p className="leading-7">{culturalMultidisciplinary.closing}</p>
+            <>{sentenceGroups(culturalMultidisciplinary.closing).map((part, n) => <p key={n} className="leading-7">{part}</p>)}</>
             <details className="rounded-xl border border-line p-5">
             <summary className="cursor-pointer font-semibold">Explore sources behind these perspectives</summary>
             <ul className="mt-4 space-y-2">
@@ -146,7 +147,7 @@ export default async function CulturalIntelligencePage() {
           <ul className="mt-6 grid gap-5 md:grid-cols-2">{frameworks.map(framework => <li key={framework.id} className="rounded-xl border border-line p-5">
             <h3 className="text-xl font-semibold">{framework.name}</h3>
             <p className="mt-1 text-sm">{framework.kind}</p>
-            <p className="mt-3 leading-7">{framework.contributes}</p>
+            <>{sentenceGroups(framework.contributes).map((part, n) => <p key={n} className="mt-3 leading-7">{part}</p>)}</>
             <ul className="mt-3 space-y-1">{framework.links.map(link => <li key={link.href}><Link className="underline" href={link.href}>{link.title}</Link></li>)}</ul>
           </li>)}</ul>
         </Hub2More>}

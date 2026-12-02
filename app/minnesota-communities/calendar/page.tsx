@@ -7,6 +7,7 @@ import { calendarMonthHref, CALENDAR_ICS_PATH, dateCovers, dateStateKind, dateSt
 import { ResearchInline } from "@/components/research-markdown";
 import "@/components/community-editorial.css";
 import "@/components/community-research-sections.css";
+import { sentenceGroups } from "@/lib/text/paragraphs";
 
 export const metadata: Metadata = { title: "One DSD Culture Calendar (Minnesota Communities)" };
 
@@ -32,7 +33,7 @@ function Entry({ entry, date, open }: { entry: CalendarEntry; date?: CalendarDat
       </span>
     </summary>
     <div>
-      <p>{entry.capsule}</p>
+      {sentenceGroups(entry.capsule).map((t,n)=><p key={n}>{t}</p>)}
       {entry.alsoKnownAs.length ? <p>Also known as: {entry.alsoKnownAs.join("; ")}</p> : null}
       {entry.dateRule ? <p><strong>How the date is set.</strong> {entry.dateRule}</p> : null}
       {entry.whatItMarks ? <p><strong>What it marks.</strong> {entry.whatItMarks}</p> : null}
