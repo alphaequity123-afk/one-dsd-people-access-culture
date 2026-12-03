@@ -30,6 +30,8 @@ export const KNOWN_PROGRAMS = [
   "245D licensed home and community-based services", "Housing Stabilization Services", "Medical Assistance home care",
   "Mental health targeted case management", "Relocation service coordination", "Integrated community supports",
   "Customized living", "Minnesota Olmstead Plan",
+  "Disability Benefits 101", "Disability Hub MN", "Home and community-based services",
+  "Nonemergency medical transportation", "Person-centered planning",
 ] as const;
 
 /** Short forms people write in documents, each mapped to a program's full name. Only unambiguous forms are listed. */

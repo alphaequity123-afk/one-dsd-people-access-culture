@@ -15,10 +15,10 @@ export function CulturalLeadershipCurriculum() {
       <summary className="cursor-pointer text-lg font-semibold">{lesson.title}</summary>
       <div className="mt-4 max-w-4xl space-y-4 leading-7">
         <p className="font-semibold">{lesson.question}</p>
-        <div><h4 className="font-semibold">What you can practice</h4><ul className="mt-2 list-disc space-y-1 pl-6">{lesson.outcomes.map(item => <li key={item}>{item}</li>)}</ul></div>
+        <div><h4 className="font-semibold">What you can practice<span className="sr-only">{`: ${lesson.title}`}</span></h4><ul className="mt-2 list-disc space-y-1 pl-6">{lesson.outcomes.map(item => <li key={item}>{item}</li>)}</ul></div>
         {lesson.reading.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-        <div className="rounded-lg bg-slate-50 p-4"><h4 className="font-semibold">A situation to work through</h4><p className="mt-2">{lesson.scenario}</p></div>
-        <div><h4 className="font-semibold">Try it</h4><ol className="mt-2 list-decimal space-y-2 pl-6">{lesson.practice.map(item => <li key={item}>{item}</li>)}</ol></div>
+        <div className="rounded-lg bg-slate-50 p-4"><h4 className="font-semibold">A situation to work through<span className="sr-only">{`: ${lesson.title}`}</span></h4><p className="mt-2">{lesson.scenario}</p></div>
+        <div><h4 className="font-semibold">Try it<span className="sr-only">{`: ${lesson.title}`}</span></h4><ol className="mt-2 list-decimal space-y-2 pl-6">{lesson.practice.map(item => <li key={item}>{item}</li>)}</ol></div>
         <p><strong>Reflect:</strong> {lesson.check}</p>
       </div>
     </details>)}</div>
