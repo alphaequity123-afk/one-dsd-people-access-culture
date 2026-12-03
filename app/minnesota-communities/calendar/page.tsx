@@ -25,7 +25,7 @@ function dateState(entry: CalendarEntry, date: CalendarDate) {
 function Entry({ entry, date, open }: { entry: CalendarEntry; date?: CalendarDate; open: boolean }) {
   return <details id={entryAnchor(entry.id)} className="community-research-disclosure" open={open}>
     <summary>
-      <h3>{entry.name}</h3>
+      <h3>{entry.name}<span className="sr-only">{`: ${entry.communities.map(id => CALENDAR_TITLES[id] ?? id).join(", ")}`}</span></h3>
       <span>
         {date?.date ? <span className="calendar-entry-date">{formatDate(date.date)}{date.endDate && date.endDate !== date.date ? ` to ${formatDate(date.endDate)}` : ""}</span> : <span className="calendar-entry-date">Date not set</span>}
         {date?.date ? <span className="calendar-entry-state">{dateState(entry, date)}</span> : null}

@@ -181,7 +181,7 @@ describe("community page with the database mocked", () => {
     const overview = await render("african-american");
     expect(overview).toContain('id="community-overview"');
     expect(overview).toContain('data-test-downloads="community:african-american"');
-    expect(overview).toContain("Parts of this page");
+    expect(overview).toContain('id="community-parts-title">In this brief');
     for (const part of ["history", "learning", "working-with", "numbers", "organizations", "profile", "people", "sources"]) {
       expect(overview).toContain(`href="/minnesota-communities/african-american/${part}"`);
     }
@@ -206,7 +206,9 @@ describe("community page with the database mocked", () => {
   });
   it("never splits a Native community page", async () => {
     for (const id of ["native-american", "tribal-nations", "alaska-native"]) {
-      expect(await render(id)).not.toContain("Parts of this page");
+      const nativePage = await render(id);
+      expect(nativePage).not.toContain("Parts of this page");
+      expect(nativePage).not.toContain("community-parts-title");
       await expect(render(id, "history")).rejects.toThrow("NOT_FOUND");
     }
   });
