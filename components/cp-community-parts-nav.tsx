@@ -7,7 +7,7 @@ export type CommunityPartSummary = { slug: CommunityPartSlug; label: string; sec
 /** The overview's list of parts, with the sections each part holds. */
 export function CommunityPartsList({ id, parts }: { id: string; parts: CommunityPartSummary[] }) {
   return <section id="community-parts" aria-labelledby="community-parts-title" className="cp-community-parts">
-    <h2 id="community-parts-title">Parts of this page</h2>
+    <h2 id="community-parts-title">In this brief</h2>
     <ol>{parts.map(part => <li key={part.slug}>
       <Link href={communityPartHref(id, part.slug)}>{part.label}</Link>
       {part.sections.length ? <p>{part.sections.join(" · ")}</p> : null}
@@ -18,7 +18,7 @@ export function CommunityPartsList({ id, parts }: { id: string; parts: Community
 /** Small navigation shown on every part: the overview, then each part, with the current one marked. */
 export function CommunityPartsNav({ id, title, parts, current }: { id: string; title: string; parts: CommunityPartSummary[]; current?: CommunityPartSlug }) {
   return <details className="cp-community-parts-nav">
-    <summary>Parts of this page</summary>
+    <summary>In this brief</summary>
     <nav aria-label="Parts of this page">
     <ul>
       <li><Link href={communityPartHref(id)} aria-current={current ? undefined : "page"}>{title} overview</Link></li>

@@ -12,7 +12,7 @@ export function WorkExamples({dsd=false}:{dsd?:boolean}) {
       <div className={styles.body}>
         <p>{dsd && example.dsdSituation ? example.dsdSituation : example.situation}</p>
         <ol className={styles.steps}>{example.links.map(link=><li key={link.href}><Link href={link.href}>{link.label}</Link><p>{link.purpose}</p></li>)}</ol>
-        <div className={styles.outcome}><h3>What you can take back</h3><p>{example.takeaway}</p><h3>How you’ll know more</h3><p>{example.check}</p></div>
+        <div className={styles.outcome}><h3>What you can take back<span className="sr-only">{`: ${example.title}`}</span></h3><p>{example.takeaway}</p><h3>How you’ll know more<span className="sr-only">{`: ${example.title}`}</span></h3><p>{example.check}</p></div>
       </div>
     </details>)}
     <p className={styles.note}>Use the resources that fit your responsibility. Confirm applicable requirements and the appropriate review before changing a service or policy.</p>

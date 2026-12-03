@@ -68,10 +68,10 @@ function inlineText(text: string): ReactNode {
   });
 }
 
-function Reading({ body }: { body: string }) {
+function Reading({ body, context }: { body: string; context?: string }) {
   return <>{body.split(/\n\s*\n/).map((part, index) => {
     const heading = part.match(/^#{1,6}\s+(.+)$/);
-    if (heading) return <h3 key={index}>{inlineText(heading[1])}</h3>;
+    if (heading) return <h3 key={index}>{inlineText(heading[1])}<HeadingContext context={context} /></h3>;
     const lines = part.split("\n");
     if (lines.every(line => /^\s*[-*]\s+/.test(line))) return <ul key={index}>{lines.map((line, n) => <li key={n}>{inlineText(line.replace(/^\s*[-*]\s+/, ""))}</li>)}</ul>;
     if (lines.every(line => /^\s*\d+[.)]\s+/.test(line))) return <ol key={index}>{lines.map((line, n) => <li key={n}>{inlineText(line.replace(/^\s*\d+[.)]\s+/, ""))}</li>)}</ol>;
@@ -88,9 +88,19 @@ function chapterTitle(raw: string) {
   return title;
 }
 
-function RichReading({ blocks }: { blocks: EditableRichBlock[] }) {
+/**
+ * Accessibility (Minnesota Accessible Document Reference Guide; WCAG 2.4.6 Headings and Labels).
+ * A brief's chapters appear twice on purpose: once under "History, culture, and life today" and again inside the
+ * lesson that teaches them. Nothing visible changes here. This names the surrounding section for screen readers,
+ * so a heading list never repeats the same wording with no way to tell the copies apart.
+ */
+function HeadingContext({ context }: { context?: string }) {
+  return context ? <span className="sr-only">{`: ${context}`}</span> : null;
+}
+
+function RichReading({ blocks, context }: { blocks: EditableRichBlock[]; context?: string }) {
   return <>{blocks.map((block, i) => {
-    if (block.type === "heading") return <h3 key={i}>{block.text}</h3>;
+    if (block.type === "heading") return <h3 key={i}>{block.text}<HeadingContext context={context} /></h3>;
     if (block.type === "paragraph") return <p key={i}>{block.text}</p>;
     if (block.type === "link-list") return <ul key={i}>{block.items.map((link, n) => <li key={n}><SourceLink href={link.href}>{link.label}</SourceLink></li>)}</ul>;
     const List = block.type === "numbered-list" ? "ol" : "ul";
@@ -98,9 +108,9 @@ function RichReading({ blocks }: { blocks: EditableRichBlock[] }) {
   })}</>;
 }
 
-function Chapters({ chapters, openFirst = false }: { chapters: Array<{ heading: string; body: string; blocks?: EditableRichBlock[] }>; openFirst?: boolean }) {
+function Chapters({ chapters, openFirst = false, context }: { chapters: Array<{ heading: string; body: string; blocks?: EditableRichBlock[] }>; openFirst?: boolean; context?: string }) {
   return <>{chapters.map((chapter, index) => <details key={`${chapter.heading}-${index}`} open={openFirst && index === 0}>
-    <summary>{chapterTitle(chapter.heading)}</summary><div>{chapter.blocks ? <RichReading blocks={chapter.blocks} /> : <Reading body={chapter.body} />}</div>
+    <summary>{chapterTitle(chapter.heading)}</summary><div>{chapter.blocks ? <RichReading blocks={chapter.blocks} context={context} /> : <Reading body={chapter.body} context={context} />}</div>
   </details>)}</>;
 }
 
@@ -140,7 +150,7 @@ export async function CommunityDesignPage({ id, part }: { id: string; part?: str
     <p>{b.level0.whyItMattersForDhsWork}</p>
     {Object.entries({ "What to ask": b.level1.whatToAsk, "Access considerations": b.level1.accessChecks, "Who to involve": b.level1.whoToInvolve, "Assumptions to examine": b.level1.whatNotToAssume }).map(([heading, items]) => <details key={heading}><summary>{heading}</summary><div><ul>{items.map((item, index) => <li key={index}>{item}</li>)}</ul></div></details>)}
   </section> : null;
-  const links = <section id="community-connections"><h2>Continue the connection</h2>
+  const links = <section id="community-connections"><h2>Related resources</h2>
     {!native ? <AskFeedbackPanel kind="community" practiceId={`${id}${part ? `:${part}` : ""}`} /> : null}
     <ul className="community-link-list">
       {b?.relatedPathIds.map(id => getPath(id)).filter(path => path !== undefined).map(path => <li key={path.id}><Link href={`/paths/${path.id}`}>{path.title}</Link></li>)}
@@ -155,30 +165,30 @@ export async function CommunityDesignPage({ id, part }: { id: string; part?: str
   </section>;
   const communityOverview = b ? <section id="community-overview"><h2>Community overview</h2><p>{b.level0.withinGroupDiversity}</p><h3>Names and terms</h3><p>{b.names.preferred.join("; ")}</p>{b.names.alsoUsed.length ? <p>Also used: {b.names.alsoUsed.join("; ")}</p> : null}<p>{b.names.note}</p>{b.names.uncertainty ? <p>{b.names.uncertainty}</p> : null}</section> : null;
   const history = readingGroups.some(group => group.chapters.length) ? <section id="community-history"><h2>History, culture, and life today</h2>{readingGroups.filter(group => group.chapters.length).map(group => <details className="community-reading-theme" key={group.title}><summary>{group.title}</summary><div><Chapters chapters={group.chapters} /></div></details>)}</section> : null;
-  const context = b?.level2?.length && recovered ? <section id="community-context"><h2>More context for your work</h2><Chapters chapters={b.level2} /></section> : null;
+  const context = b?.level2?.length && recovered ? <section id="community-context"><h2>More context</h2><Chapters chapters={b.level2} /></section> : null;
   const observances = b?.observances?.length ? <section id="community-observances"><h2>Observances at work</h2><div className="community-table" role="region" aria-label="Observances at work" tabIndex={0}><table><thead><tr><th scope="col">Observance</th><th scope="col">When</th><th scope="col">At work</th></tr></thead><tbody>{b.observances.map((o, i) => <tr key={i}><th scope="row">{o.title}</th><td>{o.when}</td><td>{o.atWork}</td></tr>)}</tbody></table></div></section> : null;
   const sources = b?.sources.length ? <section id="community-sources"><h2>Sources</h2><ul>{b.sources.map((source, index) => <li key={index}>{source.href ? <SourceLink href={source.href}>{source.label}</SourceLink> : source.label}</li>)}</ul></section> : null;
   // All recovered chapters remain available in the brief. Learning brings full
   // readings alongside three objectives and a reflection, rather than replacing
   // the source material with short question-only summaries.
-  const lessonHistory = <section><h2>History and the decisions we make today</h2><h3>In this lesson</h3><ul>
+  const lessonHistory = <section><h2>History and the decisions we make today</h2><ul>
       <li>Connect a historical condition described in the brief to a present-day service question.</li>
       <li>Distinguish community-level context from an individual’s circumstances.</li>
       <li>Identify evidence needed before changing a service requirement.</li>
-    </ul><Chapters chapters={readingGroups[0].chapters} />
-    {!b?.tribalGate ? <CommunityPractice {...question} /> : <p>Historical and cultural learning does not replace government-to-government consultation. Begin with the Tribal Relations guidance and the Nation’s own designated contacts.</p>}</section>;
-  const lessonIdentity = <section><h2>Family, identity, and individual experience</h2><h3>In this lesson</h3><ul>
+    </ul><Chapters chapters={readingGroups[0].chapters} context="History and the decisions we make today" />
+    {!b?.tribalGate ? <CommunityPractice {...question} context="History and the decisions we make today" /> : <p>Historical and cultural learning does not replace government-to-government consultation. Begin with the Tribal Relations guidance and the Nation’s own designated contacts.</p>}</section>;
+  const lessonIdentity = <section><h2>Family, identity, and individual experience</h2><ul>
       <li>Recognize differences in identity, language, and experience within a community.</li>
       <li>Ask about a person’s relationships without prescribing who should be involved.</li>
       <li>Identify an assumption that could distort a service conversation.</li>
-    </ul><Chapters chapters={readingGroups[1].chapters} />
-    <CommunityPractice question="A person names a close friend as an important source of support. How would you learn what that relationship means for the decision being discussed?" response="Ask the person how they want their friend involved, and explain any relevant requirements. A community description cannot establish whom an individual trusts or what support they want." /></section>;
-  const lessonEquity = <section><h2>From understanding to an equity analysis</h2><h3>In this lesson</h3><ul>
+    </ul><Chapters chapters={readingGroups[1].chapters} context="Family, identity, and individual experience" />
+    <CommunityPractice question="A person names a close friend as an important source of support. How would you learn what that relationship means for the decision being discussed?" response="Ask the person how they want their friend involved, and explain any relevant requirements. A community description cannot establish whom an individual trusts or what support they want." context="Family, identity, and individual experience" /></section>;
+  const lessonEquity = <section><h2>From understanding to an equity analysis</h2><ul>
       <li>Identify a specific access barrier in a proposed process.</li>
       <li>Name whose input would help evaluate the decision.</li>
       <li>Choose a way to check whether a revision improves access.</li>
-    </ul><Chapters chapters={readingGroups[2].chapters} />
-    <CommunityPractice question="A team has offered a listening session but has not explained what changed afterward. What would strengthen the work?" response="Explain what input affected the decision, what remains unresolved, and how participants can respond. Attendance is useful information, but it does not show that the decision became more responsive." />
+    </ul><Chapters chapters={readingGroups[2].chapters} context="From understanding to an equity analysis" />
+    <CommunityPractice question="A team has offered a listening session but has not explained what changed afterward. What would strengthen the work?" response="Explain what input affected the decision, what remains unresolved, and how participants can respond. Attendance is useful information, but it does not show that the decision became more responsive." context="From understanding to an equity analysis" />
     <p><Link href="/learn/equity-toolkit">Connect your reflection to the Equity Analysis Toolkit</Link></p></section>;
   // Applies the same publication gates as the additions and never loads for
   // pages under standing deference. The deference notice above is unchanged.
@@ -212,7 +222,7 @@ export async function CommunityDesignPage({ id, part }: { id: string; part?: str
       <div className="community-reading-layout">
         {aside}
         <article>
-          <p className="community-eyebrow">Minnesota Communities</p><h1>{title}</h1>
+          <h1>{title}</h1>
           {(NATIVE_DEFERENCE_COMMUNITY_IDS as readonly string[]).includes(id) ? <Notice tone="info">This program defers to the Office of Indian Affairs and to the Department of Human Services offices that handle Tribal relations and consultation for anything concerning Native American individuals, communities, or Tribal Nations. That deference is standing, not a brief under construction — this program does not complete or expand this content on its own. For anything substantive, contact the Office of Indian Affairs or the Department of Human Services offices that handle Tribal relations and consultation directly.</Notice> : null}
           {opening ? <p className="community-opening">{opening}</p> : null}
           {spotlightSection}
@@ -250,7 +260,7 @@ export async function CommunityDesignPage({ id, part }: { id: string; part?: str
       <div className="community-reading-layout">
         {aside}
         <article>
-          <p className="community-eyebrow">Minnesota Communities</p><h1>{title}</h1>
+          <h1>{title}</h1>
           {opening ? <p className="community-opening">{opening}</p> : null}
           {id === "african-american" ? <>
             <CommunityRelease />

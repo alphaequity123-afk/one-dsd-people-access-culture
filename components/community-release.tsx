@@ -30,14 +30,18 @@ function Blocks({ blocks }: { blocks: Block[] }) {
     : <ul key={i}>{block.items.map((item, n) => <li key={n}>{inline(item)}</li>)}</ul>)}</>;
 }
 
-function Subsection({ sub }: { sub: Sub }) {
-  if (sub.kind === "practice") return <div className={styles.practice}><h4>{sub.title}</h4><Blocks blocks={sub.blocks} /></div>;
+function Subsection({ sub, section }: { sub: Sub; section: string }) {
+  // Accessibility (Minnesota Accessible Document Reference Guide; WCAG 2.4.6): several sections each end in a
+  // subsection called "For practice". The words on the page are the owner's and do not change; the section name is
+  // added for screen readers only, so a heading list never shows seven identical entries.
+  const heading = <h3>{sub.title}<span className={styles.hidden}>{`: ${section}`}</span></h3>;
+  if (sub.kind === "practice") return <div className={styles.practice}>{heading}<Blocks blocks={sub.blocks} /></div>;
   if (sub.kind === "steps" && sub.steps) return <div className={styles.person}>
-    <h4>{sub.title}</h4>
+    {heading}
     <Blocks blocks={sub.blocks} />
     <StepReveal steps={sub.steps.map(step => ({ label: step.label, body: inline(step.text) }))} />
   </div>;
-  return <><h4>{sub.title}</h4><Blocks blocks={sub.blocks} /></>;
+  return <>{heading}<Blocks blocks={sub.blocks} /></>;
 }
 
 function slug(text: string) {
@@ -51,7 +55,7 @@ function PartBody({ part, prefix }: { part: Part; prefix: string }) {
       <summary>{section.title}</summary>
       <div>
         <Blocks blocks={section.blocks} />
-        {section.subsections.map(sub => <Subsection key={sub.title} sub={sub} />)}
+        {section.subsections.map(sub => <Subsection key={sub.title} sub={sub} section={section.title} />)}
       </div>
     </details>)}
   </>;

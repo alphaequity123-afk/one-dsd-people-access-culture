@@ -2,7 +2,8 @@
 import { SourceLink } from "@/components/app-link";
 import type { Metadata } from "next";
 import { CommunityDesignPage } from "@/components/community-design-page";
-import { communityDesignEnabled } from "@/lib/content/community-design";
+import { communityDesignEnabled, communityReading } from "@/lib/content/community-design";
+import { communityReadingSurfaceId } from "@/lib/content/community-reading-surface";
 import { WATER_RESOURCE_COLLECTION_PATH, WATER_RESOURCE_COLLECTION_TITLE } from "@/lib/learning/water-resource-collection";
 import type { ReactNode } from "react";
 import Link from "@/components/app-link";
@@ -25,9 +26,20 @@ import {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   if (communityDesignEnabled()) {
-    // The page applies the live publication gate. Do not expose a withdrawn
-    // source title separately through metadata derived from the source archive.
-    return { title: "Minnesota Communities" };
+    // Use the same publication gates and edited title as the visible community page.
+    const raw = getBrief(id);
+    const recovered = communityReading(id);
+    const [surface, readingSurface] = await Promise.all([
+      raw ? prepareEditableSurface(communityBriefSurfaceId(id)) : Promise.resolve(null),
+      recovered ? prepareEditableSurface(communityReadingSurfaceId(id)) : Promise.resolve(null),
+    ]);
+    if ([surface, readingSurface].some(area => area && !area.available)) {
+      return { title: "Minnesota Communities" };
+    }
+    const brief = raw && surface ? applyCommunityBriefValues(raw, surface.values) : null;
+    const name = brief && brief.title !== raw?.title ? brief.title
+      : readingSurface ? stringValue(readingSurface.values, "title") : brief?.title;
+    return { title: name ? `${name} (Minnesota Communities)` : "Minnesota Communities" };
   }
   const b = getBrief(id);
   return { title: b && briefVisible(b) ? `${b.title} (Minnesota Communities)` : "Brief" };
