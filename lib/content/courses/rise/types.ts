@@ -47,6 +47,11 @@ export type RiseCourse = {
   reviewed: string;
   /** The kinds of question this course helps with, so Ask can prefer it for them. */
   intents: AskIntent[];
+  /** Minnesota Communities curricula: which community, strand (1-13), pathway and level a course belongs to. */
+  community?: string;
+  strand?: number;
+  pathway?: string;
+  level?: "foundation" | "intermediate" | "advanced";
   /** Selected video courses open on their own, without the website banner, Ask or footer (owner, 2026-11-28). */
   presentation?: "video";
   summary: string;
