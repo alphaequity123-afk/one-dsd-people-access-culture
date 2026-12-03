@@ -30,6 +30,7 @@ import { COMMUNITY_PARTS, communityPartHref, isCommunityPartSlug, type Community
 import { CommunityBreadcrumb, CommunityPartsList, CommunityPartsNav, type CommunityPartSummary } from "./cp-community-parts-nav";
 import { CommunityHashForward } from "./cp-community-hash-forward";
 import { isNativeCommunity } from "@/lib/content/hub/organizations";
+import { CommunityRelease } from "./community-release";
 import "./community-editorial.css";
 
 
@@ -253,6 +254,7 @@ export async function CommunityDesignPage({ id, part }: { id: string; part?: str
           <p className="community-eyebrow">Minnesota Communities</p><h1>{title}</h1>
           {opening ? <p className="community-opening">{opening}</p> : null}
           {id === "african-american" ? <>
+            <CommunityRelease />
             {spotlightSection}
             <AfricanAmericanGuidedEntry />
             {communityOverview}
