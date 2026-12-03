@@ -41,7 +41,7 @@ export default async function ResearchAndEvidencePage({ searchParams }: { search
   const keep = { q, section, topic, letter };
 
   return <div className={styles.page}>
-    <PacBand title="Research and evidence" lead="Find the studies, data, laws, guidance and community background behind the work, and see what kind of evidence each one is." image="/images/home/research.jpg" />
+    <PacBand title="Research and evidence" lead="Find the studies, data, laws, guidance and community background behind the work, and see what kind of evidence each one is." image="/images/library-reading-and-research.webp" />
 
     <form className={styles.search} action={BASE} method="get" role="search">
       <label>Search<input type="search" name="q" defaultValue={q} placeholder="Words in a title, author or summary" /></label>

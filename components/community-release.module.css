@@ -15,9 +15,9 @@
 .tab[aria-selected="true"]{color:#173951;border-bottom-color:#78be21}
 .panel{padding-top:10px}
 .section summary{font-size:20px}
-.section h4{font-size:18px;line-height:1.4;font-weight:600;color:#254b63;margin:26px 0 12px}
+.section h3{font-size:18px;line-height:1.4;font-weight:600;color:#254b63;margin:26px 0 12px}
 .practice{background:#faf6ef;border:1px solid #ece2d0;border-radius:6px;padding:4px 22px 6px;margin:22px 0}
-.practice h4{margin-top:16px !important}
+.practice h3{margin-top:16px !important}
 .person{border-top:1px solid #dce3e6;padding-top:6px;margin-top:22px}
 .steps{margin:6px 0 10px}
 .stepList{list-style:none;padding:0 !important;margin:0 !important}

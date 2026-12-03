@@ -19,11 +19,13 @@ export function CommunityExperience({ brief, learning, title }: { brief: ReactNo
   </>;
 }
 
-export function CommunityPractice({ question, response }: { question: string; response: string }) {
+export function CommunityPractice({ question, response, context }: { question: string; response: string; context?: string }) {
   const [open, setOpen] = useState(false);
   const key = useId();
+  // The scenario stands on its own, so no label narrates it. The lesson name stays as a heading for screen
+  // readers only (WCAG 2.4.6), since several lessons each end in a prompt that would otherwise be unnamed.
   return <div className="community-practice">
-    <h3>Consider this situation</h3>
+    {context ? <h3 className="sr-only">{context}</h3> : null}
     <p>{question}</p>
     <button type="button" aria-expanded={open} aria-controls={key} onClick={() => setOpen(value => !value)}>{open ? "Close the reflection" : "Explore the reasoning"}</button>
     <div id={key} hidden={!open}><p>{response}</p></div>

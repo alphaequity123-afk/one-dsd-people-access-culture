@@ -8,9 +8,13 @@ const today = new Date("2026-11-05T12:00:00Z");
 
 describe("automatic setup", () => {
   it("covers every program name in the policy catalog", () => {
-    const known = new Set(KNOWN_PROGRAMS.map(name => name.toLowerCase()));
+    const normalize = (name: string) => name.toLowerCase().replace(/-/g, " ");
+    const known = new Set(KNOWN_PROGRAMS.map(normalize));
     const names = new Set((catalog as { policies: { programs?: string[] }[] }).policies.flatMap(policy => policy.programs ?? []));
-    for (const name of names) if (name !== "Department-wide") expect(known.has(name.toLowerCase()), name).toBe(true);
+    for (const name of names) if (name !== "Department-wide") {
+      expect(known.has(normalize(name)), name).toBe(true);
+      expect(detectPrograms(name).map(normalize), name).toContain(normalize(name));
+    }
   });
 
   it("detects a material change, known disparities and a deadline, quoting each phrase", () => {
