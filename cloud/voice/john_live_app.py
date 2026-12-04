@@ -2,8 +2,7 @@
 
 John reads the leadership teaching aloud and, once the owner has heard him, answers spoken Ask. This is the
 live voice Kelly has, with John's recording in place of hers: the same Qwen3-TTS 0.6B base model, the approved
-reference used as a speaker identity only (x-vector), the same sampling settings, and the same way of preparing
-a reading in batches so it plays without gaps. Every clip is checked against the approved reference before it
+reference used as a speaker identity only (x-vector), the same sampling settings, and the same short-opening, per-piece rendering behavior as Kelly. Every clip is checked against the approved reference before it
 is sent.
 
 It answers at two addresses, one for each kind of caller:
@@ -42,24 +41,30 @@ def download_model():
 
 
 def speech_chunks(text):
-    """Short pieces of about a dozen words at sentence or clause boundaries. Short pieces render quickly, and a
-    batch of them renders in about the time of one, so a whole answer is ready to play continuously."""
+    """Short first chunk for a quick start, then up to 24 words at sentence boundaries."""
     text = re.sub(r"\[\d+\]", "", text).replace("**", "").replace("`", "").strip()
-    pieces = []
-    for sentence in re.split(r"(?<=[.!?])\s+|\n+", text):
-        words = sentence.split()
-        while len(words) > 18:
-            cut = next((k for k in range(16, 5, -1) if words[k - 1].endswith((",", ";", ":"))), 14)
-            pieces.append(words[:cut]); words = words[cut:]
-        if words:
-            pieces.append(words)
-    pending = []
-    for words in pieces:
-        if pending and len(pending) + len(words) > 16:
-            yield " ".join(pending); pending = []
-        pending.extend(words)
-    if pending:
-        yield " ".join(pending)
+    sentences = iter(re.split(r"(?<=[.!?])\s+|\n+", text))
+    pending = next(sentences, "").split()
+    if not pending:
+        return
+    if len(pending) <= 8:
+        count = len(pending)
+    else:
+        count = next((index for index in range(7, 3, -1) if pending[index - 1].endswith((",", ";", ":"))), 6)
+    yield " ".join(pending[:count])
+    pending = pending[count:]
+    for sentence in sentences:
+        pending.extend(sentence.split())
+        while len(pending) > 24:
+            yield " ".join(pending[:24])
+            pending = pending[24:]
+        if len(pending) >= 10:
+            yield " ".join(pending)
+            pending = []
+    while pending:
+        yield " ".join(pending[:24])
+        pending = pending[24:]
+
 
 
 image = (
@@ -96,68 +101,37 @@ class JohnVoice:
         )
         self.prompt = self.model.create_voice_clone_prompt(ref_audio=str(reference), ref_text="", x_vector_only_mode=True)
 
-    def _generate(self, texts, attempt):
-        import torch
-
-        single = len(texts) == 1
-        seed = int(hashlib.sha256(f"john:{'|'.join(texts)}:{attempt}".encode()).hexdigest()[:8], 16)
-        with torch.inference_mode():
-            torch.manual_seed(seed)
-            waves, rate = self.model.generate_voice_clone(
-                text=texts[0] if single else texts, language="English" if single else ["English"] * len(texts),
-                voice_clone_prompt=self.prompt if single else self.prompt * len(texts),
-                non_streaming_mode=True, do_sample=True, top_k=20, top_p=.8, temperature=.7, repetition_penalty=1.05,
-                max_new_tokens=min(500, max(len(t.split()) for t in texts) * 14 + 180),
-            )
-        return list(waves), rate
-
-    def _approved(self, wave, rate):
+    def render(self, text):
+        import soundfile
         import torch
         from torch.nn.functional import cosine_similarity
 
-        if rate != 24000 or not 0.4 <= len(wave) / rate <= 35:
-            return False
-        with torch.inference_mode():
-            candidate = self.model.create_voice_clone_prompt(ref_audio=(wave, rate), ref_text="", x_vector_only_mode=True)
-            score = cosine_similarity(candidate[0].ref_spk_embedding.reshape(1, -1).float(),
-                                      self.prompt[0].ref_spk_embedding.reshape(1, -1).float()).item()
-        return score >= 0.93
-
-    @staticmethod
-    def _wav(wave, rate):
-        import soundfile
-
-        output = io.BytesIO()
-        soundfile.write(output, wave, rate, format="WAV", subtype="PCM_16")
-        return output.getvalue()
-
-    def _one(self, chunk, deadline):
-        for attempt in range(3):
-            if time.monotonic() >= deadline:
-                raise TimeoutError("Voice generation deadline exceeded")
-            waves, rate = self._generate([chunk], attempt)
-            if self._approved(waves[0], rate):
-                return self._wav(waves[0], rate)
-        raise RuntimeError("Rendered clip failed approved John verification")
-
-    def render(self, text):
-        """Pieces are rendered eight at a time; while one batch plays, the next is being made. Every clip is still
-        checked against the approved reference, and a clip that fails is made again on its own."""
         deadline = time.monotonic() + 530
-        chunks = list(speech_chunks(text))
-        for start in range(0, len(chunks), 8):
-            group = chunks[start:start + 8]
-            results = [None] * len(group)
-            try:
-                waves, rate = self._generate(group, 0)
-                if len(waves) == len(group):
-                    for k, wave in enumerate(waves):
-                        if self._approved(wave, rate):
-                            results[k] = self._wav(wave, rate)
-            except Exception as error:  # batch not supported or failed: fall back to one at a time
-                print("batch render fell back to single clips:", type(error).__name__, str(error)[:200])
-            for k, chunk in enumerate(group):
-                yield results[k] if results[k] is not None else self._one(chunk, deadline)
+        for chunk in speech_chunks(text):
+            for attempt in range(3):
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("Voice generation deadline exceeded")
+                seed = int(hashlib.sha256(f"john:{chunk}:{attempt}".encode()).hexdigest()[:8], 16)
+                with torch.inference_mode():
+                    torch.manual_seed(seed)
+                    waves, rate = self.model.generate_voice_clone(
+                        text=chunk, language="English", voice_clone_prompt=self.prompt,
+                        non_streaming_mode=True, do_sample=True, top_k=20, top_p=.8,
+                        temperature=.7, repetition_penalty=1.05, max_new_tokens=min(500, len(chunk.split()) * 14 + 180),
+                    )
+                    if rate != 24000 or not 0.4 <= len(waves[0]) / rate <= 35:
+                        continue
+                    candidate = self.model.create_voice_clone_prompt(ref_audio=(waves[0], rate), ref_text="", x_vector_only_mode=True)
+                    score = cosine_similarity(candidate[0].ref_spk_embedding.reshape(1, -1).float(),
+                                              self.prompt[0].ref_spk_embedding.reshape(1, -1).float()).item()
+                if score >= 0.93:
+                    output = io.BytesIO()
+                    soundfile.write(output, waves[0], rate, format="WAV", subtype="PCM_16")
+                    yield output.getvalue()
+                    break
+            else:
+                raise RuntimeError("Rendered clip failed approved John verification")
+
 
     @modal.asgi_app(requires_proxy_auth=True)
     def web(self):
