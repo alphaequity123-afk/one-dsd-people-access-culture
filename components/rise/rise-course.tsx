@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import Link from "@/components/app-link";
+import Link, { SourceLink } from "@/components/app-link";
 import { LearningAudio } from "@/components/learning-audio";
 import { CourseMediaSlot } from "@/components/course-media-for-page";
 import type { RiseBlock, RiseCourse, RiseLesson } from "@/lib/content/courses/rise/types";
@@ -86,7 +86,7 @@ export function RiseCourseOverview({ course }: { course: RiseCourse }) {
           <ol>{section.lessons.map(lesson => <li key={lesson.id}><Link href={lessonHref(course.id, lesson.id)}><span>{lesson.title}</span><Pie done={done.includes(lesson.id)} /></Link></li>)}</ol>
         </div>)}
       </nav>
-      <details className="rise-sources"><summary>Sources</summary><ul>{course.sources.map(s => <li key={s.href}><a href={s.href} target="_blank" rel="noreferrer">{s.title}</a><p>{s.note}</p></li>)}</ul></details>
+      <details className="rise-sources"><summary>Sources</summary><ul>{course.sources.map(s => <li key={s.href}><SourceLink href={s.href} target="_blank" rel="noreferrer">{s.title}</SourceLink><p>{s.note}</p></li>)}</ul></details>
     </div>
   </div>;
 }
