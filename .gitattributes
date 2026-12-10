@@ -34,7 +34,6 @@ models/** -text
 config/standalone-public-overrides/files/** -text
 config/reviewed-public-assets/files/** -text
 models/bge-small-en-v1.5/public-document-vectors.json filter=lfs diff=lfs merge=lfs -text
-
 # Course and introduction video media are ordinary files, like the course audio (2026-11-29).
 public/learning-media/rise/**/*.mp4 !filter !diff !merge -text
 public/learning-media/rise/**/*.jpg !filter !diff !merge -text
@@ -43,3 +42,4 @@ public/images/cast/4k/*.webp !filter !diff !merge -text
 public/images/covers/title-cards/*.png !filter !diff !merge -text
 public/images/covers/generated/*.jpg !filter !diff !merge -text
 public/learning-media/communities/*.mp3 !filter !diff !merge -text
+preview-assets/*.mp4 filter=lfs diff=lfs merge=lfs -text
