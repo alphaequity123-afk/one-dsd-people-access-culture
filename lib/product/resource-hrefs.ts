@@ -1,6 +1,8 @@
 import { canonicalDomainHref } from "./domain-hrefs";
 /** Exact earlier destinations retained after their content moved to dedicated pages. */
 export const LEGACY_RESOURCE_DESTINATIONS: Readonly<Record<string, string>> = {
+  "/learn/equity-toolkit#equity-analysis": "/learn/equity-toolkit#supporting-tools",
+  "/one-dsd/programs#people": "/about",
   "/learn#start-here": "/learn/core-15",
   "/learn#orientation": "/start#new-to-dsd",
   "/learn#foundations": "/learn/paths#level-foundations",
