@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { CoverImage } from "@/components/cover-image";
 import { selfDirectedPresentation } from "@/lib/content/self-directed-covers";
 import Link from "@/components/app-link";
 import { AuthorityPill } from "@/components/ui";
@@ -31,7 +31,7 @@ export function LearningTile({ item, presentation, href, owner = false, showLeve
     {owner ? <div style={{ position: "absolute", top: 8, right: 8, zIndex: 2 }}><ResourceRemove contentItemId={item.id} title={item.title} compact /></div> : null}
     <Link href={href ?? `/library/${item.id}`} className={`${styles.tile} ${hasImage ? "" : styles.textOnly}`} aria-labelledby={titleId}>
       {hasImage ? <div className={styles.media}>
-        <Image src={presentation!.imageSrc} alt={presentation!.imageAlt} fill sizes="(max-width: 460px) 90vw, (max-width: 760px) 35vw, (max-width: 1000px) 42vw, 240px" style={{ objectFit: "contain" }} unoptimized />
+        <CoverImage src={presentation!.imageSrc} alt={presentation!.imageAlt} fill sizes="(max-width: 460px) 90vw, (max-width: 760px) 35vw, (max-width: 1000px) 42vw, 240px" style={{ objectFit: "contain" }} />
       </div> : null}
       <div className={styles.copy}>
         {progression ? <p className={styles.level} data-learning-level={level ?? progression}>{progressionLabel(progression)}</p> : null}
