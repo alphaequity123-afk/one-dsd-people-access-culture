@@ -1,6 +1,6 @@
 
 import { SourceLink } from "@/components/app-link";
-import Image from "next/image";
+import { CoverImage } from "@/components/cover-image";
 import { FeaturedMediaPanel } from "@/components/featured-media-panel";
 import Link from "@/components/app-link";
 import styles from "../../../courses/course-design.module.css";
@@ -60,7 +60,7 @@ export default async function SharedCoursePage({ params }: { params: Promise<{ c
           <p className="text-sm text-muted mt-2">This shared link opens this course only.</p>
         </div>
         <div className={styles.cover}>
-          <Image src={course.coverImage} alt={course.coverAlt} fill sizes="(max-width: 700px) 90vw, 480px" style={{ objectFit: "contain" }} unoptimized />
+          <CoverImage src={course.coverImage} alt={course.coverAlt} fill sizes="(max-width: 700px) 90vw, 480px" style={{ objectFit: "contain" }} />
         </div>
       </header>
       {/* The course introduction recording sits right under the title, before the outline and downloads. */}
