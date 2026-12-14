@@ -110,7 +110,7 @@ export function AskVoice({ busy, onDictation, onQuestion, latestAnswer, mode = "
         if (typeof value?.transcription !== "boolean" || typeof value?.speech !== "boolean" || typeof value?.paused !== "boolean") throw new Error("voice_health_invalid");
         if (!active || current !== revision) return;
         setBrowserVoice({ transcription: Boolean(recognitionConstructor()) });
-        setAvailable({ transcription: value.transcription, speech: value.speech, paused: value.paused });
+        setAvailable({ transcription: value.transcription, speech: value.johnSpeech ?? value.speech, paused: value.paused });
         setHealth("ready");
         if (value.paused) stop();
       } catch {
@@ -174,7 +174,7 @@ export function AskVoice({ busy, onDictation, onQuestion, latestAnswer, mode = "
     if (timing) timing.speechStartedAt = performance.now();
     const controller = new AbortController(); abort.current = controller;
     const response = await fetch("/api/ask/voice", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ text }), signal: controller.signal });
+      body: JSON.stringify({ text, voice: "john" }), signal: controller.signal });
     if (cancelled()) { await response.body?.cancel(); return; }
     if (!response.ok) {
       throw new Error((await response.json()).error || "Listening is not available right now. The written answer is still here.");
@@ -183,8 +183,9 @@ export function AskVoice({ busy, onDictation, onQuestion, latestAnswer, mode = "
     const reader = response.body.getReader();
     const decoder = new TextDecoder(); let pending = ""; let finished = false;
     let playback: Promise<void> = Promise.resolve(); let playbackFailure: Error | null = null;
-    let queuedAudio = 0;
+    let queuedAudio = 0, receivedAudio = false;
     const enqueue = (encoded: string) => {
+      receivedAudio = true;
       queuedAudio++;
       playback = playback.then(async () => {
         if (cancelled() || playbackFailure) return;
@@ -228,7 +229,7 @@ export function AskVoice({ busy, onDictation, onQuestion, latestAnswer, mode = "
       }
       await playback;
       if (playbackFailure) throw playbackFailure;
-      if (!finished && token === generation.current) throw new Error("The voice connection ended early, but the written answer is still here.");
+      if ((!receivedAudio || !finished) && token === generation.current) throw new Error("The voice connection ended early, but the written answer is still here.");
     } catch (failure) { controller.abort(); audio.current?.pause(); throw playbackFailure ?? failure; }
   }
 

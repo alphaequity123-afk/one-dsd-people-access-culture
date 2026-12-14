@@ -7,7 +7,7 @@ import { agencyHref, agencyZoneEnabled } from "@/lib/program/agency-zone";
  * Ask about this page (owner, 2026-12-01): on a community brief or any other page here, the person can question
  * the page they are reading, in place. The question goes to the program's Ask with this page's own text, and Ask
  * searches the whole library and the web at the same time, then writes one answer. The person can dictate the
- * question (the words appear in the box; they send it) and hear the answer read aloud in Kelly's voice.
+ * question (the words appear in the box; they send it) and hear the answer read aloud in John's voice.
  * Pages here are always shown through the One DSD front door, whose Ask answers at /api/ask on the same site.
  */
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; sourceUrl: string | null };
@@ -49,16 +49,14 @@ export function AnswerBody({ text, turn }: { text: string; turn: number }) {
   })}</>;
 }
 
-/** Plays an answer in Kelly's voice from the program's read-aloud service, one clip after another. */
+/** Plays an answer in John's voice from the program's read-aloud service, one clip after another. */
 async function readAloud(text: string, signal: AbortSignal, onAudio: (audio: HTMLAudioElement) => void) {
   const spoken = text.replace(/\s*\[\d+(?:\s*[,;]\s*\d+)*\]/g, "").replace(/[*_#`>]/g, "").replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").trim().slice(0, 10_000);
-  const request = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: spoken }), signal };
-  let reply = await fetch("/api/ask/speak", request);
-  // Where the front door has no voice key of its own (the Railway sites), this program's own voice route reads the
-  // answer in the same Kelly voice.
-  if (!reply.ok && !signal.aborted) reply = await fetch("/api/ask/read-aloud", request);
+  const request = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: spoken, voice: "john" }), signal };
+  const reply = await fetch("/api/ask/read-aloud", request);
   if (!reply.ok || !reply.body) throw new Error("voice unavailable");
   const reader = reply.body.getReader(), decoder = new TextDecoder();
+  let receivedAudio = false;
   let pending = "";
   for (;;) {
     const { done, value } = await reader.read();
@@ -72,6 +70,7 @@ async function readAloud(text: string, signal: AbortSignal, onAudio: (audio: HTM
       const packet = JSON.parse(line);
       if (packet.error) throw new Error("voice could not finish");
       if (!packet.audio) continue;
+      receivedAudio = true;
       const bytes = Uint8Array.from(atob(packet.audio), c => c.charCodeAt(0));
       const url = URL.createObjectURL(new Blob([bytes], { type: "audio/wav" }));
       const audio = new Audio(url); onAudio(audio);
@@ -82,6 +81,7 @@ async function readAloud(text: string, signal: AbortSignal, onAudio: (audio: HTM
       }).finally(() => URL.revokeObjectURL(url));
     }
   }
+  if (!receivedAudio && !signal.aborted) throw new Error("No audio received");
 }
 
 type Recognition = { lang: string; continuous: boolean; interimResults: boolean; onresult: ((e: { resultIndex: number; results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void) | null; onend: (() => void) | null; onerror: ((e: { error: string }) => void) | null; start(): void; stop(): void; abort(): void };
