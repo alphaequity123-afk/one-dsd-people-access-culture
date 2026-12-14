@@ -100,27 +100,28 @@ describe("Ask about this page", () => {
   });
 
   it("reads the answer aloud from the read-aloud service, without source marks", async () => {
-    const fetchMock = vi.fn(async (url: string) => url === "/api/ask/speak" ? new Response("data: {\"done\":true}\n\n") : stream([DONE]));
-    vi.stubGlobal("fetch", fetchMock);
-    mount();
-    fireEvent.change(screen.getByLabelText("Ask about this page", { selector: "textarea" }), { target: { value: "Why?" } });
-    fireEvent.click(screen.getByRole("button", { name: "Send" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Read aloud" }));
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/ask/speak", expect.anything()));
-    const spoken = JSON.parse(String((fetchMock.mock.calls.find(c => c[0] === "/api/ask/speak") as unknown as [string, RequestInit])[1].body)).text;
-    expect(spoken).toBe("Rondo was split by I-94, and the page says it in one line.");
-  });
-
-  it("falls back to this program's voice route when the front door has no voice of its own", async () => {
-    const fetchMock = vi.fn(async (url: string) => url === "/api/ask/speak" ? new Response(null, { status: 502 })
-      : url === "/api/ask/read-aloud" ? new Response("{\"done\":true}\n") : stream([DONE]));
+    const fetchMock = vi.fn(async (url: string) => url === "/api/ask/read-aloud" ? new Response("data: {\"done\":true}\n\n") : stream([DONE]));
     vi.stubGlobal("fetch", fetchMock);
     mount();
     fireEvent.change(screen.getByLabelText("Ask about this page", { selector: "textarea" }), { target: { value: "Why?" } });
     fireEvent.click(screen.getByRole("button", { name: "Send" }));
     fireEvent.click(await screen.findByRole("button", { name: "Read aloud" }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/ask/read-aloud", expect.anything()));
-    expect(screen.queryByText(/couldn.t be read aloud/i)).toBeNull();
+    const payload = JSON.parse(String((fetchMock.mock.calls.find(c => c[0] === "/api/ask/read-aloud") as unknown as [string, RequestInit])[1].body));
+    expect(payload.voice).toBe("john");
+    const spoken = payload.text;
+    expect(spoken).toBe("Rondo was split by I-94, and the page says it in one line.");
+  });
+
+  it("reports an empty audio stream without switching voices", async () => {
+    const fetchMock = vi.fn(async (url: string) => url === "/api/ask/read-aloud" ? new Response('{"done":true}\n') : stream([DONE]));
+    vi.stubGlobal("fetch", fetchMock);
+    mount();
+    fireEvent.change(screen.getByLabelText("Ask about this page", { selector: "textarea" }), { target: { value: "Why?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Read aloud" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/ask/read-aloud", expect.anything()));
+    expect(await screen.findByText(/couldn.t be read aloud/i)).toBeTruthy();
   });
 
   it("shows the error and keeps the question when the answer fails", async () => {
