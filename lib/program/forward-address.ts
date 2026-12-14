@@ -35,6 +35,9 @@ export function forwardDestination(request: ForwardRequest, origin = forwardOrig
   if (request.header("sec-fetch-dest") !== "document" || request.header("sec-fetch-mode") !== "navigate") return undefined;
   if (request.header("sec-purpose") || request.header("purpose") === "prefetch" || request.header("next-router-prefetch")) return undefined;
   const path = request.pathname;
+  // The main app proxies course pages to us. Its forwarded document still
+  // carries browser navigation headers. Keep that request in this player.
+  if (path.startsWith("/courses/") && request.header("x-one-dsd-front-door") === "1") return undefined;
   if (path.startsWith("/api/") || path.startsWith("/_next/") || path.startsWith("/media/") || FILE.test(path)) return undefined;
   if (SIGNED_IN_COOKIES.some(request.hasCookie)) return undefined;
   return origin + path + request.search;
