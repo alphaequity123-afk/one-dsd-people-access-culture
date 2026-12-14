@@ -130,21 +130,30 @@ export function CourseMediaForPage() {
   if (!items.length || !placement) return null;
   const { target, itemTargets } = placement;
   // Videos first, then audio, each in published order.
+  const learning = /^\/courses\/[^/]+/.test(pathname);
+  function renderItem(item: Item, withinSection = false) {
+    if (learning && item.kind === "video") return <details key={item.id}>
+      <summary>{item.title}</summary>
+      <p>{item.summary}</p>
+      <SourceLink href={item.transcript}>Read the discussion</SourceLink>
+    </details>;
+    return <Player key={item.id} item={item} accessibleName={recordingName(item, items)} withinSection={withinSection} />;
+  }
   const pageItems = items.filter(item => !itemTargets.has(item.id));
   const ordered = [...pageItems.filter(item => item.kind === "video"), ...pageItems.filter(item => item.kind !== "video")];
   const sectionMedia = items.flatMap(item => {
     const slot = itemTargets.get(item.id);
-    return slot ? [createPortal(<Player item={item} accessibleName={recordingName(item, items)} withinSection />, slot, item.id)] : [];
+    return slot ? [createPortal(renderItem(item, true), slot, item.id)] : [];
   });
   // In a page's own slot the media lines up with the page column; elsewhere it keeps its own margins.
   const inSlot = target?.hasAttribute("data-course-media-slot") ?? false;
   const media = <div className="calm course-media" style={inSlot ? { paddingTop: "1.5rem", paddingBottom: "1.5rem", paddingLeft: 0, paddingRight: 0 } : { paddingTop: "1.5rem", paddingBottom: "1.5rem" }}>
-    {ordered.map(item => <Player key={item.id} item={item} accessibleName={recordingName(item, items)} />)}
+    {ordered.map(item => renderItem(item))}
   </div>;
   const placedMedia = ordered.length ? (target ? createPortal(media, target) : media) : null;
   // A button in the title area, so the video is found without scrolling (owner rule, 2026-11-10).
   const jump = inSlot ? document.querySelector<HTMLElement>("[data-course-media-jump]") : null;
   const video = ordered.find(item => item.kind === "video");
-  if (!jump || !video) return <>{placedMedia}{sectionMedia}</>;
+  if (learning || !jump || !video) return <>{placedMedia}{sectionMedia}</>;
   return <>{placedMedia}{sectionMedia}{createPortal(<SourceLink href="#course-media" className="media-quick-link media-quick-link--video text-white" style={{ background: "#003865", color: "#fff" }}>{jump.dataset.courseMediaJump || "Watch the lesson"}</SourceLink>, jump)}</>;
 }

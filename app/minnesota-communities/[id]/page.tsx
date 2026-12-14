@@ -1,4 +1,5 @@
 
+import { BriefPractice } from "@/components/brief-practice";
 import { SourceLink } from "@/components/app-link";
 import type { Metadata } from "next";
 import { CommunityDesignPage } from "@/components/community-design-page";
@@ -135,6 +136,7 @@ export default async function BriefPage({ params, searchParams }: { params: Prom
           </section>
         ) : (
           <>
+            <BriefPractice slug={id} title={b.title} />
             <BriefDisclosure enabled={compact} title={stringValue(shellSurface.values, "whyKicker")} open>
             <section className="mt-4 grid gap-x-12 gap-y-7 md:grid-cols-2" aria-label="Community overview">
               <div className="border-t border-line pt-4">

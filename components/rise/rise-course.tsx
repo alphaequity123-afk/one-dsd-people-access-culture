@@ -1,5 +1,6 @@
 "use client";
 
+import { InPractice } from "@/components/in-practice";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link, { SourceLink } from "@/components/app-link";
@@ -43,9 +44,6 @@ export function RiseCourseOverview({ course }: { course: RiseCourse }) {
   const started = done.length > 0;
   const compactIntro = course.id === "dhs-equity-analysis-toolkit";
   const startLabel = started && done.length < lessons.length ? "Resume course" : "Start course";
-  const introVideo = course.introVideo ? <figure className="rise-intro-video">
-    <video controls preload="metadata" poster={course.introVideo.poster} src={course.introVideo.src}>{course.introVideo.captions ? <track kind="captions" src={course.introVideo.captions} srcLang="en" label="English" default /> : null}</video>
-  </figure> : null;
   const courseDetails = <>
     {course.description.flatMap(text=>sentenceGroups(String(text))).map((p,i)=><p key={i}>{p}</p>)}
     <h2 className="rise-ov-h">By the end, you’ll be able to</h2>
@@ -76,10 +74,9 @@ export function RiseCourseOverview({ course }: { course: RiseCourse }) {
       </div>
     </header>}
     <div className="rise-ov" id="course-details">
-      {compactIntro ? <>
-        <details className="rise-toolkit-disclosure"><summary>Watch or listen</summary><div className="rise-toolkit-disclosure-content">{introVideo}<CourseMediaSlot /></div></details>
-        <details className="rise-toolkit-disclosure"><summary>Course details</summary><div className="rise-toolkit-disclosure-content">{courseDetails}</div></details>
-      </> : <>{introVideo}{courseDetails}</>}
+      {courseDetails}
+      <CourseMediaSlot />
+      <InPractice key={course.id} subject={course.title} objective={course.outcomes[0]} />
       <p className="rise-ov-meta">{lessons.length} lessons · about {lessons.reduce((n, l) => n + l.minutes, 0)} minutes{started ? ` · ${done.length} of ${lessons.length} finished` : ""}</p>
       <nav aria-label="Course outline" className="rise-ov-list">
         {course.sections.map(section => <div key={section.title}>
@@ -127,21 +124,27 @@ export function RiseLessonView({ course, lessonId }: { course: RiseCourse; lesso
       {isVideoCourse ? <ExitBar /> : null}
       <div className="rise-topline" aria-hidden="true"><i style={{ width: `${progress}%` }} /></div>
       <button type="button" className="rise-menu-btn" aria-expanded={menuOpen} onClick={() => setMenuOpen(o => !o)}>{menuOpen ? "Hide menu" : "Menu"}</button>
-      <div className={isVideoCourse ? "rise-lh rise-lh--video" : "rise-lh"}>
-        {isVideoCourse ? null : <p className="rise-count">Lesson {index + 1} of {lessons.length}</p>}
+      <div className="rise-lh">
+        <p className="rise-count">Lesson {index + 1} of {lessons.length}</p>
         <h1>{lesson.title}</h1>
         <p className="rise-lh-min">{lesson.minutes} minutes</p>
         <span className="rise-lh-bar" />
       </div>
-      {isVideoCourse ? null : <div className="rise-rule" />}
-      {lesson.video ? <LessonVideo key={`video-${lesson.id}`} video={lesson.video} title={lesson.title} /> : null}
-      {!lesson.video && lesson.narration?.src ? <section className="rise-b"><div className="rise-col rise-audio"><p className="rise-label">Listen to this lesson</p><LearningAudio src={lesson.narration.src} title={`Listen to the lesson: ${lesson.title}`} /><details><summary>Read the narration</summary>{lesson.narration.script.split(/\n\n/).flatMap(text=>sentenceGroups(String(text))).map((t,k)=><p key={k}>{t}</p>)}</details></div></section> : null}
+      <div className="rise-rule" />
+      {lesson.video?.transcript.length ? <details className="rise-col">
+        <summary>Read the discussion</summary>
+        {lesson.video.transcript.flatMap(text => sentenceGroups(text.replace(/under this video/gi, "in this lesson"))).map((line,i) => <p key={i}>{line}</p>)}
+      </details> : null}
+      {lesson.narration?.script && !lesson.video ? <details className="rise-col">
+        <summary>Read the narration</summary>
+        {lesson.narration.script.split(/\n\n/).flatMap(text => sentenceGroups(text)).map((line,i) => <p key={i}>{line}</p>)}
+      </details> : null}
       {/* The lesson's blocks sit under a Heading 2 that only screen readers announce, so the visible
           Heading 3 block titles never skip a level and keep their look (owner: text and headings only). */}
       <h2 className="sr-only">Lesson content</h2>
-      <LessonBlocks key={lesson.id} lesson={lesson.video ? afterVideo(lesson) : lesson} />
+      <LessonBlocks key={lesson.id} lesson={lesson} course={course} />
       {next
-        ? <Link className="rise-next" href={lessonHref(course.id, next.id)} onClick={() => mark(lesson.id)}>{isVideoCourse ? "Next:" : `Lesson ${index + 2} –`} {next.title}<span className="rise-chev" aria-hidden="true" /></Link>
+        ? <Link className="rise-next" href={lessonHref(course.id, next.id)} onClick={() => mark(lesson.id)}>Lesson {index + 2} – {next.title}<span className="rise-chev" aria-hidden="true" /></Link>
         : <Link className="rise-next" href={`/courses/${course.id}`} onClick={() => mark(lesson.id)}>Finish and return to the course<span className="rise-chev" aria-hidden="true" /></Link>}
     </div>
   </div>;
@@ -152,22 +155,7 @@ function ExitBar() {
   return <div className="rise-exit"><Link href="/courses">Exit course</Link></div>;
 }
 
-/** A video lesson teaches in the video; the page under it keeps only what the learner does next. */
-const afterVideo = (lesson: RiseLesson): RiseLesson =>
-  ({ ...lesson, blocks: lesson.blocks.filter(b => (b.kind === "scenario" ? !b.lines : !["text", "statement", "image", "twoColumn", "audio", "quote"].includes(b.kind))) });
-
-function LessonVideo({ video, title }: { video: NonNullable<RiseLesson["video"]>; title: string }) {
-  return <section className="rise-b"><figure className="rise-lesson-video">
-    <video controls playsInline preload="metadata" poster={video.poster} aria-label={`Video lesson: ${title}`}>
-      <source src={video.src} type="video/mp4" />
-      <track kind="captions" src={video.captions} srcLang="en" label="English" default />
-      Your browser cannot play this video. The transcript below has every word.
-    </video>
-    <details><summary>Read the transcript</summary>{video.transcript.flatMap(text=>sentenceGroups(String(text))).map((line,i)=><p key={i}>{line}</p>)}</details>
-  </figure></section>;
-}
-
-function LessonBlocks({ lesson }: { lesson: RiseLesson }) {
+function LessonBlocks({ lesson, course }: { lesson: RiseLesson; course: RiseCourse }) {
   const parts = useMemo(() => {
     const out: RiseBlock[][] = [[]];
     lesson.blocks.forEach(b => b.kind === "continue" ? out.push([]) : out[out.length - 1].push(b));
@@ -177,7 +165,11 @@ function LessonBlocks({ lesson }: { lesson: RiseLesson }) {
   return <>{parts.slice(0, shown).map((part, p) => <div key={p} className="rise-part" id={`part-${p}`}>
     {part.map((block, i) => <Block key={`${p}-${i}`} block={block} id={`${lesson.id}-${p}-${i}`} />)}
     {p === shown - 1 && p < parts.length - 1 ? <div className="rise-continue"><button type="button" onClick={() => { setShown(shown + 1); setTimeout(() => document.getElementById(`part-${p + 1}`)?.scrollIntoView({ behavior: "smooth" }), 60); }}>Continue</button></div> : null}
-  </div>)}</>;
+  </div>)}
+    {shown === parts.length && <InPractice key={lesson.id} subject={lesson.title} context={course.title}
+      objective={lesson.blocks.find(block => block.kind === "text")?.paragraphs[0] || course.outcomes[0]}
+      transfer={lesson.blocks.find(block => block.kind === "useAtWork")?.text} />}
+  </>;
 }
 
 /* ---------- Blocks ---------- */
