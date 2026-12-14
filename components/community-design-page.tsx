@@ -1,3 +1,4 @@
+import { BriefPractice } from "@/components/brief-practice";
 import { AskFeedbackPanel } from "@/components/ask-feedback-panel";
 import { communityAskHref } from "@/lib/learning/community-ask";
 
@@ -262,6 +263,7 @@ export async function CommunityDesignPage({ id, part }: { id: string; part?: str
         <article>
           <h1>{title}</h1>
           {opening ? <p className="community-opening">{opening}</p> : null}
+          <BriefPractice slug={id} title={title} />
           {id === "african-american" ? <>
             <CommunityRelease />
             {spotlightSection}
@@ -293,6 +295,7 @@ export async function CommunityDesignPage({ id, part }: { id: string; part?: str
         {collectionLink}
         {downloads}
         <CommunityPartsNav id={id} title={title} parts={parts} current={current.slug} />
+        {current.slug === "learning" && <BriefPractice slug={id} title={title} />}
         {bodies[current.slug].body}
         <p className="cp-community-part-end"><Link href={communityPartHref(id)}>Back to the {title} overview</Link></p>
       </article>
