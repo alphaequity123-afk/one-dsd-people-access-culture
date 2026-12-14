@@ -204,6 +204,7 @@ it("does not play an in-flight speech response after muting and unmuting", async
   await act(async () => { control("Listen to answer")!.click(); });
   await act(async () => { control("Mute spoken answers")!.click(); });
   await act(async () => { control("Spoken answers are muted. Select to turn sound on")!.click(); });
+  expect(fetch).toHaveBeenCalledWith("/api/ask/voice", expect.objectContaining({ method: "POST", body: expect.stringContaining('"voice":"john"') }));
   await act(async () => { finish(new Response('{"audio":"UklGRg=="}\n{"done":true}\n')); });
   expect(player).not.toHaveBeenCalled();
   expect(control("Listen to answer")).toBeDefined();
