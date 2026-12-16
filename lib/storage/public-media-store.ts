@@ -205,7 +205,7 @@ export async function storedCapacity(root: string | undefined, segments: string[
 }
 
 const MIME: Record<string, string> = {
-  ".mp4": "video/mp4", ".mp3": "audio/mpeg", ".wav": "audio/wav", ".png": "image/png",
+  ".mp4": "video/mp4", ".mp3": "audio/mpeg", ".wav": "audio/wav", ".png": "image/png", ".webp": "image/webp",
   ".vtt": "text/vtt; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".json": "application/json",
 };
 
