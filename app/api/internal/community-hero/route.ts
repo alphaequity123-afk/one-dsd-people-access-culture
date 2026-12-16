@@ -25,6 +25,13 @@ function authorized(request: Request) {
 export async function POST(request: Request) {
   if (!authorized(request)) return notFound();
   const url = new URL(request.url);
+  if (url.searchParams.get("action") === "models") {
+    const listed = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": process.env.GEMINI_API_KEY ?? "" } }).catch(() => null);
+    const body = listed ? await listed.json().catch(() => null) as { models?: { name: string; supportedGenerationMethods?: string[] }[] } | null : null;
+    return json({ status: listed?.status, models: (body?.models ?? []).filter(m => /image|imagen/i.test(m.name)).map(m => [m.name, m.supportedGenerationMethods]) });
+  }
+  const requested = url.searchParams.get("model");
+  const model = requested && /^gemini-[a-z0-9.-]+$/.test(requested) ? requested : MODEL;
   const slug = url.searchParams.get("slug") ?? "";
   const attempt = Number(url.searchParams.get("attempt") ?? "1");
   if (!COMMUNITIES.some(([s]) => s === slug)) return json({ error: "unknown slug" }, 400);
@@ -32,7 +39,7 @@ export async function POST(request: Request) {
   const root = readAloudMediaRoot();
   if (!key || !root) return json({ error: "generator not configured" }, 503);
 
-  const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+  const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify({
@@ -43,7 +50,7 @@ export async function POST(request: Request) {
   }).catch(() => null);
   if (!upstream) return json({ error: "upstream unreachable", slug, attempt }, 502);
   if (!upstream.ok) {
-    const detail = (await upstream.text()).slice(0, 300).split(key).join("[redacted]");
+    const detail = (await upstream.text()).slice(0, 1500).split(key).join("[redacted]");
     return json({ error: "upstream error", status: upstream.status, detail, slug, attempt }, 502);
   }
   const data = await upstream.json() as { candidates?: { content?: { parts?: { inlineData?: { data?: string } }[] } }[] };
