@@ -1,5 +1,4 @@
 
-import { IntroductionVideo } from "@/components/introduction-video";
 import { WaterCollectionFeature } from "@/components/water-collection-feature";
 import { Suspense } from "react";
 import Image from "next/image";
@@ -37,8 +36,6 @@ export default function HomePage() {
       </div>
       <HeroMotion sources={heroSources}>{heroImage}</HeroMotion>
     </section>
-
-      <IntroductionVideo />
 
     <div className="pilot-wrap">
       <HomeTaskFinder />

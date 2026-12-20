@@ -1,8 +1,9 @@
-"""Private, scale-to-zero Qwen voice for spoken Ask, in the approved Kelly (C3) voice (owner, 2026-11-30).
+"""Private, scale-to-zero Qwen voice in the approved Kelly (C3) voice.
 
-Kelly is the voice of the program introduction. Generation matches the introduction recording: the
-Qwen3-TTS 0.6B base model, the approved reference used as a speaker identity only (x-vector), and the
-same sampling settings. Every clip is checked against the approved reference before it is sent.
+Owner rule, 2026-12-20: Kelly reads trainings and every read-aloud outside Ask. John answers Ask, and
+Kelly does not introduce the program. Generation uses the Qwen3-TTS 0.6B base model, the approved
+reference as a speaker identity only (x-vector), and the sampling settings of her approved recordings.
+Every clip is checked against the approved reference before it is sent.
 
 The reference is decrypted into the image at deploy time by .github/workflows/deploy-kelly-voice.yml,
 so the recording never enters Git unencrypted. load() verifies its hash.
