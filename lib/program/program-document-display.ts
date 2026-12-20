@@ -1,3 +1,4 @@
+import { OWNER_NAME_SOURCE } from "./withheld-terms";
 /** Display adaptations only. The supplied source JSON and downloadable originals stay unchanged. */
 const planDisplayLines = new Map<string, string>([
   [
@@ -40,7 +41,7 @@ export function programDocumentDisplayText(slug: string, source: string): string
     return lines.slice(start >= 0 ? start : 0).map(line => planDisplayLines.get(line) ?? line).join("\n");
   }
   if (slug === "dhs-landscape") {
-    return source.replace(/^Prepared by\r?\nGary Banks\r?\nEquity and Inclusion Operations Consultant\r?\n/m, "");
+    return source.replace(new RegExp(String.raw`^Prepared by\r?\n${OWNER_NAME_SOURCE}\r?\nEquity and Inclusion Operations Consultant\r?\n`, "m"), "");
   }
   return source;
 }

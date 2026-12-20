@@ -8,7 +8,8 @@ const root = process.cwd();
 const manifest = JSON.parse(await fs.readFile('config/standalone-public-overrides/index.json', 'utf8'));
 if (manifest.format !== 'one-dsd-public-overrides-v1') throw Error('Invalid standalone override manifest');
 for (const entry of manifest.files) {
-  if (!entry.path.startsWith('public/') || !/\.(html|docx)$/.test(entry.path) || entry.path.split('/').includes('..') || entry.path.includes('\\')) throw Error('Invalid standalone override path');
+  // Reviewed pages and documents, and a recording's written transcript (public/audio/transcripts/*.json).
+  if (!entry.path.startsWith('public/') || !(/\.(html|docx)$/.test(entry.path) || /^public\/audio\/transcripts\/[a-z0-9-]+\.json$/.test(entry.path)) || entry.path.split('/').includes('..') || entry.path.includes('\\')) throw Error('Invalid standalone override path');
   const source = path.resolve(root, 'config/standalone-public-overrides/files', entry.path);
   const target = path.resolve(root, entry.path);
   if (!source.startsWith(path.resolve(root, 'config/standalone-public-overrides/files') + path.sep) || !target.startsWith(path.resolve(root, 'public') + path.sep)) throw Error('Standalone override outside approved roots');

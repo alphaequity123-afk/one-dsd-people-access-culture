@@ -30,7 +30,7 @@ export const DHS_LANDSCAPE_REPORT: EvidenceReport = {
   title: "DHS equity landscape and climate",
   sourceTitle: "DHS Equity Landscape and Climate Report: From Hearts and Minds to Institutional and Structural Equity",
   subtitle: "Connecting learning and commitment with decisions, resources, and everyday work.",
-  author: "Gary Banks, Equity and Inclusion Operations Consultant",
+  author: "Equity and Inclusion Operations Consultant",
   dateLabel: "Publication date not stated in the report",
   summary: "Examine how DHS can connect existing equity work with service design, workforce practices, public spending, community influence, and evidence of improvement.",
   scope: "An observational assessment and set of recommendations for DHS, with a strategy for the One DHS resource platform.",

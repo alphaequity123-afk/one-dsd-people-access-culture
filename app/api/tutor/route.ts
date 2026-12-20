@@ -1,3 +1,4 @@
+import { withoutWithheldTermsDeep } from "@/lib/program/withheld-terms";
 import { randomUUID } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { isSameOriginMutation } from "@/lib/auth/mutation";
@@ -88,5 +89,6 @@ export async function POST(request: NextRequest) {
     strategy,
     grounding: grounding.links,
   };
-  return NextResponse.json(response, { status: 200, headers });
+  // Owner decision 2026-12-20: neither the owner's name nor the withheld phrase leaves in generated guidance.
+  return NextResponse.json(withoutWithheldTermsDeep(response), { status: 200, headers });
 }

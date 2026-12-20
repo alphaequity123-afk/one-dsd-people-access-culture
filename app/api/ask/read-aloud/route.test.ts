@@ -62,7 +62,7 @@ describe("read-aloud: one voice for each area (owner rule, 2026-12-20)", () => {
   });
 
   it("refuses any other voice name with the list of voices", async () => {
-    for (const voice of ["geffen", "gary", "owner", "hosted", "", 7, true, ["john"], { name: "john" }]) {
+    for (const voice of ["geffen", "owner", "narrator", "hosted", "", 7, true, ["john"], { name: "john" }]) {
       const response = await post({ text: "Hello there.", voice });
       expect(response.status).toBe(400);
       expect(await response.json()).toEqual({ error: "That voice is not available here. The available voices are John and Kelly." });

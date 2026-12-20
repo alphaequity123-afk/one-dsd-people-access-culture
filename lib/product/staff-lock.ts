@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 /**
- * HARD PRODUCT LOCK — Gary, September 2026.
+ * HARD PRODUCT LOCK — program owner, September 2026.
  *
  * Staff surfaces are browse + download only. This supersedes the typed Ask-as-swarm
  * experiment and any sentiment-on-input work for staff.

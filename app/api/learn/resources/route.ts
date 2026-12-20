@@ -4,6 +4,7 @@ import { readBoundedJson } from "@/lib/http/request";
 import { paused } from "@/lib/intelligence/orchestrator";
 import { externalResearchGate, profilingRefuse } from "@/lib/intelligence/safety";
 import { GeminiLearningError } from "@/lib/intelligence/learning/gemini-learning";
+import { withoutWithheldTermsDeep } from "@/lib/program/withheld-terms";
 import { reserveLearningAvailability, reserveLearningQuestion } from "@/lib/intelligence/learning/gemini-learning-limit";
 import {
   learningResourcePath, resourceLearningAnswer, resourceLearningModes,
@@ -82,7 +83,8 @@ export async function POST(request: NextRequest) {
       mode, scoped: Boolean(resourcePath), grounded: result.grounded,
       citations: result.sources.length, elapsedMs: Math.round(performance.now() - started),
     });
-    return reply(result);
+    // Owner decision 2026-12-20: neither the owner's name nor the withheld phrase leaves in an answer.
+    return reply(withoutWithheldTermsDeep(result));
   } catch (error) {
     if (error instanceof ResourcePublicationChanged) {
       console.warn("resource_learning_publication_changed");

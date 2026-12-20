@@ -26,7 +26,7 @@ export type ADSAImplementation = {
 
 export const adsaImplementation: ADSAImplementation = {
   "source": {
-    "path": "C:\\Users\\garyb\\.codex\\attachments\\832637fb-d995-43f1-990f-04d17fe7a182\\Pasted text.txt",
+    "path": "Pasted text supplied by the program owner (local path not kept)",
     "sha256": "c6d4bace9996c8ef5d870a302acfe7e671c4a11ef96e333381e49d6be87a33c4",
     "suppliedBy": "User attachment; pasted email containing three documents",
     "sourceTitle": "ADSA Equity and Inclusion Implementation Plan",
@@ -34,7 +34,7 @@ export const adsaImplementation: ADSAImplementation = {
     "exactStepCount": 28
   },
   "scope": "ADSA implementation goals connected to division work within the DHS equity ecosystem; these are not declared department-wide adopted goals.",
-  "authorityBoundary": "The supplied plan is preserved as a source. Institutional approval, current policy, legal compliance and observed outcomes require actual responsible review and evidence. Gary’s application stewardship does not confer agency decision authority.",
+  "authorityBoundary": "The supplied plan is preserved as a source. Institutional approval, current policy, legal compliance and observed outcomes require actual responsible review and evidence. The program owner’s application stewardship does not confer agency decision authority.",
   "documentDistinctions": [
     {
       "document": 1,
@@ -45,7 +45,7 @@ export const adsaImplementation: ADSAImplementation = {
       "document": 2,
       "title": "The Field of Operationalizing Equity — A Practitioner Reference Report",
       "dateInText": "April 2026",
-      "use": "Professional grounding, frameworks and integrated practice reference. Not settled doctrine, adopted DHS rules or replacement for Gary’s agreed role/constitution."
+      "use": "Professional grounding, frameworks and integrated practice reference. Not settled doctrine, adopted DHS rules or replacement for the program owner’s agreed role/constitution."
     },
     {
       "document": 3,

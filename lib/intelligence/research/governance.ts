@@ -48,7 +48,7 @@ export type ResearchPolicyPatch = Partial<Omit<ResearchPolicy, "provider_order">
 };
 
 /**
- * Owner directive (Gary Banks, September 4, 2026): every staff member may use external research
+ * Owner directive (September 4, 2026): every staff member may use external research
  * for any question, with no restrictions except the consultant's enable/disable control.
  * Therefore: regular Perplexity first, no domain filter, no recency filter, deep research
  * available, and caps off (0 = no cap). The consultant may tighten any of these. The launch

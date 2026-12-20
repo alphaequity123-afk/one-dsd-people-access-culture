@@ -109,7 +109,7 @@ export const MODELS: ModelRecord[] = [
     feature_flag: "model.generative_pilot",
     eval_suite_ids: ["ask_mvp", "ci_mvp"],
     cost_risk_notes: "Owner directive Sept 4 2026: approved for staff-corpus drafting. Used whenever the flag is on and a server-side key is present; otherwise the fixture composer runs. Output is schema-constrained, grounded on retrieved corpus, and brand-scrubbed before display.",
-    approved_by: "Practice owner directive (Gary Banks), 2026-09-04",
+    approved_by: "Practice owner directive, 2026-09-04",
     version: "0.1.0",
     created_at: NOW,
     updated_at: NOW,

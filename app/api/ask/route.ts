@@ -9,6 +9,7 @@ import { isSameOriginMutation } from "@/lib/auth/mutation";
 import { consumeRequestLimit, rateLimitHeaders } from "@/lib/security/rate-limit";
 import { ask, paused } from "@/lib/intelligence/orchestrator";
 import { toStaffAskResult } from "@/lib/intelligence/agents/ask";
+import { withoutWithheldTermsDeep } from "@/lib/program/withheld-terms";
 import { PracticeArtifactSchema } from "@/lib/content/practice-artifact";
 import { AskWorkProductSchema } from "@/lib/ask/work-product";
 import { admitRun, finishRun, openLedger, type Ledger, type RunStatus } from "@/lib/intelligence/clone/ledger";
@@ -67,7 +68,8 @@ function patientJson(work: () => Promise<unknown>) {
       // A rejected answer still ends the response: without this the keep-alive would run forever.
       void work()
         .then(body => body, () => ({ error: FAILED_MESSAGE }))
-        .then(body => { send(JSON.stringify(body)); }, () => undefined)
+        // Owner decision 2026-12-20: neither the owner's name nor the withheld phrase leaves in an answer.
+        .then(body => { send(JSON.stringify(withoutWithheldTermsDeep(body))); }, () => undefined)
         .finally(() => {
           if (beat) { clearInterval(beat); beat = undefined; }
           if (open) { open = false; try { controller.close(); } catch { /* already closed by the client */ } }
@@ -91,7 +93,10 @@ function progressLines(work: (report: AskProgressSink) => Promise<unknown>) {
     start(controller) {
       const line = (value: AskProgress | { type: "wait" } | { type: "done"; result: unknown }) => {
         if (!open) return;
-        try { controller.enqueue(encoder.encode(JSON.stringify(value) + "\n")); } catch { open = false; }
+        // Owner decision 2026-12-20: neither the owner's name nor the withheld phrase leaves in an answer. Text still
+        // arriving also holds back a possible first half of either, so neither is shown part-way.
+        const safe = withoutWithheldTermsDeep(value, { arriving: value.type === "text" });
+        try { controller.enqueue(encoder.encode(JSON.stringify(safe) + "\n")); } catch { open = false; }
       };
       line({ type: "wait" });
       beat = setInterval(() => line({ type: "wait" }), KEEP_ALIVE_MS);

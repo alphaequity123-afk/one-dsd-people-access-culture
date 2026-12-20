@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { withoutWithheldTermsDeep } from "@/lib/program/withheld-terms";
 import { NextResponse } from "next/server";
 import { staffWriteClosedResponse } from "@/lib/product/staff-lock";
 import { cloneAgentsEnabled } from "@/lib/intelligence/clone/config";
@@ -51,7 +52,8 @@ function patientJson(work: () => Promise<unknown>) {
       send(" ");
       beat = setInterval(() => send(" "), KEEP_ALIVE_MS);
       void work()
-        .then(body => JSON.stringify(body), () => JSON.stringify({ error: FAILED_MESSAGE }))
+        // Owner decision 2026-12-20: neither the owner's name nor the withheld phrase leaves in a result.
+        .then(body => JSON.stringify(withoutWithheldTermsDeep(body)), () => JSON.stringify({ error: FAILED_MESSAGE }))
         .then(text => { send(text); close(); }, () => close());
     },
     cancel() {

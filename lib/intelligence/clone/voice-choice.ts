@@ -2,7 +2,7 @@
  * One voice for each area (owner, 2026-12-20; AGENTS.md):
  *   - John answers Ask: written answers read aloud and spoken conversation.
  *   - Kelly reads trainings and every other read-aloud.
- *   - Gary Banks, the program owner, reads the cultural briefs from his own approved recordings only.
+ *   - The program owner reads the cultural briefs from his own approved recordings only.
  *     Those are recordings, so no voice service here can produce his voice and none may stand in for it.
  *
  * The Ask voice routes read in the voice they were asked for, or say plainly that they cannot.

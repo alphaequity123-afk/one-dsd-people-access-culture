@@ -8,7 +8,7 @@ This rule is binding in both applications and supersedes the notes below whereve
 | --- | --- | --- |
 | Ask: answers read aloud, spoken conversation | John | `john_live_app.py`, reached at `PAC_JOHN_VOICE_URL` or its built-in address |
 | Trainings and every other read-aloud | Kelly | `kelly_live_app.py`, reached at `PAC_KELLY_VOICE_URL` or its built-in address |
-| Cultural briefs | Gary Banks, the program owner | His own approved recordings only. No voice service produces his voice. |
+| Cultural briefs | The program owner | His own approved recordings only. No voice service produces his voice. |
 
 - `/api/ask/voice` and `/api/ask/read-aloud` read in the voice the page names. A request that names no voice is Ask's and goes to John. `kelly` goes only to Kelly's service. Any other name is refused (400) with the list of voices.
 - Both services are called with the Modal key and secret this application already holds (`PAC_HOSTED_VOICE_KEY`, `PAC_HOSTED_VOICE_SECRET`). Without them, or with an address that is not an HTTPS `.modal.run` address, the voice is unavailable and the routes answer 503 with a plain message. The written text stays on the page.

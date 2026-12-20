@@ -1,7 +1,7 @@
 /**
  * Autonomy policy: the owner's governor over the whole agent framework.
  *
- * Owner directive (Gary Banks, September 4, 2026): the framework must do real work at
+ * Owner directive (September 4, 2026): the framework must do real work at
  * full autonomy, with a kill switch and a scale-back control the owner holds. This module
  * is that control. It is read on every tool call and can be changed at runtime from the
  * Consultant Workspace without a deploy.

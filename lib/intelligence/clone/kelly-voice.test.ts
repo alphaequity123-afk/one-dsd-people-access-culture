@@ -53,6 +53,6 @@ describe("choosing a voice", () => {
     expect(chooseVoice(null)).toEqual({ ok: true, voice: "john" });
     expect(chooseVoice("john")).toEqual({ ok: true, voice: "john" });
     expect(chooseVoice("Kelly")).toEqual({ ok: true, voice: "kelly" });
-    for (const other of ["geffen", "gary", "", "john,kelly", 1, {}]) expect(chooseVoice(other)).toMatchObject({ ok: false });
+    for (const other of ["geffen", "owner", "", "john,kelly", 1, {}]) expect(chooseVoice(other)).toMatchObject({ ok: false });
   });
 });
