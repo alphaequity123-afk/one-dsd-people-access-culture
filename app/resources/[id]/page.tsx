@@ -50,7 +50,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const course=SELF_DIRECTED_COURSES.find(c=>'self-directed-'+c.number===id);
   if(course)return {title:course.title};
   const c = await getPublishedStaffContent(id, { scope: await requestedContentScope() });
-  return { title: c ? c.title : "Resource" };
+  // An address with no resource shows the not-found page; its title says so and carries the reader's site name.
+  return { title: c?.status === "approved" ? c.title : "Page not found" };
 }
 
 export default async function ResourcePage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams?: Promise<Record<string,string|string[]|undefined>> }) {

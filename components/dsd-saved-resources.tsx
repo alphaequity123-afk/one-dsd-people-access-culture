@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { canSaveResource, changeSavedResource, readSavedResources, SAVED_RESOURCES_EVENT, SAVED_RESOURCES_KEY } from "@/lib/client/dsd-saved-resources";
 import { mayStudyPage, resourceStudyHref } from "@/lib/client/resource-study-links";
 import { useProgramContext } from "./program-context";
+import { isNotFoundPage, useNotFoundPage } from "@/lib/client/not-found-page";
 import { ResourceCreationLink } from "./resource-creation-link";
 
 function useSavedResources() {
@@ -27,8 +28,10 @@ export function ResourceActions({ canCreate = false }: { canCreate?: boolean } =
   const canSave = canSaveResource(path);
   const canStudy = mayStudyPage(path);
   const canCreateFromWater = canCreate && /^\/learn\/water-we-swim-in(?:\/module-[1-6])?\/?$/.test(path);
-  return canSave || canStudy || canCreateFromWater
-    ? <ResourceActionsForPath key={`${context}:${path}`} path={path} canSave={canSave} canStudy={canStudy} canCreate={canCreate} checkSource={canStudy || canCreateFromWater} />
+  // A page that does not exist cannot be saved or studied, and must not ask the learning assistant about itself.
+  const missing = useNotFoundPage(path);
+  return !missing && (canSave || canStudy || canCreateFromWater
+    ) ? <ResourceActionsForPath key={`${context}:${path}`} path={path} canSave={canSave} canStudy={canStudy} canCreate={canCreate} checkSource={canStudy || canCreateFromWater} />
     : null;
 }
 
@@ -39,7 +42,7 @@ function ResourceActionsForPath({ path, canSave, canStudy, canCreate, checkSourc
   const current = saved.items.find(item => item.href === path);
   const [studyAvailable, setStudyAvailable] = useState(false);
   useEffect(() => {
-    if (!checkSource) return;
+    if (!checkSource || isNotFoundPage(path)) return;
     const controller = new AbortController();
     const query = new URLSearchParams({ resourcePath: path });
     fetch(`/api/learn/resources?${query}`, { cache: "no-store", signal: controller.signal })
