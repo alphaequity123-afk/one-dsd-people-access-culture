@@ -1,11 +1,12 @@
 "use client";
 import { useId, useState } from "react";
 import { AskFeedbackPanel } from "@/components/ask-feedback-panel";
-import { agencyHref, agencyZoneEnabled } from "@/lib/program/agency-zone";
+import { agencyZoneEnabled } from "@/lib/program/agency-zone";
+import { useReaderHref } from "@/components/reader-site";
 import { ASK_REVIEW_DRAFT_KEY, practiceReturnKey, practiceReviewDraft } from "@/lib/learning/practice-review";
 
 export function AskReviewHandoff({ practiceId, title, notes, hasNotes, returnState }: { practiceId: string; title: string; notes: string; hasNotes: boolean; returnState: unknown }) {
-  const id = useId(); const [review, setReview] = useState<string | null>(null); const [error, setError] = useState("");
+  const id = useId(); const [review, setReview] = useState<string | null>(null); const [error, setError] = useState(""); const link = useReaderHref();
   if (!agencyZoneEnabled) return null;
   function openAsk() {
     const draft = practiceReviewDraft(title, review ?? "");
@@ -15,7 +16,7 @@ export function AskReviewHandoff({ practiceId, title, notes, hasNotes, returnSta
       const value = current.searchParams.get(key);
       if (value && /^[a-z0-9][a-z0-9-]{0,79}$/i.test(value)) query.set(key, value);
     }
-    const target = new URL(agencyHref(`/ask?${query.toString()}`), window.location.href);
+    const target = new URL(link(`/ask?${query.toString()}`), window.location.href);
     if (target.origin !== window.location.origin) { setError("This view cannot carry notes to Ask. Copy the notes into Ask instead."); return; }
     const returnKey = practiceReturnKey(practiceId);
     try {

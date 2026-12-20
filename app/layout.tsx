@@ -41,6 +41,9 @@ import { staticPageCopy } from "@/lib/content/page-copy-contract";
 import { offlineShareOrigin } from "@/lib/offline/mode";
 import { SHARE_ORIGIN_META } from "@/lib/product/share-link";
 import { frontDoorScript } from "@/lib/program/front-door";
+import { brandFor } from "@/lib/program/reader-site";
+import { requestReaderSite } from "@/lib/program/reader-site-server";
+import { ReaderSiteProvider } from "@/components/reader-site";
 import { riseCourses } from "@/lib/content/courses/rise/courses";
 
 /** Pages shown on their own, with no website banner or footer: shared links, embedded tools and video courses. */
@@ -95,7 +98,8 @@ async function surfaceOrFallback(surface: string): Promise<PreparedEditableSurfa
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const brand = PROGRAM.staffBrand;
+  // The reader's own site name is in the page as sent, not corrected afterwards by a script.
+  const brand = brandFor(await requestReaderSite(), PROGRAM.staffBrand);
   return {
     title: { default: brand, template: `%s | ${brand}` },
     description: `${brand}: ${PROGRAM.heroLede}`,
@@ -105,14 +109,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const initialContext = await requestedProductContext();
-  const [contextSurface, owner] = await Promise.all([
+  const [contextSurface, owner, site] = await Promise.all([
     surfaceOrFallback("site.context"),
     editingModeFromCookies(),
+    requestReaderSite(),
   ]);
   const shareOrigin = offlineShareOrigin();
   const frontDoor = frontDoorScript();
   return (
-    <html lang="en" className="h-full" suppressHydrationWarning>
+    <html lang="en" className="h-full" data-pac-unit={site.unit ?? undefined} suppressHydrationWarning>
       <body className="program-design dsd-calm flex min-h-full flex-col">
         {/* Marks a One DSD front door before the header paints; see lib/program/front-door.ts. */}
         {frontDoor ? <script dangerouslySetInnerHTML={{ __html: frontDoor }} /> : null}
@@ -121,6 +126,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ArticleLayoutMarker />
         <NavigationStatus />
         {shareOrigin ? <meta name={SHARE_ORIGIN_META} content={shareOrigin} /> : null}
+        <ReaderSiteProvider site={site}>
         <ProgramContextProvider
           initialContext={initialContext}
           copy={contextSurface.values}
@@ -150,6 +156,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <ShareProgramNotice />
           </ChromeGate>
         </ProgramContextProvider>
+        </ReaderSiteProvider>
         <PageEditOverlay />
       </body>
     </html>

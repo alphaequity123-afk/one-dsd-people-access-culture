@@ -26,6 +26,12 @@ describe("One DSD front door", () => {
     expect(toFrontDoor("/learn", DHS, DSD)).toBe("/learn");
   });
 
+  it("leaves a page the server already marked as One DSD alone", () => {
+    const script = frontDoorScript(["dsd.example"]);
+    expect(script.indexOf('getAttribute("data-pac-unit")==="dsd")return')).toBeGreaterThan(-1);
+    expect(script.indexOf('getAttribute("data-pac-unit")==="dsd")return')).toBeLessThan(script.indexOf("One DHS People, Access and Culture"));
+  });
+
   it("keeps the tab title on One DHS away from a One DSD address", () => {
     const script = frontDoorScript(["dsd.example"]);
     expect(script).toContain("One DHS People, Access and Culture");

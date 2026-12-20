@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useId, useState } from "react";
 import { AskFeedbackPanel } from "@/components/ask-feedback-panel";
-import { agencyHref, agencyZoneEnabled } from "@/lib/program/agency-zone";
+import { agencyZoneEnabled } from "@/lib/program/agency-zone";
+import { useReaderHref } from "@/components/reader-site";
 import { ASK_REVIEW_DRAFT_KEY, practiceReviewDraft } from "@/lib/learning/practice-review";
 
 /** A practical companion to the resource; the source itself stays unchanged. */
@@ -10,6 +11,7 @@ export function ResourceLearningOpportunity({ kind, resourceId, title }: { kind:
   const key = `${kind}:${resourceId}`;
   const restoreKey = `one-dhs-resource-learning-v1:${key}`;
   const [task, setTask] = useState(""); const [step, setStep] = useState(""); const [error, setError] = useState("");
+  const link = useReaderHref();
   useEffect(() => {
     const timer = window.setTimeout(() => {
       try { const raw = sessionStorage.getItem(restoreKey); if (!raw) return; const value = JSON.parse(raw) as { task?: unknown; step?: unknown }; if (typeof value.task === "string" && typeof value.step === "string" && value.task.length <= 2000 && value.step.length <= 2000) { setTask(value.task); setStep(value.step); } sessionStorage.removeItem(restoreKey); } catch { /* The exercise remains available. */ }
@@ -20,7 +22,7 @@ export function ResourceLearningOpportunity({ kind, resourceId, title }: { kind:
   function review() {
     if (!task.trim() || !step.trim()) { setError("Add your task and the step you want to consider."); return; }
     const draft = practiceReviewDraft(title, `Resource: ${title}\nTask or decision: ${task}\nPossible next step: ${step}`);
-    const target = new URL(agencyHref(`/ask?${new URLSearchParams({ legacyKind: kind, legacyId: resourceId })}`), window.location.href);
+    const target = new URL(link(`/ask?${new URLSearchParams({ legacyKind: kind, legacyId: resourceId })}`), window.location.href);
     if (!draft || target.origin !== window.location.origin) { setError("Keep this page open and copy your notes into Ask."); return; }
     try { sessionStorage.setItem(restoreKey, JSON.stringify({ task, step })); sessionStorage.setItem(ASK_REVIEW_DRAFT_KEY, JSON.stringify(draft)); }
     catch { setError("Your browser could not carry your notes to Ask. Keep this page open and copy them into Ask."); return; }

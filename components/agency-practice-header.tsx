@@ -2,8 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { agencyHref, agencyOrigin, agencyZoneEnabled } from "@/lib/program/agency-zone";
+import { agencyOrigin, agencyZoneEnabled } from "@/lib/program/agency-zone";
 import { onDsdFrontDoor, toFrontDoor } from "@/lib/program/front-door";
+import { readerHref, useReaderSite } from "@/components/reader-site";
 import paths from "@/lib/program/agency-learning-paths.json";
 import "./agency-practice-header.css";
 import { useLearningTrail, trailHref } from "./use-learning-trail";
@@ -18,21 +19,24 @@ export function AgencyPracticeHeader({ children }: { children: ReactNode }) {
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
   const trail = useLearningTrail(paths);
-  // On a One DSD front door, agency links lead to the same page there, so people stay in One DSD.
+  const site = useReaderSite();
+  // Links written with the full agency address lead to the same page on the address the reader is using, so
+  // people stay on the front door they came through. Links made by this application are already site-relative
+  // for those readers (components/reader-site.tsx); this covers any full address left in page content.
   useEffect(() => {
-    if (!agencyZoneEnabled || !onDsdFrontDoor()) return;
+    if (!agencyZoneEnabled || !(site.throughFrontDoor || onDsdFrontDoor())) return;
     const retarget = () => document.querySelectorAll<HTMLAnchorElement>("a[href^='http']").forEach(a => {
-      const next = toFrontDoor(a.href, agencyOrigin);
+      const next = toFrontDoor(a.href, agencyOrigin, window.location.origin);
       if (next !== a.href) a.href = next;
     });
     retarget();
     const observer = new MutationObserver(retarget);
     observer.observe(document.body, { childList: true, subtree: true });
     return () => observer.disconnect();
-  }, []);
+  }, [site.throughFrontDoor]);
   if (!agencyZoneEnabled) return children;
   const title = trail ? paths[trail.path as keyof typeof paths] : undefined;
-  const returnHref = agencyHref(trail ? trailHref(trail) : "/learn");
+  const returnHref = readerHref(site, trail ? trailHref(trail) : "/learn");
 
   return <>
     <header className="agency-practice-header">
