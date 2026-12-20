@@ -28,7 +28,13 @@ export async function GET(request: NextRequest) {
     const retryAfter = reserveLearningAvailability(request);
     if (retryAfter) return reply({ available: false }, 429, retryAfter);
     return reply(await resourceStudyAvailability(value));
-  } catch {
+  } catch (error) {
+    // Never silent: the page shows nothing for this, so the log line is the only report.
+    console.error("resource_learning_availability_failed", {
+      event: "resource_learning_availability_failed",
+      scope: "resource-learning-availability",
+      error: error instanceof Error ? error.name : "unknown",
+    });
     return reply({ available: false }, 503);
   }
 }
@@ -61,7 +67,14 @@ export async function POST(request: NextRequest) {
   const started = performance.now();
   try {
     if (await paused()) return reply({ error: unavailable }, 503);
-    const retryAfter = reserveLearningQuestion(request);
+    let retryAfter: number;
+    try {
+      retryAfter = reserveLearningQuestion(request);
+    } catch {
+      // Questions cost money, so without a trusted reader subject they are refused. The limiter has logged why.
+      console.warn("resource_learning_question_refused", { event: "resource_learning_question_refused", scope: "water-learning", error: "request limit unavailable" });
+      return reply({ error: unavailable }, 503);
+    }
     if (retryAfter) return reply({ error: "The learning assistant has reached its request limit. Please try again later." }, 429, retryAfter);
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(38_000)]);
     const result = await resourceLearningAnswer({ question: question.trim(), resourcePath, mode: mode as ResourceLearningMode }, apiKey, signal);

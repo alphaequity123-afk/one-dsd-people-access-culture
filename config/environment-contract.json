@@ -961,9 +961,24 @@
       "surface": "hosting",
       "example": true,
       "allowed": [
-        "railway"
+        "railway",
+        "google-front-door"
       ],
-      "required_when": "Railway trusted proxy is explicitly selected."
+      "required_when": "Optional. railway: Railway public HTTP ingress. google-front-door: Google Cloud Run service that requires sign-in and is called only by the two front-door services, which state the reader's address in X-Pac-Reader-Address; also needs PAC_FRONT_DOOR_IDENTITIES."
+    },
+    {
+      "name": "PAC_FRONT_DOOR_IDENTITIES",
+      "class": "runtime_configuration",
+      "surface": "hosting",
+      "example": true,
+      "required_when": "PAC_TRUSTED_PROXY is google-front-door. Comma-separated service account emails or numeric account IDs of the front-door services allowed to state the reader's address."
+    },
+    {
+      "name": "NEXT_PUBLIC_DHS_FRONT_DOOR_HOSTS",
+      "class": "configuration",
+      "surface": "agency_navigation",
+      "example": false,
+      "required_when": "Optional. Comma-separated extra host names that present One DHS, besides dhs.peopleaccessculture.com and the host of NEXT_PUBLIC_DHS_AGENCY_ORIGIN."
     },
     {
       "name": "RAILWAY_DEPLOYMENT_ID",

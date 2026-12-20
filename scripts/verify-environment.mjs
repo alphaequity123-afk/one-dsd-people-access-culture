@@ -333,7 +333,8 @@ if (process.env.PAC_PUBLIC_ORIGIN) {
  try { const u=new URL(process.env.PAC_PUBLIC_ORIGIN); if(u.protocol!=="https:" || u.origin!==process.env.PAC_PUBLIC_ORIGIN || u.username || u.password) fail("PAC_PUBLIC_ORIGIN must be a canonical HTTPS origin without a path."); }
  catch { fail("PAC_PUBLIC_ORIGIN must be a canonical HTTPS origin."); }
 }
-if (process.env.PAC_TRUSTED_PROXY && process.env.PAC_TRUSTED_PROXY !== "railway") fail("PAC_TRUSTED_PROXY supports only railway.");
+if (process.env.PAC_TRUSTED_PROXY && !["railway", "google-front-door"].includes(process.env.PAC_TRUSTED_PROXY)) fail("PAC_TRUSTED_PROXY supports only railway or google-front-door.");
+if (process.env.PAC_TRUSTED_PROXY === "google-front-door" && !process.env.PAC_FRONT_DOOR_IDENTITIES?.trim()) fail("The Google front-door proxy setting requires PAC_FRONT_DOOR_IDENTITIES.");
 if (process.env.PAC_TRUSTED_PROXY === "railway" && !process.env.PAC_PUBLIC_ORIGIN) fail("The Railway proxy requires PAC_PUBLIC_ORIGIN.");
 
 console.log(JSON.stringify({
