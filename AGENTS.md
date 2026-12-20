@@ -44,6 +44,11 @@ Treat the document's descriptions, counts, privacy promises and statements of of
 Owner update, November 26, 2026: future two-voice podcasts may use Kelly/John, Brian/LaToya, Susan/Robert, Takoda/Noor, or other combinations of the eight approved characters. Select the pair for the course. Do not retroactively recast existing podcasts solely to add variety. This supersedes the earlier Kelly/John-only rule. Preserve the approved portrait and reference voice of each character in `config/character-voices.json`; verify voice identity before publishing recordings.
 
 
+## One voice for each area
+
+Owner rule, December 20, 2026, for both applications. John answers Ask: written answers read aloud and spoken conversation. Gary Banks, the program owner, reads the cultural briefs, from his own approved recordings only. Kelly reads trainings and every other read-aloud. `lib/intelligence/clone/voice-choice.ts` holds this table for the Ask voice routes (`/api/ask/voice` and `/api/ask/read-aloud`, which the front doors also use): a request that names no voice is Ask's and goes to John, `kelly` goes only to Kelly's own voice service, and any other name is refused with the list of voices. When a voice cannot be reached, tell the reader and keep the written text available. Never substitute another voice, a generated voice or the device voice; in particular, never send text to the hosted voice at `PAC_HOSTED_VOICE_URL` or the local voice worker in place of a named voice. Existing recordings with an approved cast (two-voice podcasts, scenario roles and verified GEFen lesson recordings) keep that cast. This supersedes earlier notes that name Kelly as the Ask voice, John as the leadership read-aloud voice, or GEFen as the read-aloud voice for new work.
+
+
 ## Owner-approved casting context
 
 John (C4, the white man in the blue polo) and Kelly (C3, the white woman in the white blouse) are an approved pairing for equity learning, including videos and podcasts addressing the dominant community or equity generally. Do not treat their shared race as a casting defect or replace the approved pairing to manufacture demographic balance. Keep each character's approved portrait and voice paired. Kelly and John remain an approved option among the saved podcast pairings; scenario roles keep their assigned individual voices.

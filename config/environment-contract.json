@@ -1211,6 +1211,20 @@
       "required_when": "Optional endpoint for the existing hosted voice service."
     },
     {
+      "name": "PAC_JOHN_VOICE_URL",
+      "class": "configuration",
+      "surface": "existing_ask_services",
+      "example": false,
+      "required_when": "Optional. Another HTTPS .modal.run address for John's voice service, the Ask voice; the built-in address is used without it."
+    },
+    {
+      "name": "PAC_KELLY_VOICE_URL",
+      "class": "configuration",
+      "surface": "existing_ask_services",
+      "example": false,
+      "required_when": "Optional. Another HTTPS .modal.run address for Kelly's voice service, which reads trainings and every read-aloud outside Ask; the built-in address is used without it."
+    },
+    {
       "name": "PAC_HOSTED_VOICE_KEY",
       "class": "server_secret",
       "surface": "existing_ask_services",

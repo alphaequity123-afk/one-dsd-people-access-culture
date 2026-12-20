@@ -1,5 +1,23 @@
 # Hosted approved Qwen voice
 
+## One voice for each area (owner rule, 2026-12-20)
+
+This rule is binding in both applications and supersedes the notes below wherever they differ.
+
+| Area | Voice | Where it comes from |
+| --- | --- | --- |
+| Ask: answers read aloud, spoken conversation | John | `john_live_app.py`, reached at `PAC_JOHN_VOICE_URL` or its built-in address |
+| Trainings and every other read-aloud | Kelly | `kelly_live_app.py`, reached at `PAC_KELLY_VOICE_URL` or its built-in address |
+| Cultural briefs | Gary Banks, the program owner | His own approved recordings only. No voice service produces his voice. |
+
+- `/api/ask/voice` and `/api/ask/read-aloud` read in the voice the page names. A request that names no voice is Ask's and goes to John. `kelly` goes only to Kelly's service. Any other name is refused (400) with the list of voices.
+- Both services are called with the Modal key and secret this application already holds (`PAC_HOSTED_VOICE_KEY`, `PAC_HOSTED_VOICE_SECRET`). Without them, or with an address that is not an HTTPS `.modal.run` address, the voice is unavailable and the routes answer 503 with a plain message. The written text stays on the page.
+- A voice that cannot be produced is never replaced. The routes no longer send text to the hosted voice at `PAC_HOSTED_VOICE_URL` (`one-dsd-approved-voice`: GEFen or Host 1, whichever was deployed last) or to the local voice worker. That address is still read for its key and secret, and the overview voices are unchanged.
+- Existing recordings keep their approved cast, including verified GEFen lesson recordings and the two-voice podcasts.
+- Nothing was deployed or changed in any voice service for this rule. Before relying on Kelly from this application, confirm once that Kelly's service accepts this application's Modal key (an authenticated `/health` request).
+
+## Earlier setup notes
+
 Status on 2026-11-12: card-free CPU service deployed and verified to generate the approved voice (superseded by the GPU setup below). Unauthorized access returned 401; authenticated health verified both reference hashes; two streamed requests completed with valid WAV packets. The generated sample transcribed correctly through the live site's transcription service. Railway integration and browser acceptance must also pass before describing the full feature as active. On 2026-11-15 the owner approved paid GPU time within a monthly budget under $30.
 
 On 2026-11-15 the owner chose the approved GEFen voice for Ask read-aloud, served by `geffen_public_app.py` with the locked `approved-geffen-read-aloud-v1` profile. The earlier Host 1 setup in `modal_app.py` (the opening speaker in **The Water We Swim In**, locked `permanent-podcast-voices-audio18-balanced-v1` profile) stays on CPU and is not the Ask voice. Both use the model `Qwen/Qwen3-TTS-12Hz-0.6B-Base` at revision `5d83992436eae1d760afd27aff78a71d676296fc`. It uses the approved identity embedding with the approved delivery reference, matching the locally verified sample. GEFen uses its single approved identity reference for both identity and delivery, and each rendered clip must match it before it is sent.
