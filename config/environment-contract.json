@@ -974,6 +974,13 @@
       "required_when": "PAC_TRUSTED_PROXY is google-front-door. Comma-separated service account emails or numeric account IDs of the front-door services allowed to state the reader's address."
     },
     {
+      "name": "PAC_FRONT_DOOR_ORIGINS",
+      "class": "configuration",
+      "surface": "agency_navigation",
+      "example": false,
+      "required_when": "Optional. Comma-separated exact https origins of further front doors that forward to this service (for example the 2027 sites), so their pages may use read-aloud and other same-site actions. Only applies in agency zone mode."
+    },
+    {
       "name": "NEXT_PUBLIC_DHS_FRONT_DOOR_HOSTS",
       "class": "configuration",
       "surface": "agency_navigation",
