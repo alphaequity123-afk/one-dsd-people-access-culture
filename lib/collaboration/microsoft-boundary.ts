@@ -5,7 +5,7 @@ export type MicrosoftBridgeSelection = {
   readsExternalData: false;
   writesExternalData: false;
   nativeWorkspaceIsAuthoritative: true;
-  environment: "Gary-controlled personal Microsoft account";
+  environment: "Owner-controlled personal Microsoft account";
   surface: "Teams Free Community and channel";
   operatingRule: string;
   durableOption: "independent_m365_tab_bot_graph";
@@ -23,7 +23,7 @@ export function getMicrosoftBridgeState(): MicrosoftBridgeSelection {
     readsExternalData: false,
     writesExternalData: false,
     nativeWorkspaceIsAuthoritative: true,
-    environment: "Gary-controlled personal Microsoft account",
+    environment: "Owner-controlled personal Microsoft account",
     surface: "Teams Free Community and channel",
     operatingRule:
       "A future pilot must be attended, use synthetic information, verify the account and destination, prevent duplicates, and require review before every send.",

@@ -25,7 +25,11 @@ function containsPageHeading(children: ReactNode): boolean {
 }
 
 /** Existing sections stay mounted, so notes, media and activity choices survive topic changes. */
-export function FocusedSections({ children, label = "Explore this page" }: { children: ReactNode; label?: string }) {
+/**
+ * With a storageKey, the open topic is remembered in this browser, and a later visit that names no
+ * topic in its address opens there (a lesson reopened from its course overview resumes in place).
+ */
+export function FocusedSections({ children, label = "Explore this page", storageKey }: { children: ReactNode; label?: string; storageKey?: string }) {
   const nodes = flatten(children);
   const sections = nodes.filter((node): node is ReactElement<ElementProps> => isValidElement<ElementProps>(node) && node.type === "section" && !containsPageHeading(node.props.children));
   const uid = useId().replace(/:/g, "");
@@ -34,7 +38,7 @@ export function FocusedSections({ children, label = "Explore this page" }: { chi
   const ids = sections.map((s,i) => s.props.id || s.props["aria-labelledby"] || `topic-${i + 1}`);
   const labels = sections.map((s,i) => s.props["data-topic-title"] || heading(s.props.children) || `Part ${i + 1}`);
   useEffect(() => {
-    const sync = () => {
+    const sync = (event?: Event) => {
       const query = new URLSearchParams(window.location.search).get("section");
       let fragment = "";
       try { fragment = decodeURIComponent(window.location.hash.slice(1)); } catch { /* Malformed fragments do not change the current topic. */ }
@@ -44,7 +48,19 @@ export function FocusedSections({ children, label = "Explore this page" }: { chi
         const target = document.getElementById(fragment);
         return !!target && !!panel?.contains(target);
       }) : -1;
-      const found = descendant >= 0 ? descendant : direct;
+      let found = descendant >= 0 ? descendant : direct;
+      // First load only, and only when the address names no topic: Back, Forward and links keep their meaning.
+      if (!event && found < 0 && !fragment && !query && storageKey) {
+        try {
+          const saved = ids.indexOf(window.localStorage.getItem(storageKey) ?? "");
+          if (saved > 0) {
+            found = saved;
+            const url = new URL(window.location.href);
+            url.searchParams.set("section", ids[saved]);
+            window.history.replaceState(window.history.state, "", url);
+          }
+        } catch { /* Without browser storage the page opens at its first topic. */ }
+      }
       setSelected(found >= 0 ? found : 0);
       setReady(true);
     };
@@ -54,11 +70,12 @@ export function FocusedSections({ children, label = "Explore this page" }: { chi
     return () => { window.removeEventListener("hashchange", sync); window.removeEventListener("popstate", sync); };
     // The sections are server-rendered children. Their ids are stable until navigation.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [uid, ids.join("|")]);
+  }, [uid, ids.join("|"), storageKey]);
   if (sections.length < 3) return <>{children}</>;
   const choose = (index: number) => {
     document.getElementById(`${uid}-panel-${selected}`)?.querySelectorAll<HTMLMediaElement>("audio,video").forEach(media => media.pause());
     setSelected(index);
+    if (storageKey) { try { window.localStorage.setItem(storageKey, ids[index]); } catch { /* The address still carries the topic. */ } }
     const url = new URL(window.location.href);
     url.searchParams.set("section", ids[index]);
     url.hash = "";

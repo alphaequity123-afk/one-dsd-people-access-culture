@@ -175,7 +175,9 @@ export async function resourceStudyAvailability(value: string): Promise<Resource
     const docs = scopedDocuments(base, resourcePath);
     const title = contextTitle(docs.length ? docs : scopedDocuments(await withSupplements(scope, base), resourcePath), resourcePath);
     return title ? { available: true, title } : { available: false };
-  } catch {
+  } catch (error) {
+    // The page simply does not offer the assistant; the reason is kept in the log.
+    console.warn("resource_learning_availability_lookup_failed", { event: "resource_learning_availability_lookup_failed", error: error instanceof Error ? error.name : "unknown" });
     return { available: false };
   }
 }

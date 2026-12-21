@@ -1,7 +1,9 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { agencyHref, agencyZoneEnabled } from "@/lib/program/agency-zone";
+import { agencyZoneEnabled } from "@/lib/program/agency-zone";
+import { useReaderHref } from "@/components/reader-site";
+import { useNotFoundPage } from "@/lib/client/not-found-page";
 
 /**
  * Ask about this page (owner, 2026-12-01): on a community brief or any other page here, the person can question
@@ -26,7 +28,7 @@ export function pageText(main: Element): string {
 }
 
 export const isWebSource = (c: Citation) => /^web-\d+$/.test(c.slug) && /^https?:\/\//.test(c.sourceUrl ?? "");
-const sourceHref = (c: Citation) => isWebSource(c) ? c.sourceUrl! : agencyHref(`/r/${c.slug}`);
+const sourceHref = (c: Citation, link: (href: string) => string) => isWebSource(c) ? c.sourceUrl! : link(`/r/${c.slug}`);
 
 /** Bold, italic and source marks; nothing else is turned into markup. */
 function inline(text: string, turn: number): ReactNode[] {
@@ -94,6 +96,8 @@ const SEND = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" 
 
 export function PageAsk() {
   const path = usePathname() ?? "/";
+  const link = useReaderHref();
+  const missing = useNotFoundPage(path);
   const own = useRef<HTMLElement>(null);
   const [question, setQuestion] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -107,7 +111,7 @@ export function PageAsk() {
   useEffect(() => { setCanDictate(Boolean(recognitionConstructor())); }, []);
   useEffect(() => () => { recognition.current?.abort(); playing.current?.controller.abort(); }, []);
   useEffect(() => { setTurns([]); setQuestion(""); setError(""); }, [path]);
-  if (!agencyZoneEnabled || path === "/" || WITHOUT_PAGE_ASK.test(path)) return null;
+  if (!agencyZoneEnabled || missing || path === "/" || WITHOUT_PAGE_ASK.test(path)) return null;
 
   function stopDictation() { recognition.current?.stop(); recognition.current = null; setDictating(false); }
   function toggleDictation() {
@@ -207,7 +211,7 @@ export function PageAsk() {
             {turn.followUps.map(f => <button type="button" key={f} onClick={() => { setQuestion(f); void submit(undefined, f); }}>{f}</button>)}
           </div> : null}
           {turn.citations.length ? <details className="page-ask-sources"><summary>Sources ({turn.citations.length})</summary><ol>
-            {turn.citations.map(c => <li key={c.n} id={`page-ask-source-${i}-${c.n}`} value={c.n}><a href={sourceHref(c)} {...(isWebSource(c) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title.replace(/^Web:\s*/, "")}</a>{isWebSource(c) ? <span className="page-ask-web"> (web)</span> : null}</li>)}
+            {turn.citations.map(c => <li key={c.n} id={`page-ask-source-${i}-${c.n}`} value={c.n}><a href={sourceHref(c, link)} {...(isWebSource(c) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title.replace(/^Web:\s*/, "")}</a>{isWebSource(c) ? <span className="page-ask-web"> (web)</span> : null}</li>)}
           </ol></details> : null}
         </div>
       </article>)}

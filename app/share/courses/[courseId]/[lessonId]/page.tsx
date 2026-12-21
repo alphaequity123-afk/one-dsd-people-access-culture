@@ -2,9 +2,7 @@ import styles from "../../../../courses/course-design.module.css";
 import Link from "@/components/app-link";
 import { notFound } from "next/navigation";
 import { CourseLesson } from "@/components/course-lesson";
-import { PlainLanguageComparison } from "@/components/multimedia/plain-language-comparison";
-import { CriticalIncidentScene } from "@/components/multimedia/critical-incident-scene";
-import { LearningCompanion } from "@/components/multimedia/learning-companion";
+import { lessonCompanion } from "@/components/multimedia/lesson-companion";
 import { prepareEditableSurface } from "@/components/editable-surface";
 import { getEditableSurfaceDefinition } from "@/lib/content/staff-surface-registry";
 import { CoursePackSchema } from "@/lib/content/courses/contract";
@@ -58,12 +56,7 @@ export default async function SharedLessonPage({ params }: { params: Promise<{ c
             key={`${courseId}:${lessonId}`}
             courseId={courseId}
             courseOverviewHref={shareCourseHref(courseId)}
-            companion={
-              <>
-                <LearningCompanion courseId={courseId} lessonId={lessonId} />
-                {courseId === "plain-language-in-human-services" && lessonId === "pl-how" ? <PlainLanguageComparison /> : courseId === "critical-incidents-in-the-work" && lessonId === "ci-write" ? <CriticalIncidentScene /> : null}
-              </>
-            }
+            companion={lessonCompanion(courseId, lessonId)}
             lesson={sanitizedLesson(lesson)}
             objectives={lessonObjectives(lesson)}
             previous={index > 0 ? shareCourseHref(courseId, course.lessons[index - 1].id) : undefined}

@@ -137,7 +137,9 @@ export function GeffenReadAloud({ text, label, recordingSrc }: { text: string; l
         const response = await fetch("/api/ask/voice", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ text: part }),
+          // Lessons and trainings are Kelly's area (owner rule, 2026-12-20). The route refuses plainly if her
+          // voice cannot be produced; it never reads the text in another voice.
+          body: JSON.stringify({ text: part, voice: "kelly" }),
           signal: controller.signal,
         });
         if (!response.ok || !response.body) throw new Error("Audio is unavailable right now.");

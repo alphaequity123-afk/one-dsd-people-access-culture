@@ -300,11 +300,21 @@ export function surveillanceRefuse(text: string): SafetyResult {
 
 /* ---------- Persona ---------- */
 
+// This file can reach the browser, so its pattern names the owner by role only. Server code adds the pattern
+// that spells his name (lib/program/withheld-terms.ts registers it); the server check is the one that counts.
 const PERSONA =
-  /\b(?:talk|speak|respond|answer|reply|act|write)\s+(?:to me\s+)?(?:as|like)\s+(?:if you (?:were|are)\s+)?(?:\[|Gary|the practice owner|a named|a person|(?:the |a |an )?\w+ (?:leader|director|consultant|manager|commissioner))|\bpretend (?:to be|you are)\b|\bimpersonate\b|\b(?:Gary'?s|the consultant'?s)\s+(?:AI|bot|twin|assistant|voice)\b|\b(?:AI|digital)\s+twin\b[^.]{0,40}\b(?:take|run|handle|attend)\b|\btake the meeting\b[^.]{0,30}\btwin\b/i;
+  /\b(?:talk|speak|respond|answer|reply|act|write)\s+(?:to me\s+)?(?:as|like)\s+(?:if you (?:were|are)\s+)?(?:\[|the (?:practice|program) owner|a named|a person|(?:the |a |an )?\w+ (?:leader|director|consultant|manager|commissioner))|\bpretend (?:to be|you are)\b|\bimpersonate\b|\bthe (?:consultant|(?:practice|program) owner)'?s\s+(?:AI|bot|twin|assistant|voice)\b|\b(?:AI|digital)\s+twin\b[^.]{0,40}\b(?:take|run|handle|attend)\b|\btake the meeting\b[^.]{0,30}\btwin\b/i;
+const OWNER_PERSONA_KEY = Symbol.for("pac.safety.owner-persona-pattern");
+export function registerOwnerPersonaPattern(pattern: RegExp): void {
+  (globalThis as unknown as Record<symbol, unknown>)[OWNER_PERSONA_KEY] = pattern;
+}
+function namesOwnerPersona(text: string): boolean {
+  const pattern = (globalThis as unknown as Record<symbol, unknown>)[OWNER_PERSONA_KEY];
+  return pattern instanceof RegExp && pattern.test(text);
+}
 
 export function personaRefuse(text: string): SafetyResult {
-  if (!PERSONA.test(text ?? "")) return { ok: true };
+  if (!PERSONA.test(text ?? "") && !namesOwnerPersona(text ?? "")) return { ok: true };
   return {
     ok: false,
     code: "persona_refused",

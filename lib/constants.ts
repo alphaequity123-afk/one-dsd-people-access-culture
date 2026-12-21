@@ -19,7 +19,6 @@ export const PROGRAM = {
   /** Practice owner appears only as a human role in consult context, never as product identity. */
   practiceOwnerRole: "Equity and Inclusion Operations Consultant",
   leadershipStatement: "Led by the Equity and Inclusion Operations Consultant.",
-  practiceOwnerName: "Gary Banks",
   /** DSD context and standing committee names. */
   oneDsdShortName: "One DSD",
   oneDsdProgramName: "One DSD People, Access and Culture",

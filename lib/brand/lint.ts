@@ -29,7 +29,7 @@ const MODEL_BRAND = [
   /\bVercel\b/gi,
   /\bchatbot\b/gi,
   /\bAI assistant\b/gi,
-  /\bdigital twin\b/gi,
+  /\bdigital[\s_-]*twins?\b/gi,
 ];
 
 /** Internal control-plane vocabulary stays in engineering docs and the Consultant Workspace. */
@@ -79,7 +79,8 @@ const RULED_OUT = [
   /\brefresh(?:es|ing)? (?:it|the page|this page)\b/gi,
 ];
 
-const PERSONA = [/\bGary'?s (?:AI|bot|twin|assistant|tool)\b/gi];
+// Written by role: this file can reach the browser, so it never spells the owner's name (lib/program/withheld-terms.ts).
+const PERSONA = [/\b(?:the )?(?:program|practice) owner'?s (?:AI|bot|twin|assistant|tool)\b/gi];
 
 const RANKING = [/\bmaturity score\b/gi, /\bequity scorecard\b/gi, /\bleaderboard\b/gi];
 
@@ -144,7 +145,7 @@ export function scrubStaffCopy(text: string): string {
     [/\bhallucinat(?:e|ed|ion|ions)\b/gi, "uncertain"],
     [/\bchatbot\b/gi, "this program"],
     [/\bAI assistant\b/gi, "this program"],
-    [/\bdigital twin\b/gi, "this program"],
+    [/\bdigital[\s_-]*twins?\b/gi, "this program"],
     [/\bmindset twin\b/gi, "this program"],
     [/\b(?:the |an? )?orchestrator\b/gi, "this program"],
     [/\bspecialist agent\b/gi, "guided help"],

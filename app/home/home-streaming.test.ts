@@ -1,4 +1,7 @@
 import React from 'react';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { PassThrough } from 'node:stream';
 import { renderToPipeableStream } from 'react-dom/server';
 import { afterEach, expect, it, vi } from 'vitest';
@@ -38,5 +41,19 @@ it('streams the main content before the calendar resolves, then includes the cal
     await ended;
     expect(html).toContain('Test observance');
     expect(errors).toEqual([]);
+    // Owner, 2026-12-20: the home page does not reintroduce the program. No introduction video, link or heading.
+    expect(html).not.toMatch(/<video\b/i);
+    expect(html).not.toContain('/videos/introduction');
+    expect(html).not.toMatch(/watch the introduction/i);
   } finally { stream.abort(); sink.destroy(); }
+});
+
+it('no page, component or content file links to the retired introduction video', () => {
+  // The recording stays in public/videos/introduction; nothing the application serves points to it.
+  const root = path.resolve(__dirname, '../..');
+  const files = execFileSync('git', ['ls-files', '-z', '--', 'app', 'components', 'lib'], {cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024})
+    .split('\0').filter(file => /\.(?:tsx?|json|css|mjs)$/.test(file) && !/\.test\.tsx?$/.test(file));
+  expect(files.length).toBeGreaterThan(1000);
+  const linking = files.filter(file => /videos\/introduction\b|introduction-video|IntroductionVideo/.test(readFileSync(path.join(root, file), 'utf8')));
+  expect(linking).toEqual([]);
 });

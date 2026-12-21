@@ -73,7 +73,11 @@ Each step leaves Railway running and can be undone by pointing back at it.
 - **Two safeguards refuse rather than run wrong.**
   - *Request limits.* On an unrecognized platform the limiter filed every visitor under one shared
     identity, so one person reaching a limit would have throttled everyone, silently. On Cloud Run it
-    now refuses until the trusted address is configured.
+    now refuses until the trusted address is configured, and every refusal writes one log line,
+    `request_limit_unavailable`, with the limit's name and the reason (no address, no account).
+    The one exception is the learning assistant's availability check (`GET /api/learn/resources`):
+    it costs nothing upstream, so without a reader address it is still answered under its
+    service-wide cap of 120 a minute. Questions to the assistant keep refusing.
   - *Changes from the browser.* Without a configured public address, a Cloud Run service refuses a
     change rather than trusting the address the request claims.
 - Tests cover all of the above.
@@ -85,6 +89,21 @@ Each step leaves Railway running and can be undone by pointing back at it.
   reached directly at its own address. This is settled by a throwaway test service that prints the
   headers it receives, with a forged header sent to it. The limiter's Google mode is written from
   what that shows, not from a guess. Cost: cents.
+
+  Until that test is run, the Google mode does not read `X-Forwarded-For` at all (2026-12-20). A
+  request forwarded by a front door carries whatever the reader sent, then entries added in front of
+  the front door, then the front door's own outbound address, and Google's Cloud Run pages do not say
+  which entry is the reader's for that chain. Instead:
+
+  - `PAC_TRUSTED_PROXY=google-front-door` is an opt-in for a Cloud Run service that requires sign-in
+    and may be called only by the two front-door services.
+  - `PAC_FRONT_DOOR_IDENTITIES` lists the front doors' service account (email or numeric ID).
+  - A front door states the reader's address in `X-Pac-Reader-Address`, after removing any value the
+    reader sent under that name. This application accepts it only on a request that carries the
+    front door's Google identity (`X-Serverless-Authorization`, which Cloud Run has already checked).
+
+  The front doors do not send that header yet. Until they do, leave `PAC_TRUSTED_PROXY` unset on
+  Google: limits refuse and are logged, as above.
 - **Whether the container builds.** See above. The build also needs a machine with more than 6 GB of
   memory, because the Next.js build asks for that much.
 - **Whether the build reads the database.** On Railway every setting is present during the build. The

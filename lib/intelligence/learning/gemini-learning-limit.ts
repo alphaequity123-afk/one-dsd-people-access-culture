@@ -38,17 +38,40 @@ export function reserveLearningQuestion(request: NextRequest): number {
   return 0;
 }
 
+/**
+ * The availability check only tells a page whether to offer the learning assistant; it costs nothing
+ * upstream. When the hosting setup gives no trusted reader subject (the limiter has refused and logged
+ * the reason), the check is still answered under the service-wide cap alone, so pages are not left
+ * with an error. Questions (reserveLearningQuestion) cost money and keep refusing in that case.
+ */
 export function reserveLearningAvailability(request: NextRequest): number {
-  const subject = requestLimitSubjectHash(request, "resource-learning-availability");
+  let subject: string | undefined;
+  try {
+    subject = requestLimitSubjectHash(request, "resource-learning-availability");
+  } catch {
+    // requestLimitSubjectHash has already written the request_limit_unavailable log line.
+    subject = undefined;
+  }
   const now = Date.now();
   if (!availabilityMinute || availabilityMinute.expires <= now) availabilityClients.clear();
   availabilityMinute = currentBucket(availabilityMinute, now, 60_000);
-  const client = availabilityClients.get(subject) ?? { count: 0, expires: availabilityMinute.expires };
-  if (client.count >= 35 || availabilityMinute.count >= 120) {
+  const client = subject ? availabilityClients.get(subject) ?? { count: 0, expires: availabilityMinute.expires } : undefined;
+  if ((client && client.count >= 35) || availabilityMinute.count >= 120) {
     return Math.ceil((availabilityMinute.expires - now) / 1000);
   }
-  client.count += 1;
   availabilityMinute.count += 1;
-  availabilityClients.set(subject, client);
+  if (subject && client) {
+    client.count += 1;
+    availabilityClients.set(subject, client);
+  }
   return 0;
+}
+
+/** Tests only: clears the process-local counters. */
+export function resetLearningLimitsForTest(): void {
+  clients.clear();
+  availabilityClients.clear();
+  minute = undefined;
+  day = undefined;
+  availabilityMinute = undefined;
 }

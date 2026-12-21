@@ -36,6 +36,5 @@ export function PacFooter({ name, description }: { name?: string; description?: 
       <nav aria-label="Explore"><h2>Explore</h2><ul>{EXPLORE.map(l => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul></nav>
       <nav aria-label="Help and program information"><h2>Help and information</h2><ul>{HELP.map(l => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul></nav>
     </div>
-    <div className="pac-footer-base"><p>Property of Gary Banks</p></div>
   </footer>;
 }

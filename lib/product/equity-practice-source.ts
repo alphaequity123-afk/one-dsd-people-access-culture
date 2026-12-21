@@ -17,7 +17,7 @@ export const OPERATIONALIZING_EQUITY = {
 } as const;
 
 /**
- * The three pillars and the through-line (owner source of truth, Gary Banks, September 5, 2026).
+ * The three pillars and the through-line (owner source of truth, September 5, 2026).
  * Engagement surfaces what staff and communities experience; analysis turns that into evidence about
  * the system; applied practice changes a specific decision with a specific owner. Display verbatim.
  */
