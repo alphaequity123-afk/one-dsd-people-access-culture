@@ -38,6 +38,9 @@ const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "off" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet" },
+  // Which application answered. The 2027 front doors fetch pages they do not have from this application; this marker
+  // lets the one-codebase address checklist count what is still supplied from here (review, 2026-12-21).
+  { key: "X-Served-By", value: "original" },
   ...(development || offlineBuild
     ? []
     : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }]),
