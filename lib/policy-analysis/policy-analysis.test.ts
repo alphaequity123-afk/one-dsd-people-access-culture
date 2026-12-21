@@ -362,11 +362,10 @@ describe("routes", () => {
   const get = (path: string) => new NextRequest(`${BASE}${path}`);
   const params = (id: string) => ({ params: Promise.resolve({ id }) });
 
-  it("opens without a sign-in (owner decision, November 6, 2026) and still requires a same-origin mutation", async () => {
+  it("refuses a visitor who has not signed in (owner decision, December 21, 2026) and still requires a same-origin mutation", async () => {
     mocks.owner = false;
-    const open = await availabilityRoute(get(""));
-    expect(open.status).toBe(200);
-    expect(await open.json()).toMatchObject({ role: "consultant", roleLabel: "Equity and Inclusion Operations Consultant" });
+    expect((await availabilityRoute(get(""))).status).toBe(401);
+    expect((await createRoute(post("/cases", { title: "Anonymous" }))).status).toBe(401);
     mocks.owner = true;
     const available = await (await availabilityRoute(get(""))).json();
     expect(available).toMatchObject({ role: "consultant", roleLabel: "Equity and Inclusion Operations Consultant", analysisAvailable: false });

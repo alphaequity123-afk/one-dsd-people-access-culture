@@ -13,7 +13,7 @@ function retired(method: string) {
   console.warn(`Retired endpoint called: ${method} /api/one-dsd/team/login. The One DSD Team workspace no longer uses a team key; use ${WORKSPACE}.`);
   return NextResponse.json(
     {
-      error: `Team key sign-in has been retired. The One DSD Team workspace is open without a key at ${WORKSPACE}.`,
+      error: `Team key sign-in has been retired. The One DSD Team workspace at ${WORKSPACE} is for the program owner's sign-in.`,
       workspace: WORKSPACE,
     },
     { status: 410, headers: NO_STORE },

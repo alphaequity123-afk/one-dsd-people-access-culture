@@ -30,7 +30,7 @@ export default async function OneDsdTeamWorkspacePage() {
           lede="This working space is for reading and downloading; it does not take or save what you write."
         />
         {role ? (
-          <EquityWorkspaceLinks intro={teamMember ? "You are signed in as the One DSD Team. Your shared work happens in the Equity workspace: analyze documents and policies for equity, decide on recommended changes, and download the finished documents." : "The Equity workspace is open: analyze documents and policies for equity, decide on recommended changes, and download the finished documents."} />
+          <EquityWorkspaceLinks intro={teamMember ? "You are signed in as the One DSD Team. Your shared work happens in the Equity workspace: analyze documents and policies for equity, decide on recommended changes, and download the finished documents." : "Your Equity workspace: analyze documents and policies for equity, decide on recommended changes, and download the finished documents."} />
         ) : (
           <Notice>
             <strong>Team writes are closed. </strong>
