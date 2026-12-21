@@ -59,7 +59,10 @@ export function isSameOriginMutation(request: MutationRequest): boolean {
     // Forwarded headers and arbitrary subdomains never extend this explicit pair of origins.
     if (process.env.NEXT_PUBLIC_DHS_AGENCY_ZONE !== "1") return false;
     // The One DSD front door serves the same program, so it is the one other exact origin accepted.
-    const exact = [process.env.NEXT_PUBLIC_DHS_AGENCY_ORIGIN, process.env.NEXT_PUBLIC_DSD_FRONT_DOOR_ORIGIN].map(value => parseOrigin(value ?? ""));
+    // PAC_FRONT_DOOR_ORIGINS lists any further front doors that forward to this service (for example the 2027
+    // sites), as exact origins separated by commas. Nothing but an exact, configured origin is ever accepted.
+    const listed = (process.env.PAC_FRONT_DOOR_ORIGINS ?? "").split(",").map(value => value.trim()).filter(Boolean).slice(0, 12);
+    const exact = [process.env.NEXT_PUBLIC_DHS_AGENCY_ORIGIN, process.env.NEXT_PUBLIC_DSD_FRONT_DOOR_ORIGIN, ...listed].map(value => parseOrigin(value ?? ""));
     return exact.some(origin => Boolean(origin && (process.env.NODE_ENV !== "production" || origin.startsWith("https://")) && suppliedOrigin === origin));
   }
   // Railway production requires explicit provenance rather than trusting Host. So does Cloud Run
