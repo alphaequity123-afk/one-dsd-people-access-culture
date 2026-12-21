@@ -18,4 +18,16 @@ describe("lesson read-aloud (Kelly's area, owner rule 2026-12-20)", () => {
     expect(address).toBe("/api/ask/voice");
     expect(JSON.parse(String(init.body))).toEqual({ text: "A lesson passage.", voice: "kelly" });
   });
+
+  it("sends an answer to Ask's voice by naming no voice, never Kelly", async () => {
+    vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => undefined);
+    const send = vi.fn(async () => Response.json({ error: "Listening is not available yet." }, { status: 503 }));
+    vi.stubGlobal("fetch", send);
+    render(<GeffenReadAloud text="An answer to a question." label="Answer" area="ask" />);
+    fireEvent.click(screen.getByRole("button", { name: "Listen: Answer" }));
+    await waitFor(() => expect(send).toHaveBeenCalledTimes(1));
+    const [address, init] = send.mock.calls[0] as unknown as [string, RequestInit];
+    expect(address).toBe("/api/ask/voice");
+    expect(JSON.parse(String(init.body))).toEqual({ text: "An answer to a question." });
+  });
 });

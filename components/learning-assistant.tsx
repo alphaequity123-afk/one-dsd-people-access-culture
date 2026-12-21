@@ -154,7 +154,7 @@ export function LearningAssistant({
         })}
       </p>)}
       {result.grounded && readings.size > 0 && <>
-        <GeffenReadAloud text={result.paragraphs.map(paragraph => paragraph.text).join("\n\n")} label="Answer" />
+        <GeffenReadAloud text={result.paragraphs.map(paragraph => paragraph.text).join("\n\n")} label="Answer" area="ask" />
         <h4>{sourcesHeading}</h4>
         <ol>
           {Array.from(readings.values()).map(reading => <li key={reading.id}><SourceLink href={reading.href}>{reading.title}</SourceLink></li>)}

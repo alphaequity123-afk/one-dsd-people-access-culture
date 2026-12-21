@@ -26,7 +26,11 @@ function chunks(text: string) {
   return result;
 }
 
-export function GeffenReadAloud({ text, label, recordingSrc }: { text: string; label: string; recordingSrc?: string }) {
+/**
+ * `area` says what is being read (owner rule, 2026-12-20). A lesson passage is Kelly's. An answer to a question the
+ * reader asked is Ask's, and John answers Ask. The voice follows from the area; a page cannot name a voice.
+ */
+export function GeffenReadAloud({ text, label, recordingSrc, area = "lesson" }: { text: string; label: string; recordingSrc?: string; area?: "lesson" | "ask" }) {
   const [busy, setBusy] = useState(false);
   const [needsPlay, setNeedsPlay] = useState(false);
   const [status, setStatus] = useState("");
@@ -137,9 +141,10 @@ export function GeffenReadAloud({ text, label, recordingSrc }: { text: string; l
         const response = await fetch("/api/ask/voice", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          // Lessons and trainings are Kelly's area (owner rule, 2026-12-20). The route refuses plainly if her
-          // voice cannot be produced; it never reads the text in another voice.
-          body: JSON.stringify({ text: part, voice: "kelly" }),
+          // Lessons and trainings are Kelly's area; an answer is Ask's, and a request that names no voice goes to
+          // John (lib/intelligence/clone/voice-choice.ts). The route refuses plainly if the voice cannot be
+          // produced; it never reads the text in another voice.
+          body: JSON.stringify(area === "ask" ? { text: part } : { text: part, voice: "kelly" }),
           signal: controller.signal,
         });
         if (!response.ok || !response.body) throw new Error("Audio is unavailable right now.");
